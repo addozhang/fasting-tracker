@@ -11,9 +11,12 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.File
 import java.time.Instant
 
 class LocalBackupManagerTest {
@@ -84,5 +87,71 @@ class LocalBackupManagerTest {
         assertEquals(1, res.sessionsImported)
         coVerify(exactly = 1) { planRepo.createPlan(match { it.name == "Custom 15:9" && it.fastingHours == 15 }) }
         coVerify(exactly = 1) { sessionRepo.startFasting(match { it.planId == 99L && it.mood == 5 && it.notes == "Restored" }) }
+    }
+
+    private fun readFixture(name: String): String {
+        val candidates = listOf(
+            File("docs/backup-fixtures/$name"),
+            File("../docs/backup-fixtures/$name")
+        )
+        val file = candidates.firstOrNull { it.exists() }
+            ?: error("Golden fixture not found: $name (cwd=${File(".").absolutePath})")
+        return file.readText(Charsets.UTF_8)
+    }
+
+    @Test
+    fun `golden fixture v1-basic restores custom plan and remaps all 3 completed sessions`() = runTest {
+        val plan186 = Plan(2L, "18:6", PlanType.DAILY, 18, 6, true, now, now)
+        val plan24h = Plan(5L, "24h", PlanType.TARGET, 24, null, true, now, now)
+        coEvery { planRepo.getAllPlans() } returns listOf(plan168, plan186, plan24h)
+        coEvery { sessionRepo.getAllSessions() } returns emptyList()
+        coEvery { planRepo.createPlan(any()) } returns 101L
+        coEvery { sessionRepo.startFasting(any()) } returns 201L
+
+        val json = Json { ignoreUnknownKeys = true }
+        val payload = json.decodeFromString<BackupPayload>(readFixture("v1-basic.json"))
+
+        val res = manager.restorePayload(payload)
+        assertEquals(1, res.plansImported)
+        assertEquals(3, res.sessionsImported)
+        coVerify(exactly = 1) {
+            planRepo.createPlan(match { it.name == "Custom 15:9" && it.fastingHours == 15 && it.eatingHours == 9 && !it.isDefault })
+        }
+        coVerify(exactly = 1) {
+            sessionRepo.startFasting(match { it.planId == 101L && it.mood == 5 && it.notes == "自定义计划轻松达标" })
+        }
+        coVerify(exactly = 1) {
+            sessionRepo.startFasting(match { it.planId == 5L && it.mood == null && it.notes == null })
+        }
+    }
+
+    @Test
+    fun `golden fixture v1-edge-cases ignores unknown keys, infers unknown planType, deduplicates within 60s, and handles orphan planId`() = runTest {
+        coEvery { planRepo.getAllPlans() } returns listOf(plan168)
+        coEvery { sessionRepo.getAllSessions() } returns emptyList()
+        coEvery { planRepo.createPlan(any()) } returns 177L
+        val insertedSessions = mutableListOf<FastingSession>()
+        coEvery { sessionRepo.startFasting(any()) } answers {
+            insertedSessions.add(firstArg())
+            300L + insertedSessions.size
+        }
+
+        val json = Json { ignoreUnknownKeys = true }
+        val payload = json.decodeFromString<BackupPayload>(readFixture("v1-edge-cases.json"))
+
+        val res = manager.restorePayload(payload)
+        assertEquals(1, res.plansImported)
+        // Baseline (imported), +30s duplicate (skipped), null endTime (skipped), inverted range (skipped),
+        // 36h remapped (imported), orphan planId 9999 -> fallback 1L (imported) => 3 imported total.
+        assertEquals(3, res.sessionsImported)
+        coVerify(exactly = 1) {
+            planRepo.createPlan(match {
+                it.name == "Extended 36h" && it.planType == PlanType.TARGET && it.fastingHours == 36 && it.eatingHours == null
+            })
+        }
+        assertEquals(3, insertedSessions.size)
+        assertTrue(insertedSessions.any { it.planId == 1L && it.notes == "Valid baseline session" })
+        assertTrue(insertedSessions.any { it.planId == 177L && it.mood == 5 })
+        assertTrue(insertedSessions.any { it.planId == 1L && it.notes?.contains("Orphan planId 9999") == true })
     }
 }

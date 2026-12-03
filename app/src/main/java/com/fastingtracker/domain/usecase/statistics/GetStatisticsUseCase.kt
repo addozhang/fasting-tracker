@@ -73,11 +73,11 @@ class GetStatisticsUseCase @Inject constructor(
         }.maxOrNull() ?: 0.0
 
         return listOf(
-            Achievement("first_fast", "🥇", AchievementKey.FIRST_FAST, totalCount >= 1),
-            Achievement("club_16h", "🔥", AchievementKey.CLUB_16H, longestHours >= 16.0),
-            Achievement("club_18h", "⚡", AchievementKey.CLUB_18H, longestHours >= 18.0),
-            Achievement("warrior_24h", "🏆", AchievementKey.WARRIOR_24H, longestHours >= 24.0),
-            Achievement("streak_7d", "💎", AchievementKey.STREAK_7_DAYS, streak >= 7)
+            Achievement("first_fast", AchievementKey.FIRST_FAST, totalCount >= 1),
+            Achievement("club_16h", AchievementKey.CLUB_16H, longestHours >= 16.0),
+            Achievement("club_18h", AchievementKey.CLUB_18H, longestHours >= 18.0),
+            Achievement("warrior_24h", AchievementKey.WARRIOR_24H, longestHours >= 24.0),
+            Achievement("streak_7d", AchievementKey.STREAK_7_DAYS, streak >= 7)
         )
     }
 }

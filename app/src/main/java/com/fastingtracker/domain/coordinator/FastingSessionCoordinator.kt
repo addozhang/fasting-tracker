@@ -9,6 +9,7 @@ import com.fastingtracker.domain.repository.SettingsRepository
 import com.fastingtracker.domain.usecase.fasting.EndFastOutcome
 import com.fastingtracker.domain.usecase.fasting.EndFastingUseCase
 import com.fastingtracker.domain.usecase.fasting.StartFastingUseCase
+import com.fastingtracker.domain.usecase.fasting.SwitchActivePlanUseCase
 import com.fastingtracker.domain.usecase.fasting.UpdateActiveStartTimeUseCase
 import com.fastingtracker.domain.usecase.statistics.GetCurrentFastingProgressUseCase
 import com.fastingtracker.notification.FastingAlarmScheduler
@@ -32,6 +33,7 @@ class FastingSessionCoordinator @Inject constructor(
     private val startFastingUseCase: StartFastingUseCase,
     private val endFastingUseCase: EndFastingUseCase,
     private val updateActiveStartTimeUseCase: UpdateActiveStartTimeUseCase,
+    private val switchActivePlanUseCase: SwitchActivePlanUseCase,
     private val getCurrentFastingProgress: GetCurrentFastingProgressUseCase,
     private val sessionRepository: FastingSessionRepository,
     private val planRepository: PlanRepository,
@@ -67,6 +69,29 @@ class FastingSessionCoordinator @Inject constructor(
             return Result.success(Unit)
         }
         return Result.failure(result.exceptionOrNull() ?: IllegalStateException("Update failed"))
+    }
+
+    /**
+     * Switches the selected fasting plan. If a session is currently active (mid-fast),
+     * updates `activeSession.planId`, cancels previous alarms, and immediately refreshes
+     * alarms, Live Updates / Super Island, and home widgets.
+     */
+    suspend fun switchPlan(newPlanId: Long): Result<Unit> {
+        settingsRepository.setSelectedPlanId(newPlanId)
+        val active = sessionRepository.getActiveSession()
+        return if (active != null) {
+            val result = switchActivePlanUseCase(newPlanId)
+            if (result.isSuccess) {
+                active.id?.let { alarmScheduler.cancelAllAlarmsForSession(it) }
+                syncActiveSurfaces(rescheduleAlarms = true)
+                Result.success(Unit)
+            } else {
+                Result.failure(result.exceptionOrNull() ?: IllegalStateException("Plan switch failed"))
+            }
+        } else {
+            syncActiveSurfaces(rescheduleAlarms = false)
+            Result.success(Unit)
+        }
     }
 
     suspend fun endFast(

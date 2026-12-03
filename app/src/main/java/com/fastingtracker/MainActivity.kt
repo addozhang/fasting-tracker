@@ -44,6 +44,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -86,13 +89,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+        lifecycleScope.launch(Dispatchers.IO) {
             val shortcutManager = getSystemService(android.content.pm.ShortcutManager::class.java)
-            val shortcut = android.content.pm.ShortcutInfo.Builder(this, "start_fasting")
+            val shortcut = android.content.pm.ShortcutInfo.Builder(this@MainActivity, "start_fasting")
                 .setShortLabel(getString(R.string.shortcut_start_fast_short))
                 .setLongLabel(getString(R.string.shortcut_start_fast_long))
-                .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.ic_launcher))
-                .setIntent(Intent(this, MainActivity::class.java).apply {
+                .setIcon(android.graphics.drawable.Icon.createWithResource(this@MainActivity, R.mipmap.ic_launcher))
+                .setIntent(Intent(this@MainActivity, MainActivity::class.java).apply {
                     action = Intent.ACTION_VIEW
                 })
                 .build()

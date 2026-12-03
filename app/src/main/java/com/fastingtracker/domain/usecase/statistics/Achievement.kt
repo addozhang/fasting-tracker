@@ -3,13 +3,11 @@ package com.fastingtracker.domain.usecase.statistics
 /**
  * Represents a fasting achievement badge.
  * @param id Stable identifier used as a key in UI lists.
- * @param emoji Visual representation.
- * @param labelKey Key mapping to a localized label string.
+ * @param labelKey Key mapping to localized label, criteria, and vector icon.
  * @param unlocked Whether the user has earned this badge.
  */
 data class Achievement(
     val id: String,
-    val emoji: String,
     val labelKey: AchievementKey,
     val unlocked: Boolean
 )

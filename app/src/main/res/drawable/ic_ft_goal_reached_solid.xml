@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from fasting-tracker-spec/assets/icons/svg/ft_goal_reached_solid.svg — do not edit manually -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12,2.8A9.2,9.2 0 1,0 12,21.2A9.2,9.2 0 1,0 12,2.8ZM16.4,9.7L11.4,15.0C11.0,15.4 10.3,15.4 9.9,15.0L7.6,12.7C7.2,12.3 7.2,11.6 7.6,11.2C8.0,10.8 8.7,10.8 9.1,11.2L10.6,12.7L14.9,8.2C15.3,7.8 16.0,7.8 16.4,8.2C16.8,8.6 16.8,9.3 16.4,9.7Z"
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd" />
+</vector>

@@ -13,6 +13,7 @@ import com.fastingtracker.domain.usecase.fasting.EndFastOutcome
 import com.fastingtracker.domain.usecase.plan.CreatePlanUseCase
 import com.fastingtracker.domain.usecase.plan.DeletePlanUseCase
 import com.fastingtracker.domain.usecase.statistics.GetCurrentFastingProgressUseCase
+import com.fastingtracker.domain.usecase.statistics.getPhaseMilestone
 import com.fastingtracker.domain.util.StreakCalculator
 import com.fastingtracker.util.TickerProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -129,10 +130,38 @@ class HomeViewModel @Inject constructor(
         notes: String? = null
     ) {
         viewModelScope.launch {
+            val currentPlan = (uiState.value as? HomeUiState.ActiveFasting)?.selectedPlan
             val result = coordinator.endFast(endTime = endTime, mood = mood, notes = notes)
             result.onSuccess { outcome ->
                 when (outcome) {
-                    is EndFastOutcome.Saved -> _effects.send(HomeEffect.ShowMessage(R.string.fast_saved_toast))
+                    is EndFastOutcome.Saved -> {
+                        val saved = outcome.session
+                        val actualEnd = saved.endTime ?: endTime
+                        val durationSeconds = Duration.between(saved.startTime, actualEnd).seconds.coerceAtLeast(0L)
+                        val highestPhase = getPhaseMilestone(durationSeconds / 3600L)
+                        val plan = runCatching { planRepository.getPlanById(saved.planId) }.getOrNull() ?: currentPlan
+                        val allSessions = runCatching { sessionRepository.getAllSessions() }.getOrDefault(emptyList())
+                        val completedSessions = buildList {
+                            addAll(allSessions.filter { it.endTime != null })
+                            if (none { it.id == saved.id && saved.id != null } && saved.endTime != null) {
+                                add(saved)
+                            }
+                        }
+                        val updatedStreak = StreakCalculator.calculate(completedSessions)
+                        val goalReached = plan?.let { durationSeconds >= it.fastingHours * 3600L } ?: false
+
+                        _effects.send(
+                            HomeEffect.ShowCompletionSummary(
+                                CompletionSummary(
+                                    durationSeconds = durationSeconds,
+                                    highestPhase = highestPhase,
+                                    updatedStreak = updatedStreak,
+                                    goalReached = goalReached,
+                                    planName = plan?.name ?: "16:8"
+                                )
+                            )
+                        )
+                    }
                     is EndFastOutcome.DiscardedShort -> _effects.send(HomeEffect.ShowMessage(R.string.fast_discarded_toast))
                 }
             }.onFailure { e ->
@@ -143,8 +172,16 @@ class HomeViewModel @Inject constructor(
 
     fun onSelectPlan(plan: Plan) {
         val id = plan.id ?: return
+        val isActive = uiState.value is HomeUiState.ActiveFasting
         viewModelScope.launch {
-            settingsRepository.setSelectedPlanId(id)
+            val result = coordinator.switchPlan(id)
+            result.onSuccess {
+                if (isActive) {
+                    _effects.send(HomeEffect.ShowPlanSwitched(plan.name))
+                }
+            }.onFailure { e ->
+                _effects.send(HomeEffect.ShowError(e.message ?: "Failed to switch plan"))
+            }
         }
     }
 

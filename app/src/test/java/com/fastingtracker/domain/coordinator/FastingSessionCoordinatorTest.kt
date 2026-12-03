@@ -11,6 +11,7 @@ import com.fastingtracker.domain.repository.SettingsRepository
 import com.fastingtracker.domain.usecase.fasting.EndFastOutcome
 import com.fastingtracker.domain.usecase.fasting.EndFastingUseCase
 import com.fastingtracker.domain.usecase.fasting.StartFastingUseCase
+import com.fastingtracker.domain.usecase.fasting.SwitchActivePlanUseCase
 import com.fastingtracker.domain.usecase.fasting.UpdateActiveStartTimeUseCase
 import com.fastingtracker.domain.usecase.statistics.FastingProgress
 import com.fastingtracker.domain.usecase.statistics.GetCurrentFastingProgressUseCase
@@ -33,6 +34,7 @@ class FastingSessionCoordinatorTest {
     private val startUseCase = mockk<StartFastingUseCase>()
     private val endUseCase = mockk<EndFastingUseCase>()
     private val updateStartUseCase = mockk<UpdateActiveStartTimeUseCase>()
+    private val switchPlanUseCase = mockk<SwitchActivePlanUseCase>()
     private val getProgress = mockk<GetCurrentFastingProgressUseCase>()
     private val sessionRepo = mockk<FastingSessionRepository>(relaxed = true)
     private val planRepo = mockk<PlanRepository>(relaxed = true)
@@ -69,6 +71,7 @@ class FastingSessionCoordinatorTest {
             startFastingUseCase = startUseCase,
             endFastingUseCase = endUseCase,
             updateActiveStartTimeUseCase = updateStartUseCase,
+            switchActivePlanUseCase = switchPlanUseCase,
             getCurrentFastingProgress = getProgress,
             sessionRepository = sessionRepo,
             planRepository = planRepo,
@@ -160,6 +163,46 @@ class FastingSessionCoordinatorTest {
 
         verify(exactly = 1) { notifHelper.cancelOngoingNotification() }
         coVerify(exactly = 0) { notifHelper.showEatingWindowLiveUpdate(any(), any(), any(), any()) }
+        coVerify(exactly = 1) { widgetUpdater.updateAll() }
+    }
+
+    @Test
+    fun `switchPlan mid-fast updates active session plan, reschedules alarms, and refreshes surfaces`() = runTest {
+        val activeSession = FastingSession(
+            id = 77L, startTime = now.minusSeconds(4L * 3600), endTime = null,
+            planId = 1L, initialPhase = FastingPhase.FASTING,
+            mood = null, hunger = null, waterMl = null, notes = null,
+            createdAt = now, updatedAt = now
+        )
+        val updatedProgress = sampleProgress.copy(planId = 2L, planName = "18:6", fastingHours = 18)
+
+        coEvery { sessionRepo.getActiveSession() } returns activeSession
+        coEvery { switchPlanUseCase(2L, any()) } returns Result.success(activeSession.copy(planId = 2L))
+        coEvery { getProgress(any()) } returns updatedProgress
+
+        val result = coordinator.switchPlan(newPlanId = 2L)
+        assertTrue(result.isSuccess)
+
+        coVerify(exactly = 1) { settingsRepo.setSelectedPlanId(2L) }
+        coVerify(exactly = 1) { switchPlanUseCase(2L, any()) }
+        verify(exactly = 1) { alarmScheduler.cancelAllAlarmsForSession(77L) }
+        verify(exactly = 1) { alarmScheduler.scheduleSessionAlarms(77L, updatedProgress.startTime, 18, any()) }
+        coVerify(exactly = 1) { notifHelper.showOngoingLiveUpdate(updatedProgress) }
+        coVerify(exactly = 1) { widgetUpdater.updateAll() }
+    }
+
+    @Test
+    fun `switchPlan while idle persists selected plan and refreshes surfaces without rescheduling alarms`() = runTest {
+        coEvery { sessionRepo.getActiveSession() } returns null
+        coEvery { getProgress(any()) } returns null
+        coEvery { sessionRepo.getAllSessions() } returns emptyList()
+
+        val result = coordinator.switchPlan(newPlanId = 2L)
+        assertTrue(result.isSuccess)
+
+        coVerify(exactly = 1) { settingsRepo.setSelectedPlanId(2L) }
+        coVerify(exactly = 0) { switchPlanUseCase(any(), any()) }
+        verify(exactly = 0) { alarmScheduler.scheduleSessionAlarms(any(), any(), any(), any()) }
         coVerify(exactly = 1) { widgetUpdater.updateAll() }
     }
 }

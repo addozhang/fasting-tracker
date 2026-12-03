@@ -1,5 +1,8 @@
 package com.fastingtracker.presentation.home
 
+import android.os.Build
+import android.view.HapticFeedbackConstants
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -28,11 +31,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -68,21 +71,25 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fastingtracker.R
-import com.fastingtracker.domain.model.FastingSubPhase
 import com.fastingtracker.domain.model.Plan
 import com.fastingtracker.domain.usecase.fasting.EndFastingUseCase
 import com.fastingtracker.presentation.components.DateTimePickerFlow
+import com.fastingtracker.presentation.components.FastingVisuals
 import com.fastingtracker.ui.theme.LocalFastingColors
 import java.time.Duration
 import java.time.Instant
@@ -94,23 +101,6 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val MOOD_EMOJIS = listOf("😫", "😐", "🙂", "😊", "✨")
-
-private data class MilestoneSpec(
-    val hours: Int,
-    val emoji: String,
-    val titleRes: Int,
-    val descRes: Int
-)
-
-private val MILESTONE_SPECS = listOf(
-    MilestoneSpec(12, "🔥", R.string.phase_fat_burning, R.string.milestone_12h_desc),
-    MilestoneSpec(16, "⚡", R.string.phase_ketosis, R.string.milestone_16h_desc),
-    MilestoneSpec(24, "✨", R.string.phase_autophagy, R.string.milestone_24h_desc),
-    MilestoneSpec(48, "🧬", R.string.phase_deep_autophagy, R.string.milestone_48h_desc),
-    MilestoneSpec(72, "🌿", R.string.phase_extended_reset, R.string.milestone_72h_desc)
-)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -121,6 +111,7 @@ fun HomeScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val view = LocalView.current
 
     var showPlanSheet by remember { mutableStateOf(false) }
     var showCreatePlanDialog by remember { mutableStateOf(false) }
@@ -128,6 +119,8 @@ fun HomeScreen(
     var showStartTimeSheet by remember { mutableStateOf(false) }
     var isAdjustingNewFast by remember { mutableStateOf(false) }
     var showEndFastSheet by remember { mutableStateOf(false) }
+    var showTimelineSheet by remember { mutableStateOf(false) }
+    var completionSummary by remember { mutableStateOf<CompletionSummary?>(null) }
     var showElapsedMode by remember { mutableStateOf(false) }
     var selectedMilestoneHours by remember { mutableStateOf<Int?>(null) }
 
@@ -135,6 +128,18 @@ fun HomeScreen(
         viewModel.effects.collect { effect ->
             when (effect) {
                 is HomeEffect.ShowMessage -> snackbarHostState.showSnackbar(context.getString(effect.messageRes))
+                is HomeEffect.ShowPlanSwitched -> snackbarHostState.showSnackbar(
+                    context.getString(R.string.plan_switched_toast, effect.planName)
+                )
+                is HomeEffect.ShowCompletionSummary -> {
+                    val hapticFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        HapticFeedbackConstants.CONFIRM
+                    } else {
+                        HapticFeedbackConstants.LONG_PRESS
+                    }
+                    view.performHapticFeedback(hapticFlag)
+                    completionSummary = effect.summary
+                }
                 is HomeEffect.ShowError -> snackbarHostState.showSnackbar(effect.message)
             }
         }
@@ -163,6 +168,13 @@ fun HomeScreen(
                 }
             }
             is HomeUiState.Idle -> {
+                val eatingProgress = if (state.lastEndedTime != null && state.eatingTargetSeconds != null && state.eatingTargetSeconds > 0) {
+                    (state.eatingElapsedSeconds.toFloat() / state.eatingTargetSeconds.toFloat()).coerceIn(0f, 1f)
+                } else 0f
+                val secondaryReadout = if (state.lastEndedTime != null && state.eatingTargetSeconds != null && state.eatingTargetSeconds > 0) {
+                    "${(eatingProgress * 100f).roundToInt()}%"
+                } else null
+
                 TimerScreenBody(
                     modifier = Modifier
                         .fillMaxSize()
@@ -170,13 +182,12 @@ fun HomeScreen(
                     isFasting = false,
                     plan = state.selectedPlan,
                     currentStreak = state.currentStreak,
-                    progressFraction = if (state.lastEndedTime != null && state.eatingTargetSeconds != null && state.eatingTargetSeconds > 0) {
-                        (state.eatingElapsedSeconds.toFloat() / state.eatingTargetSeconds.toFloat()).coerceIn(0f, 1f)
-                    } else 0f,
+                    progressFraction = eatingProgress,
                     mainTimeText = if (state.lastEndedTime != null) formatHMS(state.eatingElapsedSeconds) else "00:00:00",
                     subLabel = if (state.lastEndedTime != null) stringResource(R.string.eating_elapsed_label) else stringResource(R.string.ready_to_fast),
+                    secondaryReadout = secondaryReadout,
                     phasePillText = stringResource(R.string.eating_window_label),
-                    phaseEmoji = "🌿",
+                    phaseIconRes = R.drawable.ic_ft_eating,
                     isGoalReached = false,
                     elapsedHours = 0.0,
                     leftCardLabel = stringResource(R.string.last_ended_label),
@@ -188,6 +199,7 @@ fun HomeScreen(
                     } else "—",
                     selectedMilestoneHours = null,
                     onPlanPillClick = { showPlanSheet = true },
+                    onPhasePillClick = { showTimelineSheet = true },
                     onRingTap = {},
                     onMilestoneTap = {},
                     onLeftCardClick = {},
@@ -213,7 +225,25 @@ fun HomeScreen(
                     showElapsedMode -> stringResource(R.string.elapsed_label)
                     else -> stringResource(R.string.remaining_label)
                 }
-                val (phaseEmoji, phaseRes) = subPhaseDisplay(p.phaseMilestone)
+                val secondaryReadout = when {
+                    p.isGoalReached -> "100%"
+                    showElapsedMode -> stringResource(
+                        R.string.remaining_compact_percent,
+                        formatHM(p.remainingTimeSeconds),
+                        p.progressPercent
+                    )
+                    else -> stringResource(
+                        R.string.elapsed_compact_percent,
+                        formatHM(p.elapsedTimeSeconds),
+                        p.progressPercent
+                    )
+                }
+                val phaseIconRes = if (p.isGoalReached) {
+                    R.drawable.ic_ft_goal_reached
+                } else {
+                    FastingVisuals.phaseIconRes(p.phaseMilestone)
+                }
+                val phaseTitleRes = FastingVisuals.phaseTitleRes(p.phaseMilestone)
 
                 TimerScreenBody(
                     modifier = Modifier
@@ -225,8 +255,9 @@ fun HomeScreen(
                     progressFraction = (p.progressPercent / 100f).coerceIn(0f, 1f),
                     mainTimeText = formatHMS(displaySeconds),
                     subLabel = subLabel,
-                    phasePillText = stringResource(phaseRes),
-                    phaseEmoji = phaseEmoji,
+                    secondaryReadout = secondaryReadout,
+                    phasePillText = stringResource(phaseTitleRes),
+                    phaseIconRes = phaseIconRes,
                     isGoalReached = p.isGoalReached,
                     elapsedHours = p.elapsedTimeSeconds / 3600.0,
                     leftCardLabel = stringResource(R.string.started_at_label),
@@ -236,7 +267,12 @@ fun HomeScreen(
                     rightCardValue = formatSmartClock(p.expectedEndTime),
                     selectedMilestoneHours = selectedMilestoneHours,
                     onPlanPillClick = { showPlanSheet = true },
-                    onRingTap = { showElapsedMode = !showElapsedMode },
+                    onPhasePillClick = { showTimelineSheet = true },
+                    onRingTap = {
+                        if (!p.isGoalReached) {
+                            showElapsedMode = !showElapsedMode
+                        }
+                    },
                     onMilestoneTap = { hrs ->
                         selectedMilestoneHours = if (selectedMilestoneHours == hrs) null else hrs
                     },
@@ -251,7 +287,7 @@ fun HomeScreen(
         }
     }
 
-    // 1. Grouped Plan Management BottomSheet
+    // 1. Grouped Plan Management BottomSheet (supports switching both in Idle & mid-fast)
     if (showPlanSheet) {
         val plans = when (val s = uiState) {
             is HomeUiState.Idle -> s.plans
@@ -263,12 +299,12 @@ fun HomeScreen(
             is HomeUiState.ActiveFasting -> s.selectedPlan?.id
             else -> null
         }
-        val isActive = uiState is HomeUiState.ActiveFasting
+        val activePlanId = (uiState as? HomeUiState.ActiveFasting)?.selectedPlan?.id
 
         PlanManagementSheet(
             plans = plans,
             selectedPlanId = selectedId,
-            allowSelect = !isActive,
+            activePlanId = activePlanId,
             onSelectPlan = { plan ->
                 viewModel.onSelectPlan(plan)
                 showPlanSheet = false
@@ -315,7 +351,16 @@ fun HomeScreen(
         )
     }
 
-    // 2. Start Time Adjust Sheet (Quick Chips + M3 Date/Time Picker)
+    // 2. Metabolic Timeline Sheet (0h -> 72h)
+    if (showTimelineSheet) {
+        val activeProgress = (uiState as? HomeUiState.ActiveFasting)?.progress
+        MetabolicTimelineSheet(
+            elapsedSeconds = activeProgress?.elapsedTimeSeconds,
+            onDismiss = { showTimelineSheet = false }
+        )
+    }
+
+    // 3. Start Time Adjust Sheet (Quick Chips + M3 Date/Time Picker)
     if (showStartTimeSheet) {
         val currentStart = (uiState as? HomeUiState.ActiveFasting)?.progress?.startTime ?: Instant.now()
         val selectedPlanId = when (val s = uiState) {
@@ -345,7 +390,7 @@ fun HomeScreen(
         )
     }
 
-    // 3. End Fast Confirmation Sheet (<1h discard guard + optional Mood & Note)
+    // 4. End Fast Confirmation Sheet (<1h discard guard + optional Vector Mood & Note)
     if (showEndFastSheet) {
         val activeState = uiState as? HomeUiState.ActiveFasting
         if (activeState != null) {
@@ -361,6 +406,14 @@ fun HomeScreen(
             showEndFastSheet = false
         }
     }
+
+    // 5. Calm Completion Summary Card (duration, highest phase reached, updated streak)
+    completionSummary?.let { summary ->
+        CompletionSummarySheet(
+            summary = summary,
+            onDismiss = { completionSummary = null }
+        )
+    }
 }
 
 @Composable
@@ -372,8 +425,9 @@ private fun TimerScreenBody(
     progressFraction: Float,
     mainTimeText: String,
     subLabel: String,
+    secondaryReadout: String?,
     phasePillText: String,
-    phaseEmoji: String,
+    @DrawableRes phaseIconRes: Int,
     isGoalReached: Boolean,
     elapsedHours: Double,
     leftCardLabel: String,
@@ -383,6 +437,7 @@ private fun TimerScreenBody(
     rightCardValue: String,
     selectedMilestoneHours: Int?,
     onPlanPillClick: () -> Unit,
+    onPhasePillClick: () -> Unit,
     onRingTap: () -> Unit,
     onMilestoneTap: (Int) -> Unit,
     onLeftCardClick: () -> Unit,
@@ -402,7 +457,7 @@ private fun TimerScreenBody(
             .padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Top Plan Pill + Streak
+        // Top Plan Pill + Streak Pill
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -446,10 +501,10 @@ private fun TimerScreenBody(
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.LocalFireDepartment,
+                        painter = painterResource(R.drawable.ic_ft_phase_fat_burning),
                         contentDescription = null,
                         modifier = Modifier.size(15.dp),
                         tint = MaterialTheme.colorScheme.primary
@@ -465,38 +520,55 @@ private fun TimerScreenBody(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Phase Status Pill
+        // Clickable Phase Status Pill -> opens 0h..72h Metabolic Timeline Sheet
+        val pillTint = when {
+            !isFasting -> MaterialTheme.colorScheme.secondary
+            isGoalReached -> MaterialTheme.colorScheme.tertiary
+            else -> MaterialTheme.colorScheme.primary
+        }
         Surface(
+            onClick = onPhasePillClick,
             shape = CircleShape,
             color = if (isFasting) fastingColors.fastSoftBg else fastingColors.eatSoftBg
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(text = phaseEmoji, fontSize = 13.sp)
+                Icon(
+                    painter = painterResource(phaseIconRes),
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = pillTint
+                )
                 Text(
                     text = phasePillText,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (isFasting) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                    color = pillTint,
                     fontWeight = FontWeight.SemiBold
+                )
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    modifier = Modifier.size(15.dp),
+                    tint = pillTint.copy(alpha = 0.7f)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Hero Organic Minimal Ring with Milestone Nodes
+        // Hero Organic Minimal 360° Ring with Clickable Circumference Milestone Nodes & Canvas Halo
         val targetHours = (plan?.fastingHours ?: 16).coerceAtLeast(1)
         val visibleMilestones = remember(isFasting, targetHours) {
             if (!isFasting) emptyList()
-            else MILESTONE_SPECS.filter { it.hours <= maxOf(targetHours, 16) }
+            else FastingVisuals.RING_MILESTONES.filter { it.hours <= targetHours }
         }
 
         Box(
             modifier = Modifier
-                .size(284.dp)
+                .size(292.dp)
                 .clip(CircleShape)
                 .clickable(enabled = isFasting, onClick = onRingTap),
             contentAlignment = Alignment.Center
@@ -504,6 +576,7 @@ private fun TimerScreenBody(
             val startColor = if (isFasting) fastingColors.fastGradientStart else fastingColors.eatGradientStart
             val endColor = if (isFasting) fastingColors.fastGradientEnd else fastingColors.eatGradientEnd
             val trackColor = fastingColors.ringTrack
+            val canvasBg = MaterialTheme.colorScheme.background
 
             Canvas(modifier = Modifier.size(252.dp)) {
                 val strokeWidth = 18.dp.toPx()
@@ -522,29 +595,56 @@ private fun TimerScreenBody(
                 )
 
                 if (animatedProgress > 0f) {
-                    drawArc(
-                        brush = Brush.sweepGradient(listOf(startColor, endColor, startColor)),
-                        startAngle = -90f,
-                        sweepAngle = 360f * animatedProgress,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-                    )
+                    rotate(degrees = -90f) {
+                        drawArc(
+                            brush = Brush.sweepGradient(listOf(startColor, endColor, startColor)),
+                            startAngle = 0f,
+                            sweepAngle = 360f * animatedProgress,
+                            useCenter = false,
+                            topLeft = topLeft,
+                            size = arcSize,
+                            style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                        )
+                    }
                 }
             }
 
-            // Clickable Metabolic Milestone Nodes on the ring circumference
+            // Clickable Metabolic Milestone Nodes on the 360° circumference
+            // Goal node (hours == targetHours) sits cleanly at exact 12 o'clock (-90°) with a 3dp canvas halo.
             visibleMilestones.forEach { ms ->
-                val fraction = (ms.hours.toFloat() / targetHours.toFloat()).coerceIn(0.05f, 0.98f)
-                val angleRad = Math.toRadians((fraction * 360.0 - 90.0))
-                val radiusDp = 117f
+                val isGoalNode = ms.hours == targetHours
+                val angleDeg = if (isGoalNode) {
+                    -90.0
+                } else {
+                    val fraction = (ms.hours.toFloat() / targetHours.toFloat()).coerceIn(0.06f, 0.94f)
+                    fraction * 360.0 - 90.0
+                }
+                val angleRad = Math.toRadians(angleDeg)
+                val radiusDp = 117f // (252 - 18) / 2
                 val xDp = (radiusDp * cos(angleRad)).toFloat()
                 val yDp = (radiusDp * sin(angleRad)).toFloat()
                 val unlocked = elapsedHours >= ms.hours
+                val isSelected = selectedMilestoneHours == ms.hours
 
-                Surface(
-                    onClick = { onMilestoneTap(ms.hours) },
+                val badgeAccent = when {
+                    isGoalNode && isGoalReached -> MaterialTheme.colorScheme.tertiary
+                    unlocked -> MaterialTheme.colorScheme.primary
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                }
+                val badgeBg = when {
+                    isGoalNode && isGoalReached -> MaterialTheme.colorScheme.tertiaryContainer
+                    unlocked -> MaterialTheme.colorScheme.surfaceContainerLow
+                    else -> MaterialTheme.colorScheme.surfaceContainer
+                }
+                val badgeBorder = when {
+                    isSelected -> MaterialTheme.colorScheme.onSurface
+                    isGoalNode && isGoalReached -> MaterialTheme.colorScheme.tertiary
+                    unlocked -> MaterialTheme.colorScheme.primary
+                    else -> fastingColors.cardBorder
+                }
+
+                // 3dp canvas-colored outer halo (36dp outer around 30dp node)
+                Box(
                     modifier = Modifier
                         .offset {
                             IntOffset(
@@ -552,21 +652,36 @@ private fun TimerScreenBody(
                                 y = (yDp * density).roundToInt()
                             )
                         }
-                        .size(30.dp),
-                    shape = CircleShape,
-                    color = if (unlocked) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surfaceContainer,
-                    border = BorderStroke(
-                        width = if (unlocked) 2.dp else 1.dp,
-                        color = if (unlocked) MaterialTheme.colorScheme.primary else fastingColors.cardBorder
-                    )
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(canvasBg),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(text = ms.emoji, fontSize = 13.sp)
+                    Surface(
+                        onClick = { onMilestoneTap(ms.hours) },
+                        modifier = Modifier.size(30.dp),
+                        shape = CircleShape,
+                        color = badgeBg,
+                        border = BorderStroke(
+                            width = if (unlocked || isSelected) 2.dp else 1.dp,
+                            color = badgeBorder
+                        )
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                painter = painterResource(
+                                    if (isGoalNode && isGoalReached) R.drawable.ic_ft_goal_reached else ms.iconRes
+                                ),
+                                contentDescription = stringResource(ms.titleRes),
+                                modifier = Modifier.size(16.dp),
+                                tint = badgeAccent
+                            )
+                        }
                     }
                 }
             }
 
-            // Center Readout
+            // Center Readout (clean, zero permanent "Tap to switch" clutter)
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.padding(horizontal = 36.dp)
@@ -583,30 +698,25 @@ private fun TimerScreenBody(
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
+                if (secondaryReadout != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "${(animatedProgress * 100).roundToInt()}%",
+                        text = secondaryReadout,
                         style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isFasting) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+                        fontWeight = if (isGoalReached) FontWeight.Bold else FontWeight.Medium,
+                        color = when {
+                            isGoalReached -> MaterialTheme.colorScheme.tertiary
+                            isFasting -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.secondary
+                        },
+                        textAlign = TextAlign.Center
                     )
-                    if (isFasting) {
-                        Text(
-                            text = "· ${stringResource(R.string.tap_to_switch)}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
                 }
             }
         }
 
         // Expandable Metabolic Milestone Explanation Card
-        val activeMs = MILESTONE_SPECS.firstOrNull { it.hours == selectedMilestoneHours }
+        val activeMs = FastingVisuals.RING_MILESTONES.firstOrNull { it.hours == selectedMilestoneHours }
         AnimatedVisibility(visible = activeMs != null && isFasting) {
             activeMs?.let { ms ->
                 val unlocked = elapsedHours >= ms.hours
@@ -621,9 +731,22 @@ private fun TimerScreenBody(
                     Row(
                         modifier = Modifier.padding(14.dp),
                         verticalAlignment = Alignment.Top,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text(text = ms.emoji, fontSize = 20.sp)
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(if (unlocked) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(ms.iconRes),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = if (unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         Column(modifier = Modifier.weight(1f)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -793,10 +916,330 @@ private fun TimerScreenBody(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+private fun MetabolicTimelineSheet(
+    elapsedSeconds: Long?,
+    onDismiss: () -> Unit
+) {
+    val fastingColors = LocalFastingColors.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val stages = FastingVisuals.ALL_METABOLIC_STAGES
+    val elapsedHours = elapsedSeconds?.let { it / 3600.0 }
+    val currentIndex = if (elapsedHours != null) {
+        stages.indexOfLast { elapsedHours >= it.hours }.coerceAtLeast(0)
+    } else -1
+    val nextStage = if (elapsedSeconds != null) {
+        stages.firstOrNull { it.hours * 3600L > elapsedSeconds }
+    } else null
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.metabolic_timeline_title),
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            if (elapsedSeconds != null) {
+                val bannerText = if (nextStage != null) {
+                    val remainingToNext = (nextStage.hours * 3600L - elapsedSeconds).coerceAtLeast(0L)
+                    stringResource(
+                        R.string.metabolic_next_countdown,
+                        stringResource(nextStage.titleRes),
+                        formatHM(remainingToNext)
+                    )
+                } else {
+                    stringResource(R.string.metabolic_all_reached)
+                }
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    color = fastingColors.fastSoftBg
+                ) {
+                    Text(
+                        text = bannerText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                    )
+                }
+            }
+
+            stages.forEachIndexed { idx, stage ->
+                val isCurrent = idx == currentIndex
+                val isUnlocked = elapsedHours != null && elapsedHours >= stage.hours
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = if (isCurrent) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(
+                        width = if (isCurrent) 1.5.dp else 1.dp,
+                        color = if (isCurrent) MaterialTheme.colorScheme.primary else fastingColors.cardBorder
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (isUnlocked) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(stage.iconRes),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = if (isUnlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "${stage.hours}h · ${stringResource(stage.titleRes)}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                if (elapsedHours != null) {
+                                    val statusText = when {
+                                        isCurrent -> stringResource(R.string.metabolic_current_badge)
+                                        isUnlocked -> stringResource(R.string.milestone_unlocked)
+                                        else -> stringResource(R.string.milestone_locked)
+                                    }
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (isCurrent || isUnlocked) {
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+                                        } else {
+                                            MaterialTheme.colorScheme.surfaceContainerHigh
+                                        }
+                                    ) {
+                                        Text(
+                                            text = statusText,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (isCurrent || isUnlocked) {
+                                                MaterialTheme.colorScheme.primary
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurfaceVariant
+                                            },
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(stage.descRes),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CompletionSummarySheet(
+    summary: CompletionSummary,
+    onDismiss: () -> Unit
+) {
+    val fastingColors = LocalFastingColors.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(CircleShape)
+                    .background(if (summary.goalReached) MaterialTheme.colorScheme.tertiaryContainer else fastingColors.fastSoftBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(
+                        if (summary.goalReached) R.drawable.ic_ft_goal_reached
+                        else FastingVisuals.phaseIconRes(summary.highestPhase)
+                    ),
+                    contentDescription = null,
+                    modifier = Modifier.size(28.dp),
+                    tint = if (summary.goalReached) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.completion_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = summary.planName,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (summary.goalReached) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.tertiaryContainer
+                        ) {
+                            Text(
+                                text = stringResource(R.string.completion_goal_reached),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.tertiary,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Text(
+                text = formatHM(summary.durationSeconds),
+                style = MaterialTheme.typography.displayMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Surface(
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(1.dp, fastingColors.cardBorder)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.completion_highest_phase),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(FastingVisuals.phaseIconRes(summary.highestPhase)),
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = stringResource(FastingVisuals.phaseTitleRes(summary.highestPhase)),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+
+                Surface(
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(1.dp, fastingColors.cardBorder)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.completion_streak),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_ft_phase_fat_burning),
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = stringResource(R.string.streak_days_short, summary.updatedStreak),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+
+            Button(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.completion_continue),
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun PlanManagementSheet(
     plans: List<Plan>,
     selectedPlanId: Long?,
-    allowSelect: Boolean,
+    activePlanId: Long?,
     onSelectPlan: (Plan) -> Unit,
     onCreateClick: () -> Unit,
     onDeleteClick: (Plan) -> Unit,
@@ -853,7 +1296,6 @@ private fun PlanManagementSheet(
                                 PlanOptionCard(
                                     plan = plan,
                                     isSelected = plan.id == selectedPlanId,
-                                    enabled = allowSelect,
                                     onSelect = { onSelectPlan(plan) },
                                     onDelete = null,
                                     modifier = Modifier.weight(1f)
@@ -877,7 +1319,6 @@ private fun PlanManagementSheet(
                         PlanOptionCard(
                             plan = plan,
                             isSelected = plan.id == selectedPlanId,
-                            enabled = allowSelect,
                             onSelect = { onSelectPlan(plan) },
                             onDelete = null,
                             modifier = Modifier.fillMaxWidth()
@@ -895,12 +1336,12 @@ private fun PlanManagementSheet(
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     customPlans.forEach { plan ->
+                        val isActivePlan = activePlanId != null && plan.id == activePlanId
                         PlanOptionCard(
                             plan = plan,
                             isSelected = plan.id == selectedPlanId,
-                            enabled = allowSelect,
                             onSelect = { onSelectPlan(plan) },
-                            onDelete = { onDeleteClick(plan) },
+                            onDelete = if (isActivePlan) null else { { onDeleteClick(plan) } },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -914,7 +1355,6 @@ private fun PlanManagementSheet(
 private fun PlanOptionCard(
     plan: Plan,
     isSelected: Boolean,
-    enabled: Boolean,
     onSelect: () -> Unit,
     onDelete: (() -> Unit)?,
     modifier: Modifier = Modifier
@@ -922,7 +1362,6 @@ private fun PlanOptionCard(
     val fastingColors = LocalFastingColors.current
     Surface(
         onClick = onSelect,
-        enabled = enabled,
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
         color = if (isSelected) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer,
@@ -1160,7 +1599,7 @@ private fun EndFastConfirmationSheet(
                     }
                 }
 
-                // Optional 5 Mood Emojis
+                // Optional 5 Organic Minimal Vector Mood Chips
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = stringResource(R.string.mood_optional_label),
@@ -1171,13 +1610,11 @@ private fun EndFastConfirmationSheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        MOOD_EMOJIS.forEachIndexed { idx, emoji ->
-                            val moodValue = idx + 1
-                            val selected = selectedMood == moodValue
-                            Box(
+                        FastingVisuals.MOOD_OPTIONS.forEach { moodOption ->
+                            val selected = selectedMood == moodOption.value
+                            Column(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(44.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(if (selected) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer)
                                     .border(
@@ -1185,10 +1622,24 @@ private fun EndFastConfirmationSheet(
                                         color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
                                         shape = RoundedCornerShape(12.dp)
                                     )
-                                    .clickable { selectedMood = if (selected) null else moodValue },
-                                contentAlignment = Alignment.Center
+                                    .clickable { selectedMood = if (selected) null else moodOption.value }
+                                    .padding(vertical = 8.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(text = emoji, fontSize = 20.sp)
+                                Icon(
+                                    painter = painterResource(moodOption.iconRes),
+                                    contentDescription = stringResource(moodOption.labelRes),
+                                    modifier = Modifier.size(22.dp),
+                                    tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = stringResource(moodOption.labelRes),
+                                    fontSize = 10.sp,
+                                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
@@ -1253,6 +1704,10 @@ private fun CreatePlanDialog(
     var eatingHours by remember { mutableStateOf("8") }
     var isExtended by remember { mutableStateOf(false) }
 
+    val fh = fastingHours.toIntOrNull()
+    val eh = if (isExtended) null else eatingHours.toIntOrNull()
+    val eatingValid = isExtended || eatingHours.isBlank() || (eh != null && eh in 0..24)
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.create_plan_title)) },
@@ -1294,14 +1749,12 @@ private fun CreatePlanDialog(
             }
         },
         confirmButton = {
-            val fh = fastingHours.toIntOrNull()
             TextButton(
                 onClick = {
                     val f = fh ?: 16
-                    val e = if (isExtended) null else eatingHours.toIntOrNull()
-                    onCreate(planName, f, e)
+                    onCreate(planName, f, eh)
                 },
-                enabled = planName.isNotBlank() && fh != null && fh in 1..168
+                enabled = planName.trim().length in 1..50 && fh != null && fh in 1..72 && eatingValid
             ) {
                 Text(stringResource(R.string.create))
             }
@@ -1310,16 +1763,6 @@ private fun CreatePlanDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
     )
-}
-
-private fun subPhaseDisplay(subPhase: FastingSubPhase?): Pair<String, Int> = when (subPhase) {
-    FastingSubPhase.FAT_BURNING -> "🔥" to R.string.phase_fat_burning
-    FastingSubPhase.KETOSIS -> "⚡" to R.string.phase_ketosis
-    FastingSubPhase.DEEP_KETOSIS -> "⚡" to R.string.phase_deep_ketosis
-    FastingSubPhase.AUTOPHAGY -> "✨" to R.string.phase_autophagy
-    FastingSubPhase.EXTENDED_FASTING -> "🧬" to R.string.phase_deep_autophagy
-    FastingSubPhase.DEEP_AUTOPHAGY -> "🌿" to R.string.phase_extended_reset
-    else -> "🌱" to R.string.phase_settling
 }
 
 private fun formatHMS(seconds: Long): String {

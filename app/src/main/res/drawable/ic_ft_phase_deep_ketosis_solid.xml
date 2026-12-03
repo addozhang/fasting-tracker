@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from fasting-tracker-spec/assets/icons/svg/ft_phase_deep_ketosis_solid.svg — do not edit manually -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M11.8,2.8L4.8,13.1H10.1L9.2,21.1L16.5,10.8H11.2L11.8,2.8Z"
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M18.2,3.0L19.0,5.2L21.2,6.0L19.0,6.8L18.2,9.0L17.4,6.8L15.2,6.0L17.4,5.2Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

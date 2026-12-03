@@ -151,15 +151,17 @@ class LocalBackupManager @Inject constructor(
         }
 
         val fallbackPlanId = existingPlans.firstOrNull()?.id ?: idMapping.values.firstOrNull() ?: 1L
-        val existingSessions = sessionRepository.getAllSessions()
+        val seenStartMillis = sessionRepository.getAllSessions()
+            .map { it.startTime.toEpochMilli() }
+            .toMutableList()
         var importedSessions = 0
 
         for (bs in payload.sessions) {
             val endMillis = bs.endTimeMillis ?: continue
             val start = Instant.ofEpochMilli(bs.startTimeMillis)
             val end = Instant.ofEpochMilli(endMillis)
-            val duplicate = existingSessions.any {
-                kotlin.math.abs(it.startTime.toEpochMilli() - bs.startTimeMillis) < 60_000L
+            val duplicate = seenStartMillis.any {
+                kotlin.math.abs(it - bs.startTimeMillis) < 60_000L
             }
             if (!duplicate && end.isAfter(start)) {
                 sessionRepository.startFasting(
@@ -177,6 +179,7 @@ class LocalBackupManager @Inject constructor(
                         updatedAt = now
                     )
                 )
+                seenStartMillis.add(bs.startTimeMillis)
                 importedSessions++
             }
         }

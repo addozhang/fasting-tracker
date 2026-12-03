@@ -13,27 +13,29 @@ enum class FastingSubPhase {
     FAT_BURNING,
     /** Ketosis phase (16-18h) */
     KETOSIS,
-    /** Autophagy phase (18-24h) */
-    AUTOPHAGY,
-    /** Deep ketosis phase (24-48h) */
+    /** Deep ketosis phase (18-24h) */
     DEEP_KETOSIS,
-    /** Extended fasting phase (48-72h) */
+    /** Autophagy phase (24-48h) */
+    AUTOPHAGY,
+    /** Deep autophagy phase (48-72h) */
     EXTENDED_FASTING,
-    /** Deep autophagy phase (72h+) */
+    /** Extended reset phase (72h+) */
     DEEP_AUTOPHAGY;
 
     companion object {
         /**
          * Determine the fasting sub-phase based on elapsed fasting hours.
-         * Returns null if less than 12 hours (basic fasting, no sub-phase).
+         * Matches SPEC 2.1 Section 3.5:
+         * 0h Settling -> 12h Fat Burning -> 16h Ketosis -> 18h Deep Ketosis
+         * -> 24h Autophagy -> 48h Deep Autophagy -> 72h Extended Reset.
          */
         fun fromElapsedHours(elapsedHours: Long): FastingSubPhase {
             return when {
                 elapsedHours < 12 -> FASTING
                 elapsedHours < 16 -> FAT_BURNING
                 elapsedHours < 18 -> KETOSIS
-                elapsedHours < 24 -> AUTOPHAGY
-                elapsedHours < 48 -> DEEP_KETOSIS
+                elapsedHours < 24 -> DEEP_KETOSIS
+                elapsedHours < 48 -> AUTOPHAGY
                 elapsedHours < 72 -> EXTENDED_FASTING
                 else -> DEEP_AUTOPHAGY
             }

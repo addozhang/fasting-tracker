@@ -138,6 +138,24 @@ class SaveSessionRecordUseCase @Inject constructor(
 }
 
 /**
+ * Updates the plan of the currently active fasting session (mid-fast plan switch).
+ */
+class SwitchActivePlanUseCase @Inject constructor(
+    private val sessionRepository: FastingSessionRepository
+) {
+    suspend operator fun invoke(newPlanId: Long, now: Instant = Instant.now()): Result<FastingSession> {
+        val active = sessionRepository.getActiveSession()
+            ?: return Result.failure(IllegalStateException("No active session"))
+        if (active.planId == newPlanId) {
+            return Result.success(active)
+        }
+        val updated = active.copy(planId = newPlanId, updatedAt = now)
+        sessionRepository.updateSession(updated)
+        return Result.success(updated)
+    }
+}
+
+/**
  * Deletes a completed fasting session by ID.
  */
 class DeleteSessionUseCase @Inject constructor(

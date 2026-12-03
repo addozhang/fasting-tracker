@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "exportedAtMillis": 1764489600000,
+  "futureTopLevelField": "must-be-ignored",
+  "plans": [
+    {
+      "id": 1,
+      "name": "16:8",
+      "planType": "DAILY",
+      "fastingHours": 16,
+      "eatingHours": 8,
+      "isDefault": true,
+      "futurePlanField": 123
+    },
+    {
+      "id": 77,
+      "name": "Extended 36h",
+      "planType": "UNKNOWN_FUTURE_TYPE",
+      "fastingHours": 36,
+      "eatingHours": null,
+      "isDefault": false
+    }
+  ],
+  "sessions": [
+    {
+      "startTimeMillis": 1764036000000,
+      "endTimeMillis": 1764097200000,
+      "planId": 1,
+      "mood": 3,
+      "notes": "Valid baseline session",
+      "futureSessionField": true
+    },
+    {
+      "startTimeMillis": 1764036030000,
+      "endTimeMillis": 1764097230000,
+      "planId": 1,
+      "mood": 3,
+      "notes": "Within 60s of previous startTimeMillis — must be skipped if baseline already exists"
+    },
+    {
+      "startTimeMillis": 1764122400000,
+      "endTimeMillis": null,
+      "planId": 1,
+      "notes": "Incomplete session (null endTimeMillis) — must be skipped"
+    },
+    {
+      "startTimeMillis": 1764208800000,
+      "endTimeMillis": 1764205200000,
+      "planId": 1,
+      "notes": "Inverted range (end < start) — must be skipped"
+    },
+    {
+      "startTimeMillis": 1764295200000,
+      "endTimeMillis": 1764424800000,
+      "planId": 77,
+      "mood": 5,
+      "notes": "Valid 36h fast linked to remapped plan 77"
+    },
+    {
+      "startTimeMillis": 1764432000000,
+      "endTimeMillis": 1764489600000,
+      "planId": 9999,
+      "notes": "Orphan planId 9999 — must fall back to a valid local plan"
+    }
+  ]
+}

@@ -27,7 +27,8 @@
     <string name="eating_window_label">自然进食窗口</string>
     <string name="eating_elapsed_label">已进食</string>
     <string name="ready_to_fast">随时开启下一轮轻断食</string>
-    <string name="tap_to_switch">点击切换视图</string>
+    <string name="elapsed_compact_percent">已持续 %1$s · %2$d%%</string>
+    <string name="remaining_compact_percent">剩余 %1$s · %2$d%%</string>
     <string name="goal_reached_badge">已达标 (+%1$s)</string>
     <string name="started_at_label">开始于</string>
     <string name="target_end_label">预计结束</string>
@@ -46,6 +47,7 @@
     <string name="phase_deep_autophagy">深度自噬</string>
     <string name="phase_extended_reset">深度重置</string>
 
+    <string name="milestone_0h_desc">餐后消化逐渐收尾，胰岛素水平开始平稳回落。</string>
     <string name="milestone_12h_desc">肝糖原逐步耗尽，身体开始明显提高脂肪氧化供能比例。</string>
     <string name="milestone_16h_desc">酮体水平上升，大脑与身体进入更平稳的能量代谢状态。</string>
     <string name="milestone_18h_desc">酮体生成进一步加深，生长激素分泌逐步提升。</string>
@@ -54,6 +56,10 @@
     <string name="milestone_72h_desc">高阶长断食阶段，请密切关注身体状态并科学温和复食。</string>
     <string name="milestone_unlocked">已达成</string>
     <string name="milestone_locked">未到达</string>
+    <string name="metabolic_timeline_title">代谢阶段时间线</string>
+    <string name="metabolic_current_badge">当前阶段</string>
+    <string name="metabolic_next_countdown">距离%1$s还有 %2$s</string>
+    <string name="metabolic_all_reached">已达成全部代谢阶段</string>
 
     <!-- Plan Sheet -->
     <string name="plans_sheet_title">断食计划</string>
@@ -71,6 +77,7 @@
     <string name="delete_plan_title">删除计划？</string>
     <string name="delete_plan_message">确定删除「%1$s」吗？使用该计划完成的历史断食记录将被安全保留。</string>
     <string name="plan_deleted_toast">已删除自定义计划（历史记录已安全保留）</string>
+    <string name="plan_switched_toast">已切换至 %1$s</string>
 
     <!-- Time Adjust & End Fast Sheet -->
     <string name="adjust_start_sheet_title">调整开始时间</string>
@@ -86,10 +93,20 @@
     <string name="keep_fasting">继续断食</string>
     <string name="save_fast">保存本次记录</string>
     <string name="mood_optional_label">此刻感受（可选）</string>
+    <string name="mood_tough">偏累</string>
+    <string name="mood_neutral">平平</string>
+    <string name="mood_steady">稳定</string>
+    <string name="mood_good">舒适</string>
+    <string name="mood_radiant">清明</string>
     <string name="note_optional_placeholder">记一句感受或备注（可选）</string>
     <string name="fast_saved_toast">已保存本次断食记录</string>
     <string name="fast_discarded_toast">已放弃未满 1 小时的计时</string>
     <string name="end_time_label">结束时间</string>
+    <string name="completion_title">完成本次断食</string>
+    <string name="completion_goal_reached">已达成目标</string>
+    <string name="completion_highest_phase">最高阶段</string>
+    <string name="completion_streak">连续天数</string>
+    <string name="completion_continue">进入进食窗口</string>
 
     <!-- Stats Screen -->
     <string name="stats_title">统计</string>
@@ -105,6 +122,15 @@
     <string name="tap_to_edit_hint">点击可编辑或删除</string>
     <string name="no_history_yet">还没有完成的断食记录，开启你的第一次断食吧。</string>
     <string name="heatmap_no_record">当日无记录</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">一</string>
+    <string name="weekday_tue">二</string>
+    <string name="weekday_wed">三</string>
+    <string name="weekday_thu">四</string>
+    <string name="weekday_fri">五</string>
+    <string name="weekday_sat">六</string>
+    <string name="weekday_sun">日</string>
 
     <!-- Achievements -->
     <string name="achievement_first_fast">初次断食</string>
@@ -112,6 +138,13 @@
     <string name="achievement_18h">18h 进阶</string>
     <string name="achievement_24h">24h 勇士</string>
     <string name="achievement_7d">连续 7 天</string>
+    <string name="achievement_unlocked_badge">已解锁</string>
+    <string name="achievement_locked_badge">进行中</string>
+    <string name="achievement_first_fast_desc">完成你的第 1 次断食（%1$d/1）</string>
+    <string name="achievement_16h_desc">单次断食满 16 小时（最长：%1$s）</string>
+    <string name="achievement_18h_desc">单次断食满 18 小时（最长：%1$s）</string>
+    <string name="achievement_24h_desc">单次断食满 24 小时（最长：%1$s）</string>
+    <string name="achievement_7d_desc">连续断食 7 天（当前：%1$d 天）</string>
 
     <!-- Session Editor Sheet -->
     <string name="edit_record_title">编辑记录</string>

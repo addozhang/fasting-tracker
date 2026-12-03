@@ -31,15 +31,15 @@ class GetPhaseMilestoneTest {
     }
 
     @Test
-    fun `returns Autophagy between 18 and 23 hours`() {
-        assertEquals(FastingSubPhase.AUTOPHAGY, getPhaseMilestone(18))
-        assertEquals(FastingSubPhase.AUTOPHAGY, getPhaseMilestone(23))
+    fun `returns Deep Ketosis between 18 and 23 hours`() {
+        assertEquals(FastingSubPhase.DEEP_KETOSIS, getPhaseMilestone(18))
+        assertEquals(FastingSubPhase.DEEP_KETOSIS, getPhaseMilestone(23))
     }
 
     @Test
-    fun `returns Deep Ketosis between 24 and 47 hours`() {
-        assertEquals(FastingSubPhase.DEEP_KETOSIS, getPhaseMilestone(24))
-        assertEquals(FastingSubPhase.DEEP_KETOSIS, getPhaseMilestone(47))
+    fun `returns Autophagy between 24 and 47 hours`() {
+        assertEquals(FastingSubPhase.AUTOPHAGY, getPhaseMilestone(24))
+        assertEquals(FastingSubPhase.AUTOPHAGY, getPhaseMilestone(47))
     }
 
     @Test

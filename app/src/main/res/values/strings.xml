@@ -27,7 +27,8 @@
     <string name="eating_window_label">Eating Window</string>
     <string name="eating_elapsed_label">Eating</string>
     <string name="ready_to_fast">Ready whenever you are</string>
-    <string name="tap_to_switch">Tap to switch</string>
+    <string name="elapsed_compact_percent">%1$s elapsed · %2$d%%</string>
+    <string name="remaining_compact_percent">%1$s left · %2$d%%</string>
     <string name="goal_reached_badge">Goal reached (+%1$s)</string>
     <string name="started_at_label">Started</string>
     <string name="target_end_label">Target End</string>
@@ -46,6 +47,7 @@
     <string name="phase_deep_autophagy">Deep Autophagy</string>
     <string name="phase_extended_reset">Extended Reset</string>
 
+    <string name="milestone_0h_desc">Insulin drops after your last meal as digestion winds down.</string>
     <string name="milestone_12h_desc">Glycogen stores drop and your body shifts toward fat oxidation.</string>
     <string name="milestone_16h_desc">Ketone levels rise, supporting steady energy and mental clarity.</string>
     <string name="milestone_18h_desc">Ketone production deepens and growth hormone begins to rise.</string>
@@ -54,6 +56,10 @@
     <string name="milestone_72h_desc">Advanced extended fast. Listen to your body and refeed gently.</string>
     <string name="milestone_unlocked">Unlocked</string>
     <string name="milestone_locked">Upcoming</string>
+    <string name="metabolic_timeline_title">Metabolic Timeline</string>
+    <string name="metabolic_current_badge">Current</string>
+    <string name="metabolic_next_countdown">Next: %1$s in %2$s</string>
+    <string name="metabolic_all_reached">All metabolic milestones reached</string>
 
     <!-- Plan Sheet -->
     <string name="plans_sheet_title">Fasting Plans</string>
@@ -71,6 +77,7 @@
     <string name="delete_plan_title">Delete Plan?</string>
     <string name="delete_plan_message">Delete \"%1$s\"? Past fasting records using this plan will be safely kept.</string>
     <string name="plan_deleted_toast">Plan deleted (history preserved)</string>
+    <string name="plan_switched_toast">Switched to %1$s</string>
 
     <!-- Time Adjust & End Fast Sheet -->
     <string name="adjust_start_sheet_title">Adjust Start Time</string>
@@ -86,13 +93,23 @@
     <string name="keep_fasting">Keep Fasting</string>
     <string name="save_fast">Save Fast</string>
     <string name="mood_optional_label">How do you feel? (optional)</string>
+    <string name="mood_tough">Tough</string>
+    <string name="mood_neutral">Neutral</string>
+    <string name="mood_steady">Steady</string>
+    <string name="mood_good">Good</string>
+    <string name="mood_radiant">Radiant</string>
     <string name="note_optional_placeholder">Add a short note (optional)</string>
     <string name="fast_saved_toast">Fast saved to history</string>
     <string name="fast_discarded_toast">Discarded fast under 1 hour</string>
     <string name="end_time_label">End Time</string>
+    <string name="completion_title">Fast Completed</string>
+    <string name="completion_goal_reached">Goal reached</string>
+    <string name="completion_highest_phase">Highest Phase</string>
+    <string name="completion_streak">Streak</string>
+    <string name="completion_continue">Continue to Eating Window</string>
 
     <!-- Stats Screen -->
-    <string name="stats_title">Progress</string>
+    <string name="stats_title">Stats</string>
     <string name="log_past_fast">Log Fast</string>
     <string name="total_fasts">Total Fasts</string>
     <string name="current_streak">Streak</string>
@@ -105,6 +122,15 @@
     <string name="tap_to_edit_hint">Tap to edit or delete</string>
     <string name="no_history_yet">No completed fasts yet. Your journey starts with the first fast.</string>
     <string name="heatmap_no_record">No fast recorded</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">M</string>
+    <string name="weekday_tue">T</string>
+    <string name="weekday_wed">W</string>
+    <string name="weekday_thu">T</string>
+    <string name="weekday_fri">F</string>
+    <string name="weekday_sat">S</string>
+    <string name="weekday_sun">S</string>
 
     <!-- Achievements -->
     <string name="achievement_first_fast">First Fast</string>
@@ -112,6 +138,13 @@
     <string name="achievement_18h">18h Club</string>
     <string name="achievement_24h">24h Warrior</string>
     <string name="achievement_7d">7-Day Streak</string>
+    <string name="achievement_unlocked_badge">Unlocked</string>
+    <string name="achievement_locked_badge">In Progress</string>
+    <string name="achievement_first_fast_desc">Complete your first fast (%1$d/1)</string>
+    <string name="achievement_16h_desc">Complete a 16h+ fast (Longest: %1$s)</string>
+    <string name="achievement_18h_desc">Complete an 18h+ fast (Longest: %1$s)</string>
+    <string name="achievement_24h_desc">Complete a 24h+ fast (Longest: %1$s)</string>
+    <string name="achievement_7d_desc">Reach a 7-day streak (Current: %1$dd)</string>
 
     <!-- Session Editor Sheet -->
     <string name="edit_record_title">Edit Record</string>

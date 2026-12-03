@@ -1,5 +1,7 @@
 package com.fastingtracker.presentation.progress
 
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -7,14 +9,17 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
@@ -57,13 +63,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -77,6 +82,7 @@ import com.fastingtracker.domain.model.FastingSession
 import com.fastingtracker.domain.model.Plan
 import com.fastingtracker.domain.usecase.statistics.AchievementKey
 import com.fastingtracker.presentation.components.DateTimePickerFlow
+import com.fastingtracker.presentation.components.FastingVisuals
 import com.fastingtracker.ui.theme.LocalFastingColors
 import java.time.Duration
 import java.time.Instant
@@ -86,9 +92,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.max
-
-private val HISTORY_MOODS = listOf("😫", "😐", "🙂", "😊", "✨")
 
 @Composable
 fun ProgressScreen(
@@ -102,6 +107,7 @@ fun ProgressScreen(
     var editingSession by remember { mutableStateOf<FastingSession?>(null) }
     var showAddSheet by remember { mutableStateOf(false) }
     var editorValidationError by remember { mutableStateOf<String?>(null) }
+    var selectedAchievementId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
@@ -149,7 +155,7 @@ fun ProgressScreen(
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Header with + Manual Add
+                    // Header with unified "Stats" title + Manual Add
                     item {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -190,7 +196,7 @@ fun ProgressScreen(
                         }
                     }
 
-                    // 2x2 Organic Minimal Summary Cards
+                    // 2x2 Organic Minimal Summary Cards (Vector Icons)
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Row(
@@ -200,13 +206,13 @@ fun ProgressScreen(
                                 MetricCard(
                                     title = stringResource(R.string.total_fasts),
                                     value = uiState.statistics.totalSessions.toString(),
-                                    emoji = "✓",
+                                    iconRes = R.drawable.ic_ft_stat_total,
                                     modifier = Modifier.weight(1f)
                                 )
                                 MetricCard(
                                     title = stringResource(R.string.current_streak),
                                     value = "${uiState.statistics.currentStreak}d",
-                                    emoji = "🔥",
+                                    iconRes = R.drawable.ic_ft_phase_fat_burning,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
@@ -217,54 +223,158 @@ fun ProgressScreen(
                                 MetricCard(
                                     title = stringResource(R.string.longest_fast),
                                     value = String.format(Locale.US, "%.1fh", uiState.statistics.longestFastingTimeHours),
-                                    emoji = "🏆",
+                                    iconRes = R.drawable.ic_ft_stat_longest,
                                     modifier = Modifier.weight(1f)
                                 )
                                 MetricCard(
                                     title = stringResource(R.string.average_fast),
                                     value = String.format(Locale.US, "%.1fh", uiState.statistics.averageFastingTimeHours),
-                                    emoji = "◔",
+                                    iconRes = R.drawable.ic_ft_stat_average,
                                     modifier = Modifier.weight(1f)
                                 )
                             }
                         }
                     }
 
-                    // Achievement Badges
+                    // Interactive Achievement Badges (Vector Icons + Tap to view criteria/progress)
                     if (uiState.statistics.achievements.isNotEmpty()) {
                         item {
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                items(uiState.statistics.achievements, key = { it.id }) { achievement ->
-                                    val labelRes = when (achievement.labelKey) {
-                                        AchievementKey.FIRST_FAST -> R.string.achievement_first_fast
-                                        AchievementKey.CLUB_16H -> R.string.achievement_16h
-                                        AchievementKey.CLUB_18H -> R.string.achievement_18h
-                                        AchievementKey.WARRIOR_24H -> R.string.achievement_24h
-                                        AchievementKey.STREAK_7_DAYS -> R.string.achievement_7d
-                                    }
-                                    Surface(
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = if (achievement.unlocked) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer,
-                                        border = BorderStroke(
-                                            1.dp,
-                                            if (achievement.unlocked) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f) else fastingColors.cardBorder
-                                        )
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    items(uiState.statistics.achievements, key = { it.id }) { achievement ->
+                                        val labelRes = FastingVisuals.achievementTitleRes(achievement.labelKey)
+                                        val iconRes = FastingVisuals.achievementIconRes(achievement.labelKey)
+                                        val isSelected = selectedAchievementId == achievement.id
+
+                                        Surface(
+                                            onClick = {
+                                                selectedAchievementId = if (isSelected) null else achievement.id
+                                            },
+                                            shape = RoundedCornerShape(16.dp),
+                                            color = if (achievement.unlocked) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer,
+                                            border = BorderStroke(
+                                                width = if (isSelected) 1.5.dp else 1.dp,
+                                                color = when {
+                                                    isSelected -> MaterialTheme.colorScheme.primary
+                                                    achievement.unlocked -> MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                                                    else -> fastingColors.cardBorder
+                                                }
+                                            )
                                         ) {
-                                            Text(
-                                                text = achievement.emoji,
-                                                fontSize = 15.sp,
-                                                color = if (achievement.unlocked) Color.Unspecified else Color.Unspecified.copy(alpha = 0.35f)
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(iconRes),
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp),
+                                                    tint = if (achievement.unlocked) {
+                                                        MaterialTheme.colorScheme.primary
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+                                                    }
+                                                )
+                                                Text(
+                                                    text = stringResource(labelRes),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = if (achievement.unlocked) {
+                                                        MaterialTheme.colorScheme.onSurface
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+
+                                val activeAchievement = uiState.statistics.achievements.firstOrNull {
+                                    it.id == selectedAchievementId
+                                }
+                                AnimatedVisibility(visible = activeAchievement != null) {
+                                    activeAchievement?.let { ach ->
+                                        val longestFormatted = String.format(Locale.US, "%.1fh", uiState.statistics.longestFastingTimeHours)
+                                        val criteriaText = when (ach.labelKey) {
+                                            AchievementKey.FIRST_FAST -> stringResource(
+                                                R.string.achievement_first_fast_desc,
+                                                uiState.statistics.totalSessions.coerceAtMost(1)
                                             )
-                                            Text(
-                                                text = stringResource(labelRes),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = if (achievement.unlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                                            )
+                                            AchievementKey.CLUB_16H -> stringResource(R.string.achievement_16h_desc, longestFormatted)
+                                            AchievementKey.CLUB_18H -> stringResource(R.string.achievement_18h_desc, longestFormatted)
+                                            AchievementKey.WARRIOR_24H -> stringResource(R.string.achievement_24h_desc, longestFormatted)
+                                            AchievementKey.STREAK_7_DAYS -> stringResource(R.string.achievement_7d_desc, uiState.statistics.currentStreak)
+                                        }
+
+                                        Surface(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            shape = RoundedCornerShape(16.dp),
+                                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                            border = BorderStroke(1.dp, fastingColors.cardBorder)
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(14.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(34.dp)
+                                                        .clip(CircleShape)
+                                                        .background(if (ach.unlocked) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    Icon(
+                                                        painter = painterResource(FastingVisuals.achievementIconRes(ach.labelKey)),
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                        tint = if (ach.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Row(
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                    ) {
+                                                        Text(
+                                                            text = stringResource(FastingVisuals.achievementTitleRes(ach.labelKey)),
+                                                            style = MaterialTheme.typography.titleSmall
+                                                        )
+                                                        Surface(
+                                                            shape = CircleShape,
+                                                            color = if (ach.unlocked) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer
+                                                        ) {
+                                                            Text(
+                                                                text = stringResource(
+                                                                    if (ach.unlocked) R.string.achievement_unlocked_badge
+                                                                    else R.string.achievement_locked_badge
+                                                                ),
+                                                                style = MaterialTheme.typography.labelSmall,
+                                                                color = if (ach.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                                            )
+                                                        }
+                                                    }
+                                                    Spacer(modifier = Modifier.height(3.dp))
+                                                    Text(
+                                                        text = criteriaText,
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                                IconButton(
+                                                    onClick = { selectedAchievementId = null },
+                                                    modifier = Modifier.size(24.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Rounded.Close,
+                                                        contentDescription = stringResource(R.string.close),
+                                                        modifier = Modifier.size(16.dp),
+                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -272,12 +382,12 @@ fun ProgressScreen(
                         }
                     }
 
-                    // Upgraded Weekly Rounded Bar Chart
+                    // Saturated 7-Day Bar Chart with Right-Aligned Scale Ticks
                     item {
                         WeeklyChartCard(sessions = uiState.sessionHistory)
                     }
 
-                    // Monthly Rhythm Heatmap
+                    // Monthly Rhythm Heatmap with Explicit Weekday Header Row & Compact 4-Level Legend
                     item {
                         MonthlyHeatmapCard(sessions = uiState.sessionHistory)
                     }
@@ -377,7 +487,7 @@ fun ProgressScreen(
 private fun MetricCard(
     title: String,
     value: String,
-    emoji: String,
+    @DrawableRes iconRes: Int,
     modifier: Modifier = Modifier
 ) {
     val fastingColors = LocalFastingColors.current
@@ -398,7 +508,12 @@ private fun MetricCard(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Text(text = emoji, fontSize = 14.sp)
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -425,8 +540,9 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
         }
     }
     var selectedIdx by remember { mutableIntStateOf(6) }
-    val maxHours = max(hoursPerDay.maxOrNull() ?: 0.0, 24.0)
+    val maxHours = max(ceil(hoursPerDay.maxOrNull() ?: 0.0), 24.0)
     val goalHours = 16.0
+    val plotHeightDp = 124.dp
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -446,91 +562,170 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
                 )
                 val selDate = last7Days[selectedIdx]
                 val selDayName = selDate.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
-                Text(
-                    text = "$selDayName · ${String.format(Locale.US, "%.1fh", hoursPerDay[selectedIdx])}",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Surface(
+                    shape = CircleShape,
+                    color = fastingColors.fastSoftBg
+                ) {
+                    Text(
+                        text = "$selDayName · ${String.format(Locale.US, "%.1fh", hoursPerDay[selectedIdx])}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(144.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
             ) {
-                // Dashed 16h Goal Reference Line
-                val goalFraction = (1f - (goalHours / maxHours).toFloat()).coerceIn(0.05f, 0.95f)
-                val primaryColor = MaterialTheme.colorScheme.primary
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val y = size.height * goalFraction
-                    drawLine(
-                        color = primaryColor.copy(alpha = 0.4f),
-                        start = Offset(0f, y),
-                        end = Offset(size.width, y),
-                        strokeWidth = 1.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
-                    )
-                }
+                // Bars + Dashed 16h Reference Line + Day Labels
+                Column(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(plotHeightDp)
+                    ) {
+                        val goalFractionFromTop = (1f - (goalHours / maxHours).toFloat()).coerceIn(0.05f, 0.95f)
+                        val primaryColor = MaterialTheme.colorScheme.primary
+                        val trackBorder = fastingColors.cardBorder
 
-                // Rounded Bars
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    last7Days.forEachIndexed { idx, date ->
-                        val hrs = hoursPerDay[idx]
-                        val isSelected = idx == selectedIdx
-                        val heightFraction = if (hrs <= 0.0) 0.04f else (hrs / maxHours).toFloat().coerceIn(0.06f, 1f)
-
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { selectedIdx = idx },
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Bottom
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
-                                contentAlignment = Alignment.BottomCenter
-                            ) {
-                                val barModifier = Modifier
-                                    .width(22.dp)
-                                    .height((112f * heightFraction).dp)
-                                    .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 3.dp, bottomEnd = 3.dp))
-                                if (hrs <= 0.0) {
-                                    Box(modifier = barModifier.background(fastingColors.ringTrack))
-                                } else if (isSelected) {
-                                    Box(
-                                        modifier = barModifier.background(
-                                            Brush.verticalGradient(
-                                                listOf(fastingColors.fastGradientStart, fastingColors.fastGradientEnd)
-                                            )
-                                        )
-                                    )
-                                } else {
-                                    Box(modifier = barModifier.background(fastingColors.fastSoftBg))
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = date.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val goalY = size.height * goalFractionFromTop
+                            drawLine(
+                                color = primaryColor.copy(alpha = 0.55f),
+                                start = Offset(0f, goalY),
+                                end = Offset(size.width, goalY),
+                                strokeWidth = 1.dp.toPx(),
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+                            )
+                            drawLine(
+                                color = trackBorder,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
                             )
                         }
+
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.Bottom
+                        ) {
+                            last7Days.forEachIndexed { idx, _ ->
+                                val hrs = hoursPerDay[idx]
+                                val isSelected = idx == selectedIdx
+                                val heightFraction = if (hrs <= 0.0) 0.04f else (hrs / maxHours).toFloat().coerceIn(0.07f, 1f)
+                                val barShape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 3.dp, bottomEnd = 3.dp)
+
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable { selectedIdx = idx },
+                                    contentAlignment = Alignment.BottomCenter
+                                ) {
+                                    val barModifier = Modifier
+                                        .width(22.dp)
+                                        .height(plotHeightDp * heightFraction)
+                                        .clip(barShape)
+
+                                    when {
+                                        hrs <= 0.0 -> {
+                                            Box(
+                                                modifier = barModifier
+                                                    .background(fastingColors.ringTrack)
+                                                    .then(
+                                                        if (isSelected) Modifier.border(
+                                                            1.dp,
+                                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                                                            barShape
+                                                        ) else Modifier
+                                                    )
+                                            )
+                                        }
+                                        isSelected -> {
+                                            Box(
+                                                modifier = barModifier.background(
+                                                    Brush.verticalGradient(
+                                                        listOf(fastingColors.fastGradientStart, fastingColors.fastGradientEnd)
+                                                    )
+                                                )
+                                            )
+                                        }
+                                        hrs >= goalHours -> {
+                                            Box(modifier = barModifier.background(fastingColors.fastGradientStart))
+                                        }
+                                        else -> {
+                                            Box(modifier = barModifier.background(fastingColors.fastGradientEnd.copy(alpha = 0.72f)))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        last7Days.forEachIndexed { idx, date ->
+                            val isSelected = idx == selectedIdx
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clickable { selectedIdx = idx },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = date.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                // Right-Aligned Y-Axis Scale Ticks (0h / 12h / 16h / 24h+)
+                val ceilingHours = maxHours.toInt()
+                val ticks = remember(ceilingHours) {
+                    listOf(ceilingHours, 16, 12, 0).distinct()
+                }
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .width(30.dp)
+                        .height(plotHeightDp)
+                ) {
+                    val containerHeight = maxHeight
+                    ticks.forEach { tick ->
+                        val fractionFromTop = (1f - (tick.toFloat() / maxHours.toFloat())).coerceIn(0f, 1f)
+                        val yOffset = (containerHeight - 12.dp) * fractionFromTop
+                        Text(
+                            text = "${tick}h",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontSize = 10.sp,
+                            color = if (tick == 16) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = if (tick == 16) FontWeight.SemiBold else FontWeight.Normal,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .offset(y = yOffset)
+                        )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.weekly_target_label, goalHours.toInt()),
                 style = MaterialTheme.typography.labelSmall,
@@ -561,6 +756,15 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
     val daysInMonth = displayedMonth.lengthOfMonth()
     val firstDayOffset = displayedMonth.atDay(1).dayOfWeek.value - 1 // Mon = 0
     val monthFormatter = remember { DateTimeFormatter.ofPattern("yyyy / MM") }
+    val weekdayLabels = listOf(
+        R.string.weekday_mon,
+        R.string.weekday_tue,
+        R.string.weekday_wed,
+        R.string.weekday_thu,
+        R.string.weekday_fri,
+        R.string.weekday_sat,
+        R.string.weekday_sun
+    )
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -609,6 +813,24 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
             }
 
             Spacer(modifier = Modifier.height(12.dp))
+
+            // Explicit Monday-first Weekday Header Row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                weekdayLabels.forEach { dayRes ->
+                    Text(
+                        text = stringResource(dayRes),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             val totalCells = firstDayOffset + daysInMonth
             val rows = (totalCells + 6) / 7
@@ -661,9 +883,45 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
                 }
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Compact 4-Level Intensity Legend (0h .. 16h+)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.heatmap_legend_min),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                listOf(
+                    fastingColors.heatmap0,
+                    fastingColors.heatmap1,
+                    fastingColors.heatmap2,
+                    fastingColors.heatmap3
+                ).forEach { swatch ->
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 2.dp)
+                            .size(11.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(swatch)
+                    )
+                }
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.heatmap_legend_max),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
             selectedDate?.let { date ->
                 val hrs = dailyHours[date] ?: 0.0
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -700,7 +958,7 @@ private fun HistoryRowCard(
     val mins = duration.toMinutes() % 60
     val dateStr = startZdt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"))
     val timeRange = "${startZdt.format(DateTimeFormatter.ofPattern("HH:mm"))} → ${endZdt.format(DateTimeFormatter.ofPattern("HH:mm"))}"
-    val moodEmoji = session.mood?.let { HISTORY_MOODS.getOrNull(it - 1) }
+    val moodOption = FastingVisuals.moodOption(session.mood)
 
     Surface(
         onClick = onClick,
@@ -731,8 +989,13 @@ private fun HistoryRowCard(
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
-                    if (moodEmoji != null) {
-                        Text(text = moodEmoji, fontSize = 14.sp)
+                    if (moodOption != null) {
+                        Icon(
+                            painter = painterResource(moodOption.iconRes),
+                            contentDescription = stringResource(moodOption.labelRes),
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     }
                 }
                 Text(
@@ -757,11 +1020,22 @@ private fun HistoryRowCard(
                     color = MaterialTheme.colorScheme.primary
                 )
                 if (hours >= 16) {
-                    Text(
-                        text = "★ ${hours}h",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_ft_goal_reached),
+                            contentDescription = null,
+                            modifier = Modifier.size(12.dp),
+                            tint = MaterialTheme.colorScheme.tertiary
+                        )
+                        Text(
+                            text = "${hours}h",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
                 }
             }
         }
@@ -894,18 +1168,16 @@ private fun SessionEditorSheet(
                 }
             }
 
-            // Optional Mood
+            // Optional 5 Vector Mood Chips
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                HISTORY_MOODS.forEachIndexed { idx, emoji ->
-                    val moodVal = idx + 1
-                    val selected = selectedMood == moodVal
-                    Box(
+                FastingVisuals.MOOD_OPTIONS.forEach { moodOption ->
+                    val selected = selectedMood == moodOption.value
+                    Column(
                         modifier = Modifier
                             .weight(1f)
-                            .height(42.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (selected) fastingColors.fastSoftBg else MaterialTheme.colorScheme.surfaceContainer)
                             .border(
@@ -913,10 +1185,24 @@ private fun SessionEditorSheet(
                                 color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
                                 shape = RoundedCornerShape(12.dp)
                             )
-                            .clickable { selectedMood = if (selected) null else moodVal },
-                        contentAlignment = Alignment.Center
+                            .clickable { selectedMood = if (selected) null else moodOption.value }
+                            .padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text(text = emoji, fontSize = 19.sp)
+                        Icon(
+                            painter = painterResource(moodOption.iconRes),
+                            contentDescription = stringResource(moodOption.labelRes),
+                            modifier = Modifier.size(20.dp),
+                            tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = stringResource(moodOption.labelRes),
+                            fontSize = 10.sp,
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }

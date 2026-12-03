@@ -11,6 +11,7 @@ import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.fastingtracker.MainActivity
@@ -167,7 +168,7 @@ class NotificationHelper @Inject constructor(
             if (effectiveBody != null) compatBuilder.setContentText(effectiveBody)
             if (!minimalStyle) {
                 compatBuilder.addAction(
-                    R.drawable.ic_notification_complete,
+                    R.drawable.ic_ft_goal_reached_solid,
                     context.getString(R.string.end_fast),
                     endFastIntent
                 )
@@ -179,18 +180,28 @@ class NotificationHelper @Inject constructor(
     }
 
     private fun phaseIconRes(progress: FastingProgress): Int {
-        if (progress.isGoalReached) return R.drawable.ic_phase_goal_reached
+        if (progress.isGoalReached) return R.drawable.ic_ft_goal_reached_solid
         return when (progress.phaseMilestone) {
-            FastingSubPhase.FAT_BURNING -> R.drawable.ic_phase_fat_burning
-            FastingSubPhase.KETOSIS,
-            FastingSubPhase.DEEP_KETOSIS -> R.drawable.ic_phase_ketosis
-            FastingSubPhase.AUTOPHAGY,
-            FastingSubPhase.EXTENDED_FASTING,
-            FastingSubPhase.DEEP_AUTOPHAGY -> R.drawable.ic_phase_autophagy
-            else -> R.drawable.ic_phase_settling
+            FastingSubPhase.FAT_BURNING -> R.drawable.ic_ft_phase_fat_burning_solid
+            FastingSubPhase.KETOSIS -> R.drawable.ic_ft_phase_ketosis_solid
+            FastingSubPhase.DEEP_KETOSIS -> R.drawable.ic_ft_phase_deep_ketosis_solid
+            FastingSubPhase.AUTOPHAGY -> R.drawable.ic_ft_phase_autophagy_solid
+            FastingSubPhase.EXTENDED_FASTING -> R.drawable.ic_ft_phase_deep_autophagy_solid
+            FastingSubPhase.DEEP_AUTOPHAGY -> R.drawable.ic_ft_phase_extended_reset_solid
+            else -> R.drawable.ic_ft_phase_settling_solid
         }
     }
 
+    private fun milestoneIconRes(milestone: FastingMilestone): Int = when (milestone) {
+        FastingMilestone.FAT_BURNING -> R.drawable.ic_ft_phase_fat_burning_solid
+        FastingMilestone.KETOSIS -> R.drawable.ic_ft_phase_ketosis_solid
+        FastingMilestone.DEEP_KETOSIS -> R.drawable.ic_ft_phase_deep_ketosis_solid
+        FastingMilestone.AUTOPHAGY -> R.drawable.ic_ft_phase_autophagy_solid
+        FastingMilestone.EXTENDED_48H -> R.drawable.ic_ft_phase_deep_autophagy_solid
+        FastingMilestone.EXTENDED_72H -> R.drawable.ic_ft_phase_extended_reset_solid
+    }
+
+    @RequiresApi(36)
     private fun buildAndroid16LiveUpdate(
         progress: FastingProgress,
         iconRes: Int,
@@ -253,7 +264,7 @@ class NotificationHelper @Inject constructor(
         }
         if (!minimalStyle) {
             val endAction = Notification.Action.Builder(
-                Icon.createWithResource(context, R.drawable.ic_notification_complete),
+                Icon.createWithResource(context, R.drawable.ic_ft_goal_reached_solid),
                 context.getString(R.string.end_fast),
                 endFastIntent
             ).build()
@@ -315,7 +326,7 @@ class NotificationHelper @Inject constructor(
         } else title
         val effectiveBody = if (minimalStyle) null else body
 
-        val iconRes = R.drawable.ic_phase_eating
+        val iconRes = R.drawable.ic_ft_eating_solid
         val notification = if (Build.VERSION.SDK_INT >= 36) {
             val totalUnits = (eatingHours.coerceAtLeast(1)) * 10
             val currentUnits = ((elapsedSeconds.toDouble() / 3600.0) * 10.0)
@@ -345,7 +356,7 @@ class NotificationHelper @Inject constructor(
             if (effectiveBody != null) builder.setContentText(effectiveBody)
             if (!minimalStyle) {
                 val startAction = Notification.Action.Builder(
-                    Icon.createWithResource(context, R.drawable.ic_phase_settling),
+                    Icon.createWithResource(context, R.drawable.ic_ft_phase_settling_solid),
                     context.getString(R.string.start_fasting),
                     openIntent
                 ).build()
@@ -375,7 +386,7 @@ class NotificationHelper @Inject constructor(
             if (effectiveBody != null) compatBuilder.setContentText(effectiveBody)
             if (!minimalStyle) {
                 compatBuilder.addAction(
-                    R.drawable.ic_phase_settling,
+                    R.drawable.ic_ft_phase_settling_solid,
                     context.getString(R.string.start_fasting),
                     openIntent
                 )
@@ -401,7 +412,7 @@ class NotificationHelper @Inject constructor(
         val desc = milestoneDescription(milestone)
 
         val notification = NotificationCompat.Builder(context, CHANNEL_MILESTONE)
-            .setSmallIcon(R.drawable.ic_notification_milestone)
+            .setSmallIcon(milestoneIconRes(milestone))
             .setContentTitle(title)
             .setContentText(desc)
             .setContentIntent(contentIntent)
@@ -424,7 +435,7 @@ class NotificationHelper @Inject constructor(
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_REMINDER)
-            .setSmallIcon(R.drawable.ic_notification_complete)
+            .setSmallIcon(R.drawable.ic_ft_goal_reached_solid)
             .setContentTitle(context.getString(R.string.notif_complete_title))
             .setContentText(context.getString(R.string.notif_complete_body, durationHours))
             .setContentIntent(contentIntent)

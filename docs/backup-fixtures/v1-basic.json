@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "exportedAtMillis": 1764489600000,
+  "plans": [
+    {
+      "id": 1,
+      "name": "16:8",
+      "planType": "DAILY",
+      "fastingHours": 16,
+      "eatingHours": 8,
+      "isDefault": true
+    },
+    {
+      "id": 2,
+      "name": "18:6",
+      "planType": "DAILY",
+      "fastingHours": 18,
+      "eatingHours": 6,
+      "isDefault": true
+    },
+    {
+      "id": 5,
+      "name": "24h",
+      "planType": "TARGET",
+      "fastingHours": 24,
+      "eatingHours": null,
+      "isDefault": true
+    },
+    {
+      "id": 42,
+      "name": "Custom 15:9",
+      "planType": "DAILY",
+      "fastingHours": 15,
+      "eatingHours": 9,
+      "isDefault": false
+    }
+  ],
+  "sessions": [
+    {
+      "startTimeMillis": 1764208800000,
+      "endTimeMillis": 1764268200000,
+      "planId": 1,
+      "mood": 4,
+      "notes": "Steady energy through the morning"
+    },
+    {
+      "startTimeMillis": 1764295200000,
+      "endTimeMillis": 1764351000000,
+      "planId": 42,
+      "mood": 5,
+      "notes": "自定义计划轻松达标"
+    },
+    {
+      "startTimeMillis": 1764381600000,
+      "endTimeMillis": 1764471600000,
+      "planId": 5,
+      "mood": null,
+      "notes": null
+    }
+  ]
+}
