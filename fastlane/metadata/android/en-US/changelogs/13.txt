@@ -1,0 +1,6 @@
+v2.1.0:
+- Unified 28-icon Organic Minimal vector system across UI, notifications, and live surfaces
+- Complete 360° hero progress ring with clickable milestone nodes and 12 o'clock goal halo
+- Switch plans mid-fast with instant target, alert, widget, and Live Update recalculation
+- Tappable phase pill opens the 0h–72h Metabolic Timeline; calm completion summary card
+- Stats polish: unified title, interactive badges, saturated 7-day chart, and heatmap weekday headers

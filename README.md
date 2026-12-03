@@ -15,10 +15,11 @@
 
 <table>
   <tr>
-    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" alt="Timer (Light)" width="200"/></td>
-    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_home_dark.png" alt="Timer (Dark)" width="200"/></td>
-    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_stats.png" alt="Progress & Stats" width="200"/></td>
-    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_settings.png" alt="Settings & Privacy" width="200"/></td>
+    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" alt="Timer (Light)" width="175"/></td>
+    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_home_dark.png" alt="Timer (Dark)" width="175"/></td>
+    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_stats.png" alt="Stats & Rhythm" width="175"/></td>
+    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_settings.png" alt="Settings & Privacy" width="175"/></td>
+    <td><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_live_update.png" alt="Live Updates & Super Island" width="175"/></td>
   </tr>
 </table>
 
