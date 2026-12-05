@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fasten-Tracker</string>
+
+    <!-- Navigation (3-Tab) -->
+    <string name="nav_timer">Timer</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Common -->
+    <string name="cancel">Abbrechen</string>
+    <string name="confirm">Bestätigen</string>
+    <string name="save">Speichern</string>
+    <string name="create">Erstellen</string>
+    <string name="delete">Löschen</string>
+    <string name="ok">OK</string>
+    <string name="retry">Wiederholen</string>
+    <string name="done">Fertig</string>
+    <string name="close">Schließen</string>
+
+    <!-- Timer Screen -->
+    <string name="start_fasting">Fasten starten</string>
+    <string name="end_fast">Fasten beenden</string>
+    <string name="adjust_start_time">Startzeit anpassen</string>
+    <string name="remaining_label">Verbleibend</string>
+    <string name="elapsed_label">Vergangen</string>
+    <string name="eating_window_label">Essensfenster</string>
+    <string name="eating_elapsed_label">Essen</string>
+    <string name="ready_to_fast">Bereit, wann immer du willst</string>
+    <string name="elapsed_compact_percent">%1$s vergangen · %2$d%%</string>
+    <string name="remaining_compact_percent">%1$s übrig · %2$d%%</string>
+    <string name="goal_reached_badge">Ziel erreicht (+%1$s)</string>
+    <string name="started_at_label">Gestartet</string>
+    <string name="target_end_label">Zielende</string>
+    <string name="last_ended_label">Zuletzt beendet</string>
+    <string name="suggested_next_label">Nächstes Fasten</string>
+    <string name="streak_days_short">%1$dT</string>
+    <string name="tomorrow_prefix">Morgen %1$s</string>
+    <string name="yesterday_prefix">Gestern %1$s</string>
+
+    <!-- Metabolic Phases & Milestones -->
+    <string name="phase_settling">Blutzucker sinkt</string>
+    <string name="phase_fat_burning">Fettverbrennung</string>
+    <string name="phase_ketosis">Ketose</string>
+    <string name="phase_deep_ketosis">Tiefe Ketose</string>
+    <string name="phase_autophagy">Autophagie</string>
+    <string name="phase_deep_autophagy">Tiefe Autophagie</string>
+    <string name="phase_extended_reset">Tiefen-Reset</string>
+
+    <string name="milestone_0h_desc">Nach der letzten Mahlzeit klingt die Verdauung ab und der Insulinspiegel sinkt.</string>
+    <string name="milestone_12h_desc">Glykogenspeicher leeren sich und der Körper schaltet auf Fettverbrennung um.</string>
+    <string name="milestone_16h_desc">Ketonwerte steigen und unterstützen gleichmäßige Energie und mentale Klarheit.</string>
+    <string name="milestone_18h_desc">Die Ketonproduktion vertieft sich und das Wachstumshormon beginnt zu steigen.</string>
+    <string name="milestone_24h_desc">Zellen aktivieren die Selbsterneuerung und recyceln beschädigte Bestandteile.</string>
+    <string name="milestone_48h_desc">Tiefere Zellregeneration. Achte auf ausreichend Wasser und Elektrolyte.</string>
+    <string name="milestone_72h_desc">Fortgeschrittenes Langzeitfasten. Höre auf deinen Körper und brich das Fasten sanft.</string>
+    <string name="milestone_unlocked">Erreicht</string>
+    <string name="milestone_locked">Bevorstehend</string>
+    <string name="metabolic_timeline_title">Stoffwechsel-Verlauf</string>
+    <string name="metabolic_current_badge">Aktuell</string>
+    <string name="metabolic_next_countdown">Nächste: %1$s in %2$s</string>
+    <string name="metabolic_all_reached">Alle Stoffwechsel-Meilensteine erreicht</string>
+
+    <!-- Plan Sheet -->
+    <string name="plans_sheet_title">Fastenpläne</string>
+    <string name="plan_group_daily">Tägliches Intervallfasten</string>
+    <string name="plan_group_extended">Langzeitfasten (Wasser &amp; Elektrolyte)</string>
+    <string name="plan_group_custom">Eigene Pläne</string>
+    <string name="plan_daily_desc">%1$dh Fasten · %2$dh Essen</string>
+    <string name="plan_extended_desc">%1$dh Langzeitfasten</string>
+    <string name="new_custom_plan">Neuer Plan</string>
+    <string name="create_plan_title">Eigenen Plan erstellen</string>
+    <string name="plan_name_label">Planname</string>
+    <string name="fasting_hours_label">Fastenstunden</string>
+    <string name="eating_hours_label">Essensfenster (optional)</string>
+    <string name="extended_fast_checkbox">Langzeitfasten (ohne festes Essensfenster)</string>
+    <string name="delete_plan_title">Plan löschen?</string>
+    <string name="delete_plan_message">\"%1$s\" löschen? Vergangene Fasteneinträge mit diesem Plan bleiben sicher erhalten.</string>
+    <string name="plan_deleted_toast">Plan gelöscht (Verlauf erhalten)</string>
+    <string name="plan_switched_toast">Gewechselt zu %1$s</string>
+
+    <!-- Time Adjust & End Fast Sheet -->
+    <string name="adjust_start_sheet_title">Startzeit anpassen</string>
+    <string name="quick_now">Jetzt</string>
+    <string name="quick_30m_ago">Vor 30 Min.</string>
+    <string name="quick_1h_ago">Vor 1 Std.</string>
+    <string name="quick_2h_ago">Vor 2 Std.</string>
+    <string name="pick_exact_time">Genaues Datum &amp; Uhrzeit wählen</string>
+    <string name="end_fast_confirm_title">Fasten beenden?</string>
+    <string name="end_fast_short_title">Unter 1 Stunde</string>
+    <string name="end_fast_short_desc">Dieses Fasten dauerte erst %1$s (unter 1 Std.). Beim Beenden wird es verworfen und nicht gespeichert.</string>
+    <string name="discard_fast">Fasten verwerfen</string>
+    <string name="keep_fasting">Weiter fasten</string>
+    <string name="save_fast">Fasten speichern</string>
+    <string name="mood_optional_label">Wie fühlst du dich? (optional)</string>
+    <string name="mood_tough">Zäh</string>
+    <string name="mood_neutral">Neutral</string>
+    <string name="mood_steady">Stabil</string>
+    <string name="mood_good">Gut</string>
+    <string name="mood_radiant">Klar</string>
+    <string name="note_optional_placeholder">Kurze Notiz hinzufügen (optional)</string>
+    <string name="fast_saved_toast">Fasten im Verlauf gespeichert</string>
+    <string name="fast_discarded_toast">Fasten unter 1 Stunde verworfen</string>
+    <string name="end_time_label">Endzeit</string>
+    <string name="completion_title">Fasten abgeschlossen</string>
+    <string name="completion_goal_reached">Ziel erreicht</string>
+    <string name="completion_highest_phase">Höchste Phase</string>
+    <string name="completion_streak">Serie</string>
+    <string name="completion_continue">Zum Essensfenster</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Statistik</string>
+    <string name="log_past_fast">Nachtragen</string>
+    <string name="total_fasts">Gesamt</string>
+    <string name="current_streak">Serie</string>
+    <string name="longest_fast">Längstes</string>
+    <string name="average_fast">Schnitt</string>
+    <string name="weekly_overview">Letzte 7 Tage</string>
+    <string name="weekly_target_label">%1$dh Ziel</string>
+    <string name="monthly_heatmap">Monatsrhythmus</string>
+    <string name="fasting_history">Verlauf</string>
+    <string name="tap_to_edit_hint">Tippen zum Bearbeiten oder Löschen</string>
+    <string name="no_history_yet">Noch keine abgeschlossenen Fasten. Deine Reise beginnt mit dem ersten Fasten.</string>
+    <string name="heatmap_no_record">Kein Eintrag</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">M</string>
+    <string name="weekday_tue">D</string>
+    <string name="weekday_wed">M</string>
+    <string name="weekday_thu">D</string>
+    <string name="weekday_fri">F</string>
+    <string name="weekday_sat">S</string>
+    <string name="weekday_sun">S</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_fast">Erstes Fasten</string>
+    <string name="achievement_16h">16h-Club</string>
+    <string name="achievement_18h">18h-Club</string>
+    <string name="achievement_24h">24h-Meister</string>
+    <string name="achievement_7d">7-Tage-Serie</string>
+    <string name="achievement_unlocked_badge">Freigeschaltet</string>
+    <string name="achievement_locked_badge">In Arbeit</string>
+    <string name="achievement_first_fast_desc">Schließe dein erstes Fasten ab (%1$d/1)</string>
+    <string name="achievement_16h_desc">Schließe ein 16h+ Fasten ab (Längstes: %1$s)</string>
+    <string name="achievement_18h_desc">Schließe ein 18h+ Fasten ab (Längstes: %1$s)</string>
+    <string name="achievement_24h_desc">Schließe ein 24h+ Fasten ab (Längstes: %1$s)</string>
+    <string name="achievement_7d_desc">Erreiche eine 7-Tage-Serie (Aktuell: %1$dT)</string>
+
+    <!-- Session Editor Sheet -->
+    <string name="edit_record_title">Eintrag bearbeiten</string>
+    <string name="add_record_title">Fasten nachtragen</string>
+    <string name="start_date_time">Start</string>
+    <string name="end_date_time">Ende</string>
+    <string name="calculated_duration">Dauer</string>
+    <string name="select_plan_label">Plan</string>
+    <string name="error_duration_range">Die Dauer muss zwischen 1 Stunde und 168 Stunden liegen.</string>
+    <string name="error_end_before_start">Die Endzeit muss nach der Startzeit liegen.</string>
+    <string name="error_future_time">Die Zeit darf nicht in der Zukunft liegen.</string>
+    <string name="error_session_overlap">Dieser Zeitraum überschneidet sich mit einem anderen Eintrag.</string>
+    <string name="delete_record_confirm">Diesen Fasteneintrag dauerhaft löschen?</string>
+    <string name="record_deleted_toast">Eintrag gelöscht</string>
+    <string name="record_updated_toast">Eintrag gespeichert</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_appearance">Erscheinungsbild</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="dynamic_color_title">Dynamische Farben</string>
+    <string name="dynamic_color_desc">An Hintergrundbild anpassen (aus bewahrt die ruhige Standardpalette)</string>
+    <string name="settings_language">Sprache</string>
+    <string name="lang_system">Systemstandard</string>
+    <string name="lang_english">English</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
+
+    <string name="settings_notifications">Benachrichtigungen</string>
+    <string name="notif_permission_required">Benachrichtigungsrecht nötig</string>
+    <string name="notif_permission_message">Aktiviere Benachrichtigungen für Meilensteine und Live-Timer-Updates.</string>
+    <string name="enable_permission">Einstellungen öffnen</string>
+    <string name="live_update_hint_title">Live-Updates / Super Island</string>
+    <string name="live_update_hint_desc">Erlaube hervorgehobene laufende Benachrichtigungen auf Sperrbildschirm und Statusleiste.</string>
+    <string name="notif_all_title">Benachrichtigungen aktivieren</string>
+    <string name="notif_ongoing_title">Laufender Statusleisten-Timer</string>
+    <string name="notif_ongoing_desc">Stiller Live-Timer in der Benachrichtigungsleiste</string>
+    <string name="notif_super_island_title">Super Island / Live-Update</string>
+    <string name="notif_super_island_desc">Timer in der Statusleiste &amp; erweiterten Ansicht hervorheben</string>
+    <string name="notif_lock_screen_title">Auf Sperrbildschirm zeigen</string>
+    <string name="notif_lock_screen_desc">Wenn aus, auf dem Sperrbildschirm verbergen (nach Entsperren sichtbar)</string>
+    <string name="notif_minimal_title">Minimaler Benachrichtigungsstil</string>
+    <string name="notif_minimal_desc">Nur Phase, Dauer &amp; Fortschritt zeigen (ohne Uhrzeiten &amp; Buttons)</string>
+    <string name="notif_milestone_title">Stoffwechsel-Meilensteine</string>
+    <string name="notif_milestone_desc">Hinweis bei 12h, 16h, 18h, 24h, 48h, 72h</string>
+    <string name="notif_complete_title">Ziel erreicht</string>
+    <string name="notif_complete_desc">Hinweis, wenn dein Fastenziel erreicht ist</string>
+
+    <string name="settings_data">Lokale Daten</string>
+    <string name="backup_desc" formatted="false">100% lokale JSON-Datei über die System-Dateiauswahl. Kein Upload.</string>
+    <string name="export_backup">Backup exportieren</string>
+    <string name="import_backup">Backup importieren</string>
+    <string name="export_success">Backup erfolgreich exportiert</string>
+    <string name="import_success">%1$d Pläne und %2$d Einträge importiert</string>
+    <string name="backup_error">Backup fehlgeschlagen: %1$s</string>
+
+    <string name="support_developer">Entwickler unterstützen</string>
+    <string name="support_developer_desc" formatted="false">Werbefrei, kein Tracking, 100% lokale Privatsphäre.</string>
+    <string name="support_now">Kaffee spendieren</string>
+    <string name="donation_dialog_title">Entwicklung unterstützen</string>
+    <string name="donation_dialog_message">Danke, dass du Fasten-Tracker nutzt! Deine Unterstützung hält die App kostenlos, privat und stetig verbessert.</string>
+    <string name="donation_dialog_foss_hint">Öffnet solocraft.app im Browser</string>
+    <string name="donation_price">$1.99</string>
+    <string name="maybe_later">Vielleicht später</string>
+    <string name="donation_processing">Wird verarbeitet…</string>
+    <string name="donation_success_title">Vielen Dank!</string>
+    <string name="donation_success_message">Deine Unterstützung bedeutet viel und hält Fasten-Tracker datenschutzfreundlich.</string>
+    <string name="donation_error_title">Kauf nicht verfügbar</string>
+    <string name="donation_error_message">Der Kauf konnte derzeit nicht abgeschlossen werden. Bitte versuche es später erneut.</string>
+
+    <string name="settings_about">Über</string>
+    <string name="about_solocraft">Made by SoloCraft</string>
+    <string name="about_solocraft_desc">solocraft.app · Minimalistische, private Indie-Apps</string>
+    <string name="about_source_code">Open Source (GPL-3.0)</string>
+    <string name="about_source_code_desc">Quellcode auf GitHub ansehen</string>
+    <string name="app_version">Version</string>
+    <string name="app_description">Ein ruhiger, datenschutzfreundlicher Intervallfasten-Tracker. Alle Daten bleiben auf deinem Gerät.</string>
+    <string name="view_disclaimer">Gesundheitshinweis &amp; Datenschutz</string>
+    <string name="disclaimer_title">Gesundheitshinweis</string>
+    <string name="disclaimer_message">Fasten-Tracker dient nur der persönlichen Gewohnheitsverfolgung und ersetzt keine medizinische Beratung. Konsultiere vor Beginn eines Fastenplans (insbesondere 24h+) oder bei Vorerkrankungen eine Ärztin oder einen Arzt.</string>
+    <string name="disclaimer_accept">Verstanden</string>
+    <string name="privacy_first_title">Datenschutz zuerst</string>
+    <string name="privacy_first_desc">Kein Konto, keine Analyse, keine Cloud-Synchronisation. Jeder Eintrag bleibt ausschließlich auf deinem Gerät.</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_ongoing_name">Live-Fastentimer</string>
+    <string name="channel_ongoing_desc">Aktueller Fastenfortschritt in Statusleiste und Sperrbildschirm</string>
+    <string name="channel_milestone_name">Stoffwechsel-Meilensteine</string>
+    <string name="channel_milestone_desc">Hinweise beim Erreichen von Stoffwechselphasen</string>
+    <string name="channel_reminder_name">Fastenziel-Alarme</string>
+    <string name="channel_reminder_desc">Hinweis beim Erreichen des Fastenziels</string>
+
+    <string name="notif_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notif_ongoing_goal_reached">%1$s · Ziel erreicht</string>
+    <string name="notif_ongoing_body_format">Gestartet %1$s · Ziel %2$s</string>
+    <string name="notif_eating_title_format">%1$s · Essensfenster</string>
+    <string name="notif_eating_body_format">Beendet %1$s · Nächstes Fasten %2$s</string>
+    <string name="notif_milestone_title_format">%1$s erreicht</string>
+    <string name="notif_complete_body">Du hast dein %1$dh-Fastenziel abgeschlossen. Stark!</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">Verfolge dein aktives Fasten oder Essensfenster auf einen Blick.</string>
+    <string name="widget_ready">Bereit zum Fasten</string>
+    <string name="shortcut_start_fast_short">Fasten starten</string>
+    <string name="shortcut_start_fast_long">Fasten starten</string>
+</resources>

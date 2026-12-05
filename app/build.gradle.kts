@@ -22,8 +22,8 @@ android {
         applicationId = "com.fastingtracker.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "2.1.0"
+        versionCode = 14
+        versionName = "2.1.1"
 
         testInstrumentationRunner = "com.fastingtracker.HiltTestRunner"
         vectorDrawables {
@@ -150,8 +150,9 @@ dependencies {
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("androidx.glance:glance-material3:1.1.1")
 
-    // Google Play Billing 8.x (play flavor only — keeps foss flavor 100% free of proprietary blobs)
+    // Google Play Billing 8.x & In-App Review (play flavor only — keeps foss flavor 100% free of proprietary blobs)
     "playImplementation"("com.android.billingclient:billing:8.3.0")
+    "playImplementation"("com.google.android.play:review-ktx:2.0.2")
 
     // Testing
     testImplementation("junit:junit:4.13.2")

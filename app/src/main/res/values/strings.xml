@@ -173,6 +173,12 @@
     <string name="lang_system">System Default</string>
     <string name="lang_english">English</string>
     <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
 
     <string name="settings_notifications">Notifications</string>
     <string name="notif_permission_required">Notification Permission Needed</string>
@@ -195,7 +201,7 @@
     <string name="notif_complete_desc">Alert when you reach your plan target</string>
 
     <string name="settings_data">Local Data</string>
-    <string name="backup_desc">100% local JSON file via system file picker. Never uploaded.</string>
+    <string name="backup_desc" formatted="false">100% local JSON file via system file picker. Never uploaded.</string>
     <string name="export_backup">Export Backup</string>
     <string name="import_backup">Import Backup</string>
     <string name="export_success">Backup exported successfully</string>
@@ -203,7 +209,7 @@
     <string name="backup_error">Backup failed: %1$s</string>
 
     <string name="support_developer">Support Developer</string>
-    <string name="support_developer_desc">Ad-free, zero tracking, 100% local privacy.</string>
+    <string name="support_developer_desc" formatted="false">Ad-free, zero tracking, 100% local privacy.</string>
     <string name="support_now">Buy a Coffee</string>
     <string name="donation_dialog_title">Support Development</string>
     <string name="donation_dialog_message">Thank you for using Fasting Tracker! Your support helps keep this app free, private, and continuously improved.</string>

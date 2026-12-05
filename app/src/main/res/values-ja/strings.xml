@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">断食トラッカー</string>
+
+    <!-- Navigation (3-Tab) -->
+    <string name="nav_timer">タイマー</string>
+    <string name="nav_stats">統計</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common -->
+    <string name="cancel">キャンセル</string>
+    <string name="confirm">確認</string>
+    <string name="save">保存</string>
+    <string name="create">作成</string>
+    <string name="delete">削除</string>
+    <string name="ok">OK</string>
+    <string name="retry">再試行</string>
+    <string name="done">完了</string>
+    <string name="close">閉じる</string>
+
+    <!-- Timer Screen -->
+    <string name="start_fasting">断食を開始</string>
+    <string name="end_fast">断食を終了</string>
+    <string name="adjust_start_time">開始時刻を調整</string>
+    <string name="remaining_label">残り時間</string>
+    <string name="elapsed_label">経過時間</string>
+    <string name="eating_window_label">食事ウィンドウ</string>
+    <string name="eating_elapsed_label">食事中</string>
+    <string name="ready_to_fast">いつでも始められます</string>
+    <string name="elapsed_compact_percent">%1$s 経過 · %2$d%%</string>
+    <string name="remaining_compact_percent">残り %1$s · %2$d%%</string>
+    <string name="goal_reached_badge">目標達成 (+%1$s)</string>
+    <string name="started_at_label">開始</string>
+    <string name="target_end_label">目標終了</string>
+    <string name="last_ended_label">前回終了</string>
+    <string name="suggested_next_label">次の断食</string>
+    <string name="streak_days_short">%1$d日</string>
+    <string name="tomorrow_prefix">明日 %1$s</string>
+    <string name="yesterday_prefix">昨日 %1$s</string>
+
+    <!-- Metabolic Phases & Milestones -->
+    <string name="phase_settling">血糖値安定</string>
+    <string name="phase_fat_burning">脂肪燃焼</string>
+    <string name="phase_ketosis">ケトーシス</string>
+    <string name="phase_deep_ketosis">ディープケトーシス</string>
+    <string name="phase_autophagy">オートファジー</string>
+    <string name="phase_deep_autophagy">深層オートファジー</string>
+    <string name="phase_extended_reset">ディープリセット</string>
+
+    <string name="milestone_0h_desc">最後の食事の消化が落ち着き、インスリン値が穏やかに下がり始めます。</string>
+    <string name="milestone_12h_desc">グリコーゲンが減少し、体が脂肪燃焼モードへと切り替わります。</string>
+    <string name="milestone_16h_desc">ケトン体が上昇し、安定したエネルギーとクリアな集中力を支えます。</string>
+    <string name="milestone_18h_desc">ケトン体生成がさらに深まり、成長ホルモンの分泌が高まり始めます。</string>
+    <string name="milestone_24h_desc">細胞の自己修復が活性化し、古い成分のリサイクルが始まります。</string>
+    <string name="milestone_48h_desc">より深い細胞再生フェーズです。水分と電解質をしっかり補給してください。</string>
+    <string name="milestone_72h_desc">上級の長期断食フェーズです。体調に耳を傾け、優しく回復食を摂ってください。</string>
+    <string name="milestone_unlocked">達成済み</string>
+    <string name="milestone_locked">未到達</string>
+    <string name="metabolic_timeline_title">代謝タイムライン</string>
+    <string name="metabolic_current_badge">現在</string>
+    <string name="metabolic_next_countdown">次の「%1$s」まで %2$s</string>
+    <string name="metabolic_all_reached">すべての代謝マイルストーンを達成</string>
+
+    <!-- Plan Sheet -->
+    <string name="plans_sheet_title">断食プラン</string>
+    <string name="plan_group_daily">毎日の断食</string>
+    <string name="plan_group_extended">長期断食（水分・電解質を補給）</string>
+    <string name="plan_group_custom">カスタムプラン</string>
+    <string name="plan_daily_desc">%1$dh 断食 · %2$dh 食事</string>
+    <string name="plan_extended_desc">%1$dh 長期断食</string>
+    <string name="new_custom_plan">新規プラン</string>
+    <string name="create_plan_title">カスタムプランを作成</string>
+    <string name="plan_name_label">プラン名</string>
+    <string name="fasting_hours_label">断食時間（時間）</string>
+    <string name="eating_hours_label">食事ウィンドウ（時間・任意）</string>
+    <string name="extended_fast_checkbox">長期断食（食事ウィンドウなし）</string>
+    <string name="delete_plan_title">プランを削除しますか？</string>
+    <string name="delete_plan_message">「%1$s」を削除しますか？このプランを使った過去の断食記録は安全に保持されます。</string>
+    <string name="plan_deleted_toast">プランを削除しました（履歴は保持されます）</string>
+    <string name="plan_switched_toast">%1$s に切り替えました</string>
+
+    <!-- Time Adjust & End Fast Sheet -->
+    <string name="adjust_start_sheet_title">開始時刻を調整</string>
+    <string name="quick_now">今すぐ</string>
+    <string name="quick_30m_ago">30分前</string>
+    <string name="quick_1h_ago">1時間前</string>
+    <string name="quick_2h_ago">2時間前</string>
+    <string name="pick_exact_time">日時を正確に指定</string>
+    <string name="end_fast_confirm_title">この断食を終了しますか？</string>
+    <string name="end_fast_short_title">1時間未満</string>
+    <string name="end_fast_short_desc">この断食はまだ %1$s（1時間未満）です。今終了すると履歴に保存されず破棄されます。</string>
+    <string name="discard_fast">記録を破棄</string>
+    <string name="keep_fasting">断食を続ける</string>
+    <string name="save_fast">記録を保存</string>
+    <string name="mood_optional_label">今の気分は？（任意）</string>
+    <string name="mood_tough">つらい</string>
+    <string name="mood_neutral">普通</string>
+    <string name="mood_steady">安定</string>
+    <string name="mood_good">快適</string>
+    <string name="mood_radiant">爽快</string>
+    <string name="note_optional_placeholder">メモを残す（任意）</string>
+    <string name="fast_saved_toast">断食を履歴に保存しました</string>
+    <string name="fast_discarded_toast">1時間未満の断食を破棄しました</string>
+    <string name="end_time_label">終了時刻</string>
+    <string name="completion_title">断食完了</string>
+    <string name="completion_goal_reached">目標達成</string>
+    <string name="completion_highest_phase">到達フェーズ</string>
+    <string name="completion_streak">連続日数</string>
+    <string name="completion_continue">食事ウィンドウへ</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">統計</string>
+    <string name="log_past_fast">手動記録</string>
+    <string name="total_fasts">合計回数</string>
+    <string name="current_streak">連続日数</string>
+    <string name="longest_fast">最長記録</string>
+    <string name="average_fast">平均時間</string>
+    <string name="weekly_overview">過去7日間</string>
+    <string name="weekly_target_label">目標 %1$dh</string>
+    <string name="monthly_heatmap">月間リズム</string>
+    <string name="fasting_history">履歴</string>
+    <string name="tap_to_edit_hint">タップで編集・削除</string>
+    <string name="no_history_yet">完了した断食はまだありません。最初の断食を始めましょう。</string>
+    <string name="heatmap_no_record">記録なし</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">月</string>
+    <string name="weekday_tue">火</string>
+    <string name="weekday_wed">水</string>
+    <string name="weekday_thu">木</string>
+    <string name="weekday_fri">金</string>
+    <string name="weekday_sat">土</string>
+    <string name="weekday_sun">日</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_fast">初めての断食</string>
+    <string name="achievement_16h">16h クラブ</string>
+    <string name="achievement_18h">18h クラブ</string>
+    <string name="achievement_24h">24h 達成者</string>
+    <string name="achievement_7d">7日連続</string>
+    <string name="achievement_unlocked_badge">達成済み</string>
+    <string name="achievement_locked_badge">挑戦中</string>
+    <string name="achievement_first_fast_desc">初めての断食を完了する（%1$d/1）</string>
+    <string name="achievement_16h_desc">16時間以上の断食を完了（最長：%1$s）</string>
+    <string name="achievement_18h_desc">18時間以上の断食を完了（最長：%1$s）</string>
+    <string name="achievement_24h_desc">24時間以上の断食を完了（最長：%1$s）</string>
+    <string name="achievement_7d_desc">7日連続で断食を続ける（現在：%1$d日）</string>
+
+    <!-- Session Editor Sheet -->
+    <string name="edit_record_title">記録を編集</string>
+    <string name="add_record_title">過去の断食を記録</string>
+    <string name="start_date_time">開始</string>
+    <string name="end_date_time">終了</string>
+    <string name="calculated_duration">時間</string>
+    <string name="select_plan_label">プラン</string>
+    <string name="error_duration_range">断食時間は1時間以上168時間以内である必要があります。</string>
+    <string name="error_end_before_start">終了時刻は開始時刻より後にしてください。</string>
+    <string name="error_future_time">未来の時刻は指定できません。</string>
+    <string name="error_session_overlap">他の断食記録と時間帯が重複しています。</string>
+    <string name="delete_record_confirm">この断食記録を完全に削除しますか？</string>
+    <string name="record_deleted_toast">記録を削除しました</string>
+    <string name="record_updated_toast">記録を保存しました</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">設定</string>
+    <string name="settings_appearance">外観</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="dynamic_color_title">ダイナミックカラー</string>
+    <string name="dynamic_color_desc">壁紙の色に合わせる（オフで標準の落ち着いた配色を保持）</string>
+    <string name="settings_language">言語</string>
+    <string name="lang_system">システム設定に従う</string>
+    <string name="lang_english">English</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
+
+    <string name="settings_notifications">通知</string>
+    <string name="notif_permission_required">通知権限が必要です</string>
+    <string name="notif_permission_message">マイルストーン通知とライブタイマー表示を受け取るには通知を有効にしてください。</string>
+    <string name="enable_permission">設定を開く</string>
+    <string name="live_update_hint_title">ライブアップデート / スーパーアイランド</string>
+    <string name="live_update_hint_desc">ロック画面やステータスバーに断食タイマーを表示する権限を許可します。</string>
+    <string name="notif_all_title">通知を有効にする</string>
+    <string name="notif_ongoing_title">常駐ステータスバータイマー</string>
+    <string name="notif_ongoing_desc">通知シェードに静音ライブタイマーを表示</string>
+    <string name="notif_super_island_title">スーパーアイランド / ライブ更新</string>
+    <string name="notif_super_island_desc">ステータスバーカプセルや展開カードにタイマーを昇格表示</string>
+    <string name="notif_lock_screen_title">ロック画面に表示</string>
+    <string name="notif_lock_screen_desc">オフにするとロック画面で非表示（ロック解除後に表示）</string>
+    <string name="notif_minimal_title">ミニマル通知スタイル</string>
+    <string name="notif_minimal_desc">フェーズ・経過時間・進捗バーのみ表示（時刻とボタンを非表示）</string>
+    <string name="notif_milestone_title">代謝マイルストーン</string>
+    <string name="notif_milestone_desc">12h / 16h / 18h / 24h / 48h / 72h 到達時に通知</string>
+    <string name="notif_complete_title">目標達成通知</string>
+    <string name="notif_complete_desc">プラン目標時間に達したときに通知</string>
+
+    <string name="settings_data">ローカルデータ</string>
+    <string name="backup_desc" formatted="false">端末ローカルの JSON ファイル（クラウド送信なし）。</string>
+    <string name="export_backup">バックアップ書き出し</string>
+    <string name="import_backup">バックアップ読み込み</string>
+    <string name="export_success">バックアップを書き出しました</string>
+    <string name="import_success">%1$d 件のプランと %2$d 件の記録を読み込みました</string>
+    <string name="backup_error">バックアップに失敗しました：%1$s</string>
+
+    <string name="support_developer">開発者を応援</string>
+    <string name="support_developer_desc" formatted="false">広告なし・トラッキングゼロ・完全ローカル保存。</string>
+    <string name="support_now">コーヒーを贈る</string>
+    <string name="donation_dialog_title">開発を応援する</string>
+    <string name="donation_dialog_message">断食トラッカーをご利用いただきありがとうございます！皆様の応援が無料・プライバシー重視での開発継続を支えます。</string>
+    <string name="donation_dialog_foss_hint">ブラウザで solocraft.app を開きます</string>
+    <string name="donation_price">$1.99</string>
+    <string name="maybe_later">また今度</string>
+    <string name="donation_processing">処理中…</string>
+    <string name="donation_success_title">ありがとうございます！</string>
+    <string name="donation_success_message">温かいご支援に感謝します。健やかな断食習慣を応援しています！</string>
+    <string name="donation_error_title">購入を完了できません</string>
+    <string name="donation_error_message">現在処理できませんでした。しばらくしてからお試しください。</string>
+
+    <string name="settings_about">このアプリについて</string>
+    <string name="about_solocraft">Made by SoloCraft</string>
+    <string name="about_solocraft_desc">solocraft.app · ミニマルでプライバシー重視の個人開発アプリ</string>
+    <string name="about_source_code">オープンソース (GPL-3.0)</string>
+    <string name="about_source_code_desc">GitHub でソースコードを見る</string>
+    <string name="app_version">バージョン</string>
+    <string name="app_description">穏やかでプライバシー重視の間欠的断食トラッカー。すべてのデータは端末内のみに保存されます。</string>
+    <string name="view_disclaimer">健康上の免責事項とプライバシー</string>
+    <string name="disclaimer_title">健康上の免責事項</string>
+    <string name="disclaimer_message">本アプリは個人の健康習慣の記録を目的としており、医療上の助言を提供するものではありません。断食（特に24時間以上の長期断食）を始める前や持病がある場合は、必ず医師にご相談ください。</string>
+    <string name="disclaimer_accept">理解しました</string>
+    <string name="privacy_first_title">プライバシー最優先</string>
+    <string name="privacy_first_desc">アカウント不要、分析ツールなし、クラウド同期なし。すべての記録はあなたの端末だけに保存されます。</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_ongoing_name">ライブ断食タイマー</string>
+    <string name="channel_ongoing_desc">ステータスバーとロック画面にリアルタイムの断食進捗を表示</string>
+    <string name="channel_milestone_name">代謝マイルストーン</string>
+    <string name="channel_milestone_desc">代謝ステージ到達時の通知</string>
+    <string name="channel_reminder_name">断食目標アラート</string>
+    <string name="channel_reminder_desc">目標断食時間に達したときの通知</string>
+
+    <string name="notif_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notif_ongoing_goal_reached">%1$s · 目標達成</string>
+    <string name="notif_ongoing_body_format">開始 %1$s · 目標 %2$s</string>
+    <string name="notif_eating_title_format">%1$s · 食事ウィンドウ</string>
+    <string name="notif_eating_body_format">終了 %1$s · 次の断食 %2$s</string>
+    <string name="notif_milestone_title_format">%1$s に到達</string>
+    <string name="notif_complete_body">%1$d時間の断食目標を達成しました。素晴らしいです！</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">現在の断食状況や食事ウィンドウをひと目で確認。</string>
+    <string name="widget_ready">断食の準備完了</string>
+    <string name="shortcut_start_fast_short">断食開始</string>
+    <string name="shortcut_start_fast_long">断食を開始</string>
+</resources>

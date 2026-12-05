@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">斷食追蹤</string>
+
+    <!-- Navigation (3-Tab) -->
+    <string name="nav_timer">計時</string>
+    <string name="nav_stats">統計</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Common -->
+    <string name="cancel">取消</string>
+    <string name="confirm">確認</string>
+    <string name="save">儲存</string>
+    <string name="create">建立</string>
+    <string name="delete">刪除</string>
+    <string name="ok">好的</string>
+    <string name="retry">重試</string>
+    <string name="done">完成</string>
+    <string name="close">關閉</string>
+
+    <!-- Timer Screen -->
+    <string name="start_fasting">開始斷食</string>
+    <string name="end_fast">結束斷食</string>
+    <string name="adjust_start_time">調整開始時間</string>
+    <string name="remaining_label">剩餘時間</string>
+    <string name="elapsed_label">已持續</string>
+    <string name="eating_window_label">自然進食窗口</string>
+    <string name="eating_elapsed_label">已進食</string>
+    <string name="ready_to_fast">隨時開啟下一輪輕斷食</string>
+    <string name="elapsed_compact_percent">已持續 %1$s · %2$d%%</string>
+    <string name="remaining_compact_percent">剩餘 %1$s · %2$d%%</string>
+    <string name="goal_reached_badge">已達標 (+%1$s)</string>
+    <string name="started_at_label">開始於</string>
+    <string name="target_end_label">預計結束</string>
+    <string name="last_ended_label">上次結束</string>
+    <string name="suggested_next_label">建議下次斷食</string>
+    <string name="streak_days_short">%1$d天</string>
+    <string name="tomorrow_prefix">明天 %1$s</string>
+    <string name="yesterday_prefix">昨天 %1$s</string>
+
+    <!-- Metabolic Phases & Milestones -->
+    <string name="phase_settling">血糖回落期</string>
+    <string name="phase_fat_burning">燃脂啟動</string>
+    <string name="phase_ketosis">生酮狀態</string>
+    <string name="phase_deep_ketosis">深度生酮</string>
+    <string name="phase_autophagy">細胞自噬</string>
+    <string name="phase_deep_autophagy">深度自噬</string>
+    <string name="phase_extended_reset">深度重置</string>
+
+    <string name="milestone_0h_desc">餐後消化逐漸收尾，胰島素水平開始平穩回落。</string>
+    <string name="milestone_12h_desc">肝醣原逐步耗盡，身體開始明顯提高脂肪氧化供能比例。</string>
+    <string name="milestone_16h_desc">酮體水平上升，大腦與身體進入更平穩的能量代謝狀態。</string>
+    <string name="milestone_18h_desc">酮體生成進一步加深，生長激素分泌逐步提升。</string>
+    <string name="milestone_24h_desc">細胞啟動自我清理與修復機制，回收受損蛋白與胞器。</string>
+    <string name="milestone_48h_desc">自噬與細胞更新進入更深階段，請注意及時補水與電解質。</string>
+    <string name="milestone_72h_desc">進階長斷食階段，請密切關注身體狀態並溫和復食。</string>
+    <string name="milestone_unlocked">已達成</string>
+    <string name="milestone_locked">未到達</string>
+    <string name="metabolic_timeline_title">代謝階段時間線</string>
+    <string name="metabolic_current_badge">目前階段</string>
+    <string name="metabolic_next_countdown">距離%1$s還有 %2$s</string>
+    <string name="metabolic_all_reached">已達成全部代謝階段</string>
+
+    <!-- Plan Sheet -->
+    <string name="plans_sheet_title">斷食計畫</string>
+    <string name="plan_group_daily">日常輕斷食</string>
+    <string name="plan_group_extended">長斷食（注意補水與電解質）</string>
+    <string name="plan_group_custom">自訂計畫</string>
+    <string name="plan_daily_desc">%1$dh 斷食 · %2$dh 進食</string>
+    <string name="plan_extended_desc">%1$dh 長斷食</string>
+    <string name="new_custom_plan">新增計畫</string>
+    <string name="create_plan_title">建立自訂計畫</string>
+    <string name="plan_name_label">計畫名稱</string>
+    <string name="fasting_hours_label">斷食時長（小時）</string>
+    <string name="eating_hours_label">進食窗口（小時，選填）</string>
+    <string name="extended_fast_checkbox">長斷食（無固定進食窗口）</string>
+    <string name="delete_plan_title">刪除計畫？</string>
+    <string name="delete_plan_message">確定刪除「%1$s」嗎？使用此計畫完成的歷史斷食紀錄將被安全保留。</string>
+    <string name="plan_deleted_toast">已刪除自訂計畫（歷史紀錄已安全保留）</string>
+    <string name="plan_switched_toast">已切換至 %1$s</string>
+
+    <!-- Time Adjust & End Fast Sheet -->
+    <string name="adjust_start_sheet_title">調整開始時間</string>
+    <string name="quick_now">現在</string>
+    <string name="quick_30m_ago">30分鐘前</string>
+    <string name="quick_1h_ago">1小時前</string>
+    <string name="quick_2h_ago">2小時前</string>
+    <string name="pick_exact_time">精確選擇日期與時間</string>
+    <string name="end_fast_confirm_title">結束本次斷食？</string>
+    <string name="end_fast_short_title">未滿 1 小時</string>
+    <string name="end_fast_short_desc">本次斷食僅持續 %1$s，未滿 1 小時。結束將直接放棄本次計時，不會計入歷史紀錄。</string>
+    <string name="discard_fast">放棄本次計時</string>
+    <string name="keep_fasting">繼續斷食</string>
+    <string name="save_fast">儲存本次紀錄</string>
+    <string name="mood_optional_label">此刻感受（選填）</string>
+    <string name="mood_tough">偏累</string>
+    <string name="mood_neutral">平平</string>
+    <string name="mood_steady">穩定</string>
+    <string name="mood_good">舒適</string>
+    <string name="mood_radiant">清明</string>
+    <string name="note_optional_placeholder">記一句感受或備註（選填）</string>
+    <string name="fast_saved_toast">已儲存本次斷食紀錄</string>
+    <string name="fast_discarded_toast">已放棄未滿 1 小時的計時</string>
+    <string name="end_time_label">結束時間</string>
+    <string name="completion_title">完成本次斷食</string>
+    <string name="completion_goal_reached">已達成目標</string>
+    <string name="completion_highest_phase">最高階段</string>
+    <string name="completion_streak">連續天數</string>
+    <string name="completion_continue">進入進食窗口</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">統計</string>
+    <string name="log_past_fast">手動補錄</string>
+    <string name="total_fasts">總斷食次數</string>
+    <string name="current_streak">連續天數</string>
+    <string name="longest_fast">最長紀錄</string>
+    <string name="average_fast">平均時長</string>
+    <string name="weekly_overview">近 7 天斷食</string>
+    <string name="weekly_target_label">目標 %1$dh</string>
+    <string name="monthly_heatmap">月度熱力圖</string>
+    <string name="fasting_history">歷史紀錄</string>
+    <string name="tap_to_edit_hint">點擊可編輯或刪除</string>
+    <string name="no_history_yet">還沒有完成的斷食紀錄，開啟你的第一次斷食吧。</string>
+    <string name="heatmap_no_record">當日無紀錄</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">一</string>
+    <string name="weekday_tue">二</string>
+    <string name="weekday_wed">三</string>
+    <string name="weekday_thu">四</string>
+    <string name="weekday_fri">五</string>
+    <string name="weekday_sat">六</string>
+    <string name="weekday_sun">日</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_fast">初次斷食</string>
+    <string name="achievement_16h">16h 俱樂部</string>
+    <string name="achievement_18h">18h 進階</string>
+    <string name="achievement_24h">24h 勇士</string>
+    <string name="achievement_7d">連續 7 天</string>
+    <string name="achievement_unlocked_badge">已解鎖</string>
+    <string name="achievement_locked_badge">進行中</string>
+    <string name="achievement_first_fast_desc">完成你的第 1 次斷食（%1$d/1）</string>
+    <string name="achievement_16h_desc">單次斷食滿 16 小時（最長：%1$s）</string>
+    <string name="achievement_18h_desc">單次斷食滿 18 小時（最長：%1$s）</string>
+    <string name="achievement_24h_desc">單次斷食滿 24 小時（最長：%1$s）</string>
+    <string name="achievement_7d_desc">連續斷食 7 天（目前：%1$d 天）</string>
+
+    <!-- Session Editor Sheet -->
+    <string name="edit_record_title">編輯紀錄</string>
+    <string name="add_record_title">手動補錄斷食</string>
+    <string name="start_date_time">開始時間</string>
+    <string name="end_date_time">結束時間</string>
+    <string name="calculated_duration">本次時長</string>
+    <string name="select_plan_label">關聯計畫</string>
+    <string name="error_duration_range">單次斷食時長須滿 1 小時且不超過 168 小時。</string>
+    <string name="error_end_before_start">結束時間必須晚於開始時間。</string>
+    <string name="error_future_time">時間不能晚於目前時間。</string>
+    <string name="error_session_overlap">此時間區間與已有或進行中的斷食紀錄重疊。</string>
+    <string name="delete_record_confirm">確定永久刪除這筆斷食紀錄嗎？</string>
+    <string name="record_deleted_toast">紀錄已刪除</string>
+    <string name="record_updated_toast">紀錄已儲存</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">設定</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="theme_system">系統</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+    <string name="dynamic_color_title">跟隨桌布取色</string>
+    <string name="dynamic_color_desc">關閉以保留預設靜謐健康品牌色板</string>
+    <string name="settings_language">語言</string>
+    <string name="lang_system">跟隨系統</string>
+    <string name="lang_english">English</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
+
+    <string name="settings_notifications">通知提醒</string>
+    <string name="notif_permission_required">需要開啟通知權限</string>
+    <string name="notif_permission_message">開啟後可接收代謝里程碑提醒與即時狀態列計時顯示。</string>
+    <string name="enable_permission">前往設定</string>
+    <string name="live_update_hint_title">即時更新 / 超級島權限</string>
+    <string name="live_update_hint_desc">開啟後可在鎖定畫面和頂部狀態列膠囊顯示即時斷食進度。</string>
+    <string name="notif_all_title">啟用所有通知</string>
+    <string name="notif_ongoing_title">常駐狀態列計時</string>
+    <string name="notif_ongoing_desc">在下拉通知列保持一條靜音即時計時通知</string>
+    <string name="notif_super_island_title">超級島 / 即時更新</string>
+    <string name="notif_super_island_desc">將計時提升至頂部超級島膠囊與展開卡片（關閉則僅保留一般通知）</string>
+    <string name="notif_lock_screen_title">鎖定畫面顯示</string>
+    <string name="notif_lock_screen_desc">關閉後於鎖定畫面隱藏斷食進度，僅解鎖後可見</string>
+    <string name="notif_minimal_title">極簡通知樣式</string>
+    <string name="notif_minimal_desc">僅顯示階段、時長與進度條，隱藏時間明細與操作按鈕</string>
+    <string name="notif_milestone_title">代謝里程碑提醒</string>
+    <string name="notif_milestone_desc">在 12h / 16h / 18h / 24h / 48h / 72h 達成時提醒</string>
+    <string name="notif_complete_title">目標達成提醒</string>
+    <string name="notif_complete_desc">達到目前計畫目標時長時提醒</string>
+
+    <string name="settings_data">資料管理</string>
+    <string name="backup_desc" formatted="false">純本機 JSON 備份（透過系統檔案選擇器），絕不上傳雲端。</string>
+    <string name="export_backup">匯出備份</string>
+    <string name="import_backup">匯入備份</string>
+    <string name="export_success">備份匯出成功</string>
+    <string name="import_success">已匯入 %1$d 個計畫和 %2$d 筆紀錄</string>
+    <string name="backup_error">備份失敗：%1$s</string>
+
+    <string name="support_developer">支持開發者</string>
+    <string name="support_developer_desc" formatted="false">無廣告、零追蹤、100% 本機隱私儲存。</string>
+    <string name="support_now">請喝杯咖啡</string>
+    <string name="donation_dialog_title">支持應用開發</string>
+    <string name="donation_dialog_message">感謝使用斷食追蹤！你的支持將幫助這個應用持續保持免費、無廣告與隱私優先。</string>
+    <string name="donation_dialog_foss_hint">將在瀏覽器中開啟 solocraft.app</string>
+    <string name="donation_price">$1.99</string>
+    <string name="maybe_later">以後再說</string>
+    <string name="donation_processing">處理中…</string>
+    <string name="donation_success_title">非常感謝！</string>
+    <string name="donation_success_message">感謝你的支持，祝你的斷食旅程順心健康！</string>
+    <string name="donation_error_title">暫無法完成付款</string>
+    <string name="donation_error_message">目前無法完成贊助，請稍後再試。</string>
+
+    <string name="settings_about">關於</string>
+    <string name="about_solocraft">SoloCraft 獨立軟體工坊出品</string>
+    <string name="about_solocraft_desc">solocraft.app · 原生、克制、隱私優先的獨立作品</string>
+    <string name="about_source_code">開源程式碼（GPL-3.0）</string>
+    <string name="about_source_code_desc">在 GitHub 查看完整原始碼</string>
+    <string name="app_version">版本</string>
+    <string name="app_description">一款靜謐、隱私優先的間歇性斷食追蹤工具，所有資料僅保存在本機。</string>
+    <string name="view_disclaimer">健康免責聲明與隱私說明</string>
+    <string name="disclaimer_title">健康免責聲明</string>
+    <string name="disclaimer_message">本應用僅供個人健康習慣紀錄參考，不構成任何醫療建議。在開始任何斷食計畫（特別是 24 小時以上長斷食）前，或存在既有健康狀況時，請先諮詢專業醫師。</string>
+    <string name="disclaimer_accept">我已了解</string>
+    <string name="privacy_first_title">隱私優先</string>
+    <string name="privacy_first_desc">無需註冊帳號、無埋點統計、無雲端同步，你的每一筆紀錄都只屬於你自己的裝置。</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_ongoing_name">即時斷食計時</string>
+    <string name="channel_ongoing_desc">在狀態列、超級島及鎖定畫面顯示目前斷食進度</string>
+    <string name="channel_milestone_name">代謝里程碑</string>
+    <string name="channel_milestone_desc">達到斷食生理階段里程碑時通知</string>
+    <string name="channel_reminder_name">斷食達標提醒</string>
+    <string name="channel_reminder_desc">達到計畫斷食目標時長時通知</string>
+
+    <string name="notif_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notif_ongoing_goal_reached">%1$s · 已達標</string>
+    <string name="notif_ongoing_body_format">開始於 %1$s · 預計 %2$s 達標</string>
+    <string name="notif_eating_title_format">%1$s · 進食窗口</string>
+    <string name="notif_eating_body_format">上次結束 %1$s · 建議 %2$s 開始斷食</string>
+    <string name="notif_milestone_title_format">%1$s 達成</string>
+    <string name="notif_complete_body">你已完成 %1$d 小時的斷食目標，做得很好！</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">在主畫面隨時查看目前斷食進度或進食窗口。</string>
+    <string name="widget_ready">準備開始斷食</string>
+    <string name="shortcut_start_fast_short">開始斷食</string>
+    <string name="shortcut_start_fast_long">開始斷食</string>
+</resources>

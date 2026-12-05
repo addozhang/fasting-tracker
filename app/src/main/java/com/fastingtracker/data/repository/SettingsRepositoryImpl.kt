@@ -34,6 +34,8 @@ class SettingsRepositoryImpl @Inject constructor(
         private val SUPER_ISLAND_ENABLED_KEY = booleanPreferencesKey("super_island_enabled")
         private val LOCK_SCREEN_VISIBLE_KEY = booleanPreferencesKey("lock_screen_visible")
         private val MINIMAL_NOTIFICATION_KEY = booleanPreferencesKey("minimal_notification")
+        private val LAST_REVIEW_PROMPT_TIMESTAMP_KEY = longPreferencesKey("last_review_prompt_timestamp")
+        private val LAST_REVIEW_PROMPT_VERSION_KEY = stringPreferencesKey("last_review_prompt_version")
     }
 
     override fun observeTheme(): Flow<AppTheme> {
@@ -151,6 +153,21 @@ class SettingsRepositoryImpl @Inject constructor(
     override suspend fun setMinimalNotification(minimal: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[MINIMAL_NOTIFICATION_KEY] = minimal
+        }
+    }
+
+    override suspend fun getLastReviewPromptTimestamp(): Long? {
+        return context.dataStore.data.first()[LAST_REVIEW_PROMPT_TIMESTAMP_KEY]
+    }
+
+    override suspend fun getLastReviewPromptVersion(): String? {
+        return context.dataStore.data.first()[LAST_REVIEW_PROMPT_VERSION_KEY]
+    }
+
+    override suspend fun recordReviewPromptAttempt(timestampMillis: Long, appVersion: String) {
+        context.dataStore.edit { preferences ->
+            preferences[LAST_REVIEW_PROMPT_TIMESTAMP_KEY] = timestampMillis
+            preferences[LAST_REVIEW_PROMPT_VERSION_KEY] = appVersion
         }
     }
 }

@@ -17,6 +17,7 @@ import com.fastingtracker.domain.usecase.statistics.GetCurrentFastingProgressUse
 import com.fastingtracker.presentation.home.HomeEffect
 import com.fastingtracker.presentation.home.HomeUiState
 import com.fastingtracker.presentation.home.HomeViewModel
+import com.fastingtracker.review.ReviewPromptManager
 import com.fastingtracker.util.TickerProvider
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -63,6 +64,7 @@ class HomeViewModelTest {
         val progressUseCase = GetCurrentFastingProgressUseCase(sessionRepo, planRepo)
         val createPlan = mockk<CreatePlanUseCase>(relaxed = true)
         val deletePlan = mockk<DeletePlanUseCase>(relaxed = true)
+        val reviewPromptManager = mockk<ReviewPromptManager>(relaxed = true)
         val ticker = mockk<TickerProvider>()
 
         every { sessionRepo.observeActiveSession() } returns flowOf(null)
@@ -72,7 +74,7 @@ class HomeViewModelTest {
         every { ticker.ticker(any()) } returns emptyFlow()
 
         val vm = HomeViewModel(
-            coordinator, sessionRepo, planRepo, settingsRepo, progressUseCase, createPlan, deletePlan, ticker
+            coordinator, sessionRepo, planRepo, settingsRepo, progressUseCase, createPlan, deletePlan, reviewPromptManager, ticker
         )
 
         vm.uiState.test {
@@ -92,6 +94,7 @@ class HomeViewModelTest {
         val progressUseCase = GetCurrentFastingProgressUseCase(sessionRepo, planRepo)
         val createPlan = mockk<CreatePlanUseCase>(relaxed = true)
         val deletePlan = mockk<DeletePlanUseCase>(relaxed = true)
+        val reviewPromptManager = mockk<ReviewPromptManager>(relaxed = true)
         val ticker = mockk<TickerProvider>()
 
         val now = Instant.now()
@@ -111,7 +114,7 @@ class HomeViewModelTest {
         coEvery { coordinator.endFast(any(), any(), any()) } returns Result.success(EndFastOutcome.Saved(saved))
 
         val vm = HomeViewModel(
-            coordinator, sessionRepo, planRepo, settingsRepo, progressUseCase, createPlan, deletePlan, ticker
+            coordinator, sessionRepo, planRepo, settingsRepo, progressUseCase, createPlan, deletePlan, reviewPromptManager, ticker
         )
 
         vm.effects.test {

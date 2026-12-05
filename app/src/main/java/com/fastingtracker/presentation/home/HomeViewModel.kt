@@ -1,7 +1,9 @@
 package com.fastingtracker.presentation.home
 
+import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fastingtracker.BuildConfig
 import com.fastingtracker.R
 import com.fastingtracker.domain.coordinator.FastingSessionCoordinator
 import com.fastingtracker.domain.model.Plan
@@ -14,7 +16,9 @@ import com.fastingtracker.domain.usecase.plan.CreatePlanUseCase
 import com.fastingtracker.domain.usecase.plan.DeletePlanUseCase
 import com.fastingtracker.domain.usecase.statistics.GetCurrentFastingProgressUseCase
 import com.fastingtracker.domain.usecase.statistics.getPhaseMilestone
+import com.fastingtracker.domain.util.ReviewPromptPolicy
 import com.fastingtracker.domain.util.StreakCalculator
+import com.fastingtracker.review.ReviewPromptManager
 import com.fastingtracker.util.TickerProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -39,6 +43,7 @@ class HomeViewModel @Inject constructor(
     private val getCurrentFastingProgress: GetCurrentFastingProgressUseCase,
     private val createPlanUseCase: CreatePlanUseCase,
     private val deletePlanUseCase: DeletePlanUseCase,
+    private val reviewPromptManager: ReviewPromptManager,
     tickerProvider: TickerProvider
 ) : ViewModel() {
 
@@ -157,7 +162,9 @@ class HomeViewModel @Inject constructor(
                                     highestPhase = highestPhase,
                                     updatedStreak = updatedStreak,
                                     goalReached = goalReached,
-                                    planName = plan?.name ?: "16:8"
+                                    planName = plan?.name ?: "16:8",
+                                    completedSessionsCount = completedSessions.size,
+                                    mood = saved.mood
                                 )
                             )
                         )
@@ -168,6 +175,33 @@ class HomeViewModel @Inject constructor(
                 _effects.send(HomeEffect.ShowError(e.message ?: "Failed to end fast"))
             }
         }
+    }
+
+    fun onCompletionSummaryDismissed(summary: CompletionSummary) {
+        if (BuildConfig.IS_FOSS) return
+        viewModelScope.launch {
+            val nowMillis = Instant.now().toEpochMilli()
+            val lastTimestamp = settingsRepository.getLastReviewPromptTimestamp()
+            val lastVersion = settingsRepository.getLastReviewPromptVersion()
+            val currentVersion = BuildConfig.VERSION_NAME
+            val eligible = ReviewPromptPolicy.shouldPrompt(
+                completedSessionsCount = summary.completedSessionsCount,
+                isGoalReached = summary.goalReached,
+                mood = summary.mood,
+                nowMillis = nowMillis,
+                lastPromptTimestampMillis = lastTimestamp,
+                lastPromptVersion = lastVersion,
+                currentAppVersion = currentVersion
+            )
+            if (eligible) {
+                settingsRepository.recordReviewPromptAttempt(nowMillis, currentVersion)
+                _effects.send(HomeEffect.RequestInAppReview)
+            }
+        }
+    }
+
+    fun requestInAppReview(activity: Activity) {
+        reviewPromptManager.requestReview(activity)
     }
 
     fun onSelectPlan(plan: Plan) {

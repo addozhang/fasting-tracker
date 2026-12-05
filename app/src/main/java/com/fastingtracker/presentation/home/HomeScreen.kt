@@ -1,5 +1,6 @@
 package com.fastingtracker.presentation.home
 
+import android.app.Activity
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.annotation.DrawableRes
@@ -139,6 +140,9 @@ fun HomeScreen(
                     }
                     view.performHapticFeedback(hapticFlag)
                     completionSummary = effect.summary
+                }
+                is HomeEffect.RequestInAppReview -> {
+                    (context as? Activity)?.let { viewModel.requestInAppReview(it) }
                 }
                 is HomeEffect.ShowError -> snackbarHostState.showSnackbar(effect.message)
             }
@@ -411,7 +415,10 @@ fun HomeScreen(
     completionSummary?.let { summary ->
         CompletionSummarySheet(
             summary = summary,
-            onDismiss = { completionSummary = null }
+            onDismiss = {
+                completionSummary = null
+                viewModel.onCompletionSummaryDismissed(summary)
+            }
         )
     }
 }

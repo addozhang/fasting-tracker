@@ -1,6 +1,6 @@
 # AGENTS.md - Fasting Tracker (Android Native, GPL-3.0)
 
-> **Cross-Platform Single Source of Truth:** [`../fasting-tracker-spec/SPEC.md`](../fasting-tracker-spec/SPEC.md) (Spec v2.1 · Backup Schema v1)  
+> **Cross-Platform Single Source of Truth:** [`../fasting-tracker-spec/SPEC.md`](../fasting-tracker-spec/SPEC.md) (Spec v2.1.1 · Backup Schema v1)  
 > **Three-Platform Sync Status:** [`../fasting-tracker-spec/SYNC_STATUS.md`](../fasting-tracker-spec/SYNC_STATUS.md)  
 > **Master Vector Icons & Sync Script:** [`../fasting-tracker-spec/scripts/sync.sh`](../fasting-tracker-spec/scripts/sync.sh) (never hand-edit `ic_ft_*.xml`; edit canonical SVGs in `../fasting-tracker-spec/assets/icons/svg/` and run `./scripts/sync.sh --icons`)
 

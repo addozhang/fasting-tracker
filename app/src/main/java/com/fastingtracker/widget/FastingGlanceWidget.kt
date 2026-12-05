@@ -176,6 +176,7 @@ private fun FastingWidgetContent(snapshot: WidgetSnapshot) {
 
             Text(
                 text = snapshot.elapsedText,
+                maxLines = 1,
                 style = TextStyle(
                     color = textPrimary,
                     fontSize = if (isWide) 24.sp else 20.sp,
@@ -185,6 +186,7 @@ private fun FastingWidgetContent(snapshot: WidgetSnapshot) {
 
             Text(
                 text = snapshot.phaseLabel,
+                maxLines = 1,
                 style = TextStyle(color = textMuted, fontSize = 12.sp)
             )
 

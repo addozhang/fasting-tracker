@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
@@ -171,7 +172,13 @@ class MainActivity : AppCompatActivity() {
         val targetTags = when (language) {
             AppLanguage.SYSTEM -> ""
             AppLanguage.ENGLISH -> "en"
-            AppLanguage.CHINESE -> "zh"
+            AppLanguage.CHINESE -> "zh-Hans"
+            AppLanguage.CHINESE_TRADITIONAL -> "zh-Hant"
+            AppLanguage.JAPANESE -> "ja"
+            AppLanguage.KOREAN -> "ko"
+            AppLanguage.GERMAN -> "de"
+            AppLanguage.SPANISH -> "es"
+            AppLanguage.FRENCH -> "fr"
         }
         val currentTags = AppCompatDelegate.getApplicationLocales().toLanguageTags()
         if (currentTags != targetTags) {
@@ -250,7 +257,14 @@ fun MainScreen(
                                     contentDescription = stringResource(dest.labelRes)
                                 )
                             },
-                            label = { Text(stringResource(dest.labelRes)) },
+                            label = {
+                                Text(
+                                    text = stringResource(dest.labelRes),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = MaterialTheme.colorScheme.primary,
                                 selectedTextColor = MaterialTheme.colorScheme.primary,

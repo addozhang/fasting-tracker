@@ -31,12 +31,15 @@ data class CompletionSummary(
     val highestPhase: FastingSubPhase?,
     val updatedStreak: Int,
     val goalReached: Boolean,
-    val planName: String
+    val planName: String,
+    val completedSessionsCount: Int = 0,
+    val mood: Int? = null
 )
 
 sealed interface HomeEffect {
     data class ShowMessage(@StringRes val messageRes: Int) : HomeEffect
     data class ShowPlanSwitched(val planName: String) : HomeEffect
     data class ShowCompletionSummary(val summary: CompletionSummary) : HomeEffect
+    data object RequestInAppReview : HomeEffect
     data class ShowError(val message: String) : HomeEffect
 }

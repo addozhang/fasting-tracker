@@ -211,7 +211,7 @@ fun ProgressScreen(
                                 )
                                 MetricCard(
                                     title = stringResource(R.string.current_streak),
-                                    value = "${uiState.statistics.currentStreak}d",
+                                    value = stringResource(R.string.streak_days_short, uiState.statistics.currentStreak),
                                     iconRes = R.drawable.ic_ft_phase_fat_burning,
                                     modifier = Modifier.weight(1f)
                                 )
@@ -506,7 +506,11 @@ private fun MetricCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 6.dp)
                 )
                 Icon(
                     painter = painterResource(iconRes),

@@ -37,4 +37,8 @@ interface SettingsRepository {
     fun observeMinimalNotification(): Flow<Boolean>
     suspend fun isMinimalNotification(): Boolean
     suspend fun setMinimalNotification(minimal: Boolean)
+
+    suspend fun getLastReviewPromptTimestamp(): Long?
+    suspend fun getLastReviewPromptVersion(): String?
+    suspend fun recordReviewPromptAttempt(timestampMillis: Long, appVersion: String)
 }

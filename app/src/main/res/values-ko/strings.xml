@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">단식 트래커</string>
+
+    <!-- Navigation (3-Tab) -->
+    <string name="nav_timer">타이머</string>
+    <string name="nav_stats">통계</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Common -->
+    <string name="cancel">취소</string>
+    <string name="confirm">확인</string>
+    <string name="save">저장</string>
+    <string name="create">만들기</string>
+    <string name="delete">삭제</string>
+    <string name="ok">확인</string>
+    <string name="retry">다시 시도</string>
+    <string name="done">완료</string>
+    <string name="close">닫기</string>
+
+    <!-- Timer Screen -->
+    <string name="start_fasting">단식 시작</string>
+    <string name="end_fast">단식 종료</string>
+    <string name="adjust_start_time">시작 시간 조정</string>
+    <string name="remaining_label">남은 시간</string>
+    <string name="elapsed_label">경과 시간</string>
+    <string name="eating_window_label">식사 시간</string>
+    <string name="eating_elapsed_label">식사 중</string>
+    <string name="ready_to_fast">언제든 시작할 수 있어요</string>
+    <string name="elapsed_compact_percent">%1$s 경과 · %2$d%%</string>
+    <string name="remaining_compact_percent">%1$s 남음 · %2$d%%</string>
+    <string name="goal_reached_badge">목표 달성 (+%1$s)</string>
+    <string name="started_at_label">시작</string>
+    <string name="target_end_label">목표 종료</string>
+    <string name="last_ended_label">최근 종료</string>
+    <string name="suggested_next_label">다음 단식</string>
+    <string name="streak_days_short">%1$d일</string>
+    <string name="tomorrow_prefix">내일 %1$s</string>
+    <string name="yesterday_prefix">어제 %1$s</string>
+
+    <!-- Metabolic Phases & Milestones -->
+    <string name="phase_settling">혈당 안정기</string>
+    <string name="phase_fat_burning">지방 연소</string>
+    <string name="phase_ketosis">케토시스</string>
+    <string name="phase_deep_ketosis">심층 케토시스</string>
+    <string name="phase_autophagy">오토파지</string>
+    <string name="phase_deep_autophagy">심층 오토파지</string>
+    <string name="phase_extended_reset">심층 리셋</string>
+
+    <string name="milestone_0h_desc">식사 후 소화가 마무리되며 인슐린 수치가 서서히 안정됩니다.</string>
+    <string name="milestone_12h_desc">글리코겐이 줄어들고 몸이 지방 연소 모드로 전환됩니다.</string>
+    <string name="milestone_16h_desc">케톤 수치가 올라가며 안정적인 에너지와 맑은 집중력을 돕습니다.</string>
+    <string name="milestone_18h_desc">케톤 생성이 깊어지고 성장 호르몬 분비가 점차 높아집니다.</string>
+    <string name="milestone_24h_desc">세포의 자가 정화와 회복이 활성화되어 손상된 성분을 재활용합니다.</string>
+    <string name="milestone_48h_desc">더 깊은 세포 재생 단계입니다. 수분과 전해질을 충분히 보충하세요.</string>
+    <string name="milestone_72h_desc">고급 장기 단식 단계입니다. 몸의 신호에 귀 기울이고 부드럽게 보식하세요.</string>
+    <string name="milestone_unlocked">달성</string>
+    <string name="milestone_locked">예정</string>
+    <string name="metabolic_timeline_title">대사 타임라인</string>
+    <string name="metabolic_current_badge">현재</string>
+    <string name="metabolic_next_countdown">다음 %1$s까지 %2$s</string>
+    <string name="metabolic_all_reached">모든 대사 단계를 달성했습니다</string>
+
+    <!-- Plan Sheet -->
+    <string name="plans_sheet_title">단식 플랜</string>
+    <string name="plan_group_daily">일일 간헐적 단식</string>
+    <string name="plan_group_extended">장기 단식 (수분·전해질 보충)</string>
+    <string name="plan_group_custom">사용자 지정 플랜</string>
+    <string name="plan_daily_desc">%1$dh 단식 · %2$dh 식사</string>
+    <string name="plan_extended_desc">%1$dh 장기 단식</string>
+    <string name="new_custom_plan">새 플랜</string>
+    <string name="create_plan_title">사용자 지정 플랜 만들기</string>
+    <string name="plan_name_label">플랜 이름</string>
+    <string name="fasting_hours_label">단식 시간 (시간)</string>
+    <string name="eating_hours_label">식사 시간 (선택)</string>
+    <string name="extended_fast_checkbox">장기 단식 (고정 식사 시간 없음)</string>
+    <string name="delete_plan_title">플랜을 삭제할까요?</string>
+    <string name="delete_plan_message">\"%1$s\" 플랜을 삭제할까요? 이 플랜으로 기록된 과거 단식은 안전하게 유지됩니다.</string>
+    <string name="plan_deleted_toast">플랜이 삭제되었습니다 (기록 유지됨)</string>
+    <string name="plan_switched_toast">%1$s 플랜으로 변경했습니다</string>
+
+    <!-- Time Adjust & End Fast Sheet -->
+    <string name="adjust_start_sheet_title">시작 시간 조정</string>
+    <string name="quick_now">지금</string>
+    <string name="quick_30m_ago">30분 전</string>
+    <string name="quick_1h_ago">1시간 전</string>
+    <string name="quick_2h_ago">2시간 전</string>
+    <string name="pick_exact_time">날짜 및 시간 직접 선택</string>
+    <string name="end_fast_confirm_title">단식을 종료할까요?</string>
+    <string name="end_fast_short_title">1시간 미만</string>
+    <string name="end_fast_short_desc">이번 단식은 %1$s(1시간 미만) 진행되었습니다. 지금 종료하면 기록되지 않고 취소됩니다.</string>
+    <string name="discard_fast">단식 취소</string>
+    <string name="keep_fasting">단식 계속하기</string>
+    <string name="save_fast">단식 저장</string>
+    <string name="mood_optional_label">지금 기분은 어떤가요? (선택)</string>
+    <string name="mood_tough">힘듦</string>
+    <string name="mood_neutral">보통</string>
+    <string name="mood_steady">안정</string>
+    <string name="mood_good">좋음</string>
+    <string name="mood_radiant">상쾌</string>
+    <string name="note_optional_placeholder">짧은 메모 남기기 (선택)</string>
+    <string name="fast_saved_toast">단식이 기록에 저장되었습니다</string>
+    <string name="fast_discarded_toast">1시간 미만 단식을 취소했습니다</string>
+    <string name="end_time_label">종료 시간</string>
+    <string name="completion_title">단식 완료</string>
+    <string name="completion_goal_reached">목표 달성</string>
+    <string name="completion_highest_phase">최고 단계</string>
+    <string name="completion_streak">연속 일수</string>
+    <string name="completion_continue">식사 시간으로 이동</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">통계</string>
+    <string name="log_past_fast">기록 추가</string>
+    <string name="total_fasts">총 단식</string>
+    <string name="current_streak">연속 일수</string>
+    <string name="longest_fast">최장 기록</string>
+    <string name="average_fast">평균 시간</string>
+    <string name="weekly_overview">최근 7일</string>
+    <string name="weekly_target_label">목표 %1$dh</string>
+    <string name="monthly_heatmap">월간 리듬</string>
+    <string name="fasting_history">기록</string>
+    <string name="tap_to_edit_hint">탭하여 수정 또는 삭제</string>
+    <string name="no_history_yet">완료된 단식이 아직 없습니다. 첫 단식을 시작해 보세요.</string>
+    <string name="heatmap_no_record">기록 없음</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">월</string>
+    <string name="weekday_tue">화</string>
+    <string name="weekday_wed">수</string>
+    <string name="weekday_thu">목</string>
+    <string name="weekday_fri">금</string>
+    <string name="weekday_sat">토</string>
+    <string name="weekday_sun">일</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_fast">첫 단식</string>
+    <string name="achievement_16h">16h 클럽</string>
+    <string name="achievement_18h">18h 클럽</string>
+    <string name="achievement_24h">24h 챌린저</string>
+    <string name="achievement_7d">7일 연속</string>
+    <string name="achievement_unlocked_badge">달성</string>
+    <string name="achievement_locked_badge">진행 중</string>
+    <string name="achievement_first_fast_desc">첫 단식을 완료하세요 (%1$d/1)</string>
+    <string name="achievement_16h_desc">16시간 이상 단식 완료 (최장: %1$s)</string>
+    <string name="achievement_18h_desc">18시간 이상 단식 완료 (최장: %1$s)</string>
+    <string name="achievement_24h_desc">24시간 이상 단식 완료 (최장: %1$s)</string>
+    <string name="achievement_7d_desc">7일 연속 단식 달성 (현재: %1$d일)</string>
+
+    <!-- Session Editor Sheet -->
+    <string name="edit_record_title">기록 수정</string>
+    <string name="add_record_title">과거 단식 기록</string>
+    <string name="start_date_time">시작</string>
+    <string name="end_date_time">종료</string>
+    <string name="calculated_duration">시간</string>
+    <string name="select_plan_label">플랜</string>
+    <string name="error_duration_range">단식 시간은 1시간에서 168시간 사이여야 합니다.</string>
+    <string name="error_end_before_start">종료 시간은 시작 시간보다 나중이어야 합니다.</string>
+    <string name="error_future_time">미래 시간은 선택할 수 없습니다.</string>
+    <string name="error_session_overlap">다른 단식 기록과 시간이 겹칩니다.</string>
+    <string name="delete_record_confirm">이 단식 기록을 영구적으로 삭제할까요?</string>
+    <string name="record_deleted_toast">기록이 삭제되었습니다</string>
+    <string name="record_updated_toast">기록이 저장되었습니다</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">설정</string>
+    <string name="settings_appearance">화면</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="dynamic_color_title">다이내믹 컬러</string>
+    <string name="dynamic_color_desc">배경화면 색상에 맞춤 (끄면 기본 차분한 팔레트 유지)</string>
+    <string name="settings_language">언어</string>
+    <string name="lang_system">시스템 기본값</string>
+    <string name="lang_english">English</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
+
+    <string name="settings_notifications">알림</string>
+    <string name="notif_permission_required">알림 권한이 필요합니다</string>
+    <string name="notif_permission_message">대사 단계 알림과 실시간 타이머를 받으려면 알림을 허용해 주세요.</string>
+    <string name="enable_permission">설정 열기</string>
+    <string name="live_update_hint_title">라이브 업데이트 / 슈퍼 아일랜드</string>
+    <string name="live_update_hint_desc">잠금 화면과 상태 표시줄에 실시간 단식 타이머 표시를 허용합니다.</string>
+    <string name="notif_all_title">알림 활성화</string>
+    <string name="notif_ongoing_title">상태 표시줄 상시 타이머</string>
+    <string name="notif_ongoing_desc">알림창에 무음 실시간 타이머 유지</string>
+    <string name="notif_super_island_title">슈퍼 아일랜드 / 라이브 업데이트</string>
+    <string name="notif_super_island_desc">상단 상태 알약과 확장 카드에 타이머 표시</string>
+    <string name="notif_lock_screen_title">잠금 화면에 표시</string>
+    <string name="notif_lock_screen_desc">끄면 잠금 화면에서 숨김 (잠금 해제 후 표시)</string>
+    <string name="notif_minimal_title">미니멀 알림 스타일</string>
+    <string name="notif_minimal_desc">단계, 경과 시간, 진행 막대만 표시 (시각·버튼 숨김)</string>
+    <string name="notif_milestone_title">대사 마일스톤</string>
+    <string name="notif_milestone_desc">12h, 16h, 18h, 24h, 48h, 72h 도달 시 알림</string>
+    <string name="notif_complete_title">목표 달성 알림</string>
+    <string name="notif_complete_desc">플랜 목표 시간에 도달하면 알림</string>
+
+    <string name="settings_data">로컬 데이터</string>
+    <string name="backup_desc" formatted="false">시스템 파일 선택기를 통한 100% 로컬 JSON 백업. 서버 전송 없음.</string>
+    <string name="export_backup">백업 내보내기</string>
+    <string name="import_backup">백업 가져오기</string>
+    <string name="export_success">백업을 내보냈습니다</string>
+    <string name="import_success">플랜 %1$d개와 기록 %2$d건을 가져왔습니다</string>
+    <string name="backup_error">백업 실패: %1$s</string>
+
+    <string name="support_developer">개발자 응원하기</string>
+    <string name="support_developer_desc" formatted="false">광고 없음, 추적 없음, 100% 로컬 프라이버시.</string>
+    <string name="support_now">커피 한 잔 선물</string>
+    <string name="donation_dialog_title">개발 응원하기</string>
+    <string name="donation_dialog_message">단식 트래커를 이용해 주셔서 감사합니다! 여러분의 응원은 앱을 무료이고 안전하게 유지하는 데 큰 힘이 됩니다.</string>
+    <string name="donation_dialog_foss_hint">브라우저에서 solocraft.app 열기</string>
+    <string name="donation_price">$1.99</string>
+    <string name="maybe_later">나중에</string>
+    <string name="donation_processing">처리 중…</string>
+    <string name="donation_success_title">감사합니다!</string>
+    <string name="donation_success_message">소중한 응원에 감사드립니다. 건강한 단식 여정을 응원합니다!</string>
+    <string name="donation_error_title">결제할 수 없음</string>
+    <string name="donation_error_message">지금은 결제를 완료할 수 없습니다. 잠시 후 다시 시도해 주세요.</string>
+
+    <string name="settings_about">정보</string>
+    <string name="about_solocraft">Made by SoloCraft</string>
+    <string name="about_solocraft_desc">solocraft.app · 미니멀하고 프라이버시 중심의 인디 앱</string>
+    <string name="about_source_code">오픈 소스 (GPL-3.0)</string>
+    <string name="about_source_code_desc">GitHub에서 소스 코드 보기</string>
+    <string name="app_version">버전</string>
+    <string name="app_description">차분하고 프라이버시를 최우선으로 하는 간헐적 단식 트래커. 모든 데이터는 기기에만 저장됩니다.</string>
+    <string name="view_disclaimer">건강 면책 조항 및 개인정보</string>
+    <string name="disclaimer_title">건강 면책 조항</string>
+    <string name="disclaimer_message">단식 트래커는 개인 건강 습관 기록용이며 의학적 조언을 제공하지 않습니다. 단식(특히 24시간 이상 장기 단식)을 시작하거나 기저 질환이 있는 경우 반드시 의료 전문가와 상담하세요.</string>
+    <string name="disclaimer_accept">이해했습니다</string>
+    <string name="privacy_first_title">프라이버시 최우선</string>
+    <string name="privacy_first_desc">계정 없음, 분석 추적 없음, 클라우드 동기화 없음. 모든 기록은 오직 내 기기에만 보관됩니다.</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_ongoing_name">실시간 단식 타이머</string>
+    <string name="channel_ongoing_desc">상태 표시줄과 잠금 화면에 실시간 단식 진행 상황 표시</string>
+    <string name="channel_milestone_name">대사 마일스톤</string>
+    <string name="channel_milestone_desc">대사 단계 도달 시 알림</string>
+    <string name="channel_reminder_name">단식 목표 알림</string>
+    <string name="channel_reminder_desc">목표 단식 시간 도달 시 알림</string>
+
+    <string name="notif_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notif_ongoing_goal_reached">%1$s · 목표 달성</string>
+    <string name="notif_ongoing_body_format">시작 %1$s · 목표 %2$s</string>
+    <string name="notif_eating_title_format">%1$s · 식사 시간</string>
+    <string name="notif_eating_body_format">종료 %1$s · 다음 단식 %2$s</string>
+    <string name="notif_milestone_title_format">%1$s 도달</string>
+    <string name="notif_complete_body">%1$d시간 단식 목표를 달성했습니다. 수고하셨어요!</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">홈 화면에서 단식 진행 상황과 식사 시간을 한눈에 확인하세요.</string>
+    <string name="widget_ready">단식 준비 완료</string>
+    <string name="shortcut_start_fast_short">단식 시작</string>
+    <string name="shortcut_start_fast_long">단식 시작하기</string>
+</resources>

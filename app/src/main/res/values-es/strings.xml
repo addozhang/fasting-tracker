@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Control de Ayuno</string>
+
+    <!-- Navigation (3-Tab) -->
+    <string name="nav_timer">Temporizador</string>
+    <string name="nav_stats">Estadísticas</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="save">Guardar</string>
+    <string name="create">Crear</string>
+    <string name="delete">Eliminar</string>
+    <string name="ok">Aceptar</string>
+    <string name="retry">Reintentar</string>
+    <string name="done">Listo</string>
+    <string name="close">Cerrar</string>
+
+    <!-- Timer Screen -->
+    <string name="start_fasting">Iniciar ayuno</string>
+    <string name="end_fast">Finalizar ayuno</string>
+    <string name="adjust_start_time">Ajustar hora de inicio</string>
+    <string name="remaining_label">Restante</string>
+    <string name="elapsed_label">Transcurrido</string>
+    <string name="eating_window_label">Ventana de comida</string>
+    <string name="eating_elapsed_label">Comiendo</string>
+    <string name="ready_to_fast">Listo cuando tú quieras</string>
+    <string name="elapsed_compact_percent">%1$s transcurrido · %2$d%%</string>
+    <string name="remaining_compact_percent">%1$s restante · %2$d%%</string>
+    <string name="goal_reached_badge">Meta alcanzada (+%1$s)</string>
+    <string name="started_at_label">Inicio</string>
+    <string name="target_end_label">Meta</string>
+    <string name="last_ended_label">Último fin</string>
+    <string name="suggested_next_label">Próximo ayuno</string>
+    <string name="streak_days_short">%1$dd</string>
+    <string name="tomorrow_prefix">Mañana %1$s</string>
+    <string name="yesterday_prefix">Ayer %1$s</string>
+
+    <!-- Metabolic Phases & Milestones -->
+    <string name="phase_settling">Glucosa baja</string>
+    <string name="phase_fat_burning">Quema de grasa</string>
+    <string name="phase_ketosis">Cetosis</string>
+    <string name="phase_deep_ketosis">Cetosis profunda</string>
+    <string name="phase_autophagy">Autofagia</string>
+    <string name="phase_deep_autophagy">Autofagia profunda</string>
+    <string name="phase_extended_reset">Reinicio profundo</string>
+
+    <string name="milestone_0h_desc">La insulina desciende tras tu última comida mientras finaliza la digestión.</string>
+    <string name="milestone_12h_desc">El glucógeno disminuye y tu cuerpo pasa a oxidar grasas como energía.</string>
+    <string name="milestone_16h_desc">Las cetonas aumentan, brindando energía estable y claridad mental.</string>
+    <string name="milestone_18h_desc">La producción de cetonas se intensifica y aumenta la hormona del crecimiento.</string>
+    <string name="milestone_24h_desc">Las células activan la autorrenovación y reciclan componentes dañados.</string>
+    <string name="milestone_48h_desc">Fase más profunda de renovación celular. Mantente hidratado con electrolitos.</string>
+    <string name="milestone_72h_desc">Ayuno prolongado avanzado. Escucha a tu cuerpo y realiméntate con suavidad.</string>
+    <string name="milestone_unlocked">Alcanzado</string>
+    <string name="milestone_locked">Próximo</string>
+    <string name="metabolic_timeline_title">Línea metabólica</string>
+    <string name="metabolic_current_badge">Actual</string>
+    <string name="metabolic_next_countdown">Siguiente: %1$s en %2$s</string>
+    <string name="metabolic_all_reached">Todos los hitos metabólicos alcanzados</string>
+
+    <!-- Plan Sheet -->
+    <string name="plans_sheet_title">Planes de ayuno</string>
+    <string name="plan_group_daily">Ayuno intermitente diario</string>
+    <string name="plan_group_extended">Ayunos prolongados (agua y electrolitos)</string>
+    <string name="plan_group_custom">Planes personalizados</string>
+    <string name="plan_daily_desc">%1$dh ayuno · %2$dh comida</string>
+    <string name="plan_extended_desc">%1$dh ayuno prolongado</string>
+    <string name="new_custom_plan">Nuevo plan</string>
+    <string name="create_plan_title">Crear plan personalizado</string>
+    <string name="plan_name_label">Nombre del plan</string>
+    <string name="fasting_hours_label">Horas de ayuno</string>
+    <string name="eating_hours_label">Ventana de comida (opcional)</string>
+    <string name="extended_fast_checkbox">Ayuno prolongado (sin ventana de comida)</string>
+    <string name="delete_plan_title">¿Eliminar plan?</string>
+    <string name="delete_plan_message">¿Eliminar \"%1$s\"? Los registros pasados con este plan se conservarán intactos.</string>
+    <string name="plan_deleted_toast">Plan eliminado (historial conservado)</string>
+    <string name="plan_switched_toast">Cambiado a %1$s</string>
+
+    <!-- Time Adjust & End Fast Sheet -->
+    <string name="adjust_start_sheet_title">Ajustar hora de inicio</string>
+    <string name="quick_now">Ahora</string>
+    <string name="quick_30m_ago">Hace 30m</string>
+    <string name="quick_1h_ago">Hace 1h</string>
+    <string name="quick_2h_ago">Hace 2h</string>
+    <string name="pick_exact_time">Elegir fecha y hora exactas</string>
+    <string name="end_fast_confirm_title">¿Finalizar este ayuno?</string>
+    <string name="end_fast_short_title">Menos de 1 hora</string>
+    <string name="end_fast_short_desc">Este ayuno solo duró %1$s (menos de 1h). Al finalizar ahora se descartará sin guardarse.</string>
+    <string name="discard_fast">Descartar ayuno</string>
+    <string name="keep_fasting">Seguir ayunando</string>
+    <string name="save_fast">Guardar ayuno</string>
+    <string name="mood_optional_label">¿Cómo te sientes? (opcional)</string>
+    <string name="mood_tough">Difícil</string>
+    <string name="mood_neutral">Normal</string>
+    <string name="mood_steady">Estable</string>
+    <string name="mood_good">Bien</string>
+    <string name="mood_radiant">Radiante</string>
+    <string name="note_optional_placeholder">Añadir una nota breve (opcional)</string>
+    <string name="fast_saved_toast">Ayuno guardado en el historial</string>
+    <string name="fast_discarded_toast">Ayuno menor a 1 hora descartado</string>
+    <string name="end_time_label">Hora de fin</string>
+    <string name="completion_title">Ayuno completado</string>
+    <string name="completion_goal_reached">Meta alcanzada</string>
+    <string name="completion_highest_phase">Fase máxima</string>
+    <string name="completion_streak">Racha</string>
+    <string name="completion_continue">Pasar a ventana de comida</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Estadísticas</string>
+    <string name="log_past_fast">Registrar</string>
+    <string name="total_fasts">Total</string>
+    <string name="current_streak">Racha</string>
+    <string name="longest_fast">Más largo</string>
+    <string name="average_fast">Promedio</string>
+    <string name="weekly_overview">Últimos 7 días</string>
+    <string name="weekly_target_label">Meta %1$dh</string>
+    <string name="monthly_heatmap">Ritmo mensual</string>
+    <string name="fasting_history">Historial</string>
+    <string name="tap_to_edit_hint">Toca para editar o eliminar</string>
+    <string name="no_history_yet">Aún no hay ayunos completados. Tu camino empieza con el primer ayuno.</string>
+    <string name="heatmap_no_record">Sin registro</string>
+    <string name="heatmap_legend_min">0h</string>
+    <string name="heatmap_legend_max">16h+</string>
+    <string name="weekday_mon">L</string>
+    <string name="weekday_tue">M</string>
+    <string name="weekday_wed">X</string>
+    <string name="weekday_thu">J</string>
+    <string name="weekday_fri">V</string>
+    <string name="weekday_sat">S</string>
+    <string name="weekday_sun">D</string>
+
+    <!-- Achievements -->
+    <string name="achievement_first_fast">Primer ayuno</string>
+    <string name="achievement_16h">Club 16h</string>
+    <string name="achievement_18h">Club 18h</string>
+    <string name="achievement_24h">Reto 24h</string>
+    <string name="achievement_7d">Racha de 7 días</string>
+    <string name="achievement_unlocked_badge">Desbloqueado</string>
+    <string name="achievement_locked_badge">En progreso</string>
+    <string name="achievement_first_fast_desc">Completa tu primer ayuno (%1$d/1)</string>
+    <string name="achievement_16h_desc">Completa un ayuno de 16h+ (Más largo: %1$s)</string>
+    <string name="achievement_18h_desc">Completa un ayuno de 18h+ (Más largo: %1$s)</string>
+    <string name="achievement_24h_desc">Completa un ayuno de 24h+ (Más largo: %1$s)</string>
+    <string name="achievement_7d_desc">Alcanza una racha de 7 días (Actual: %1$dd)</string>
+
+    <!-- Session Editor Sheet -->
+    <string name="edit_record_title">Editar registro</string>
+    <string name="add_record_title">Registrar ayuno</string>
+    <string name="start_date_time">Inicio</string>
+    <string name="end_date_time">Fin</string>
+    <string name="calculated_duration">Duración</string>
+    <string name="select_plan_label">Plan</string>
+    <string name="error_duration_range">La duración debe estar entre 1 hora y 168 horas.</string>
+    <string name="error_end_before_start">La hora de fin debe ser posterior a la de inicio.</string>
+    <string name="error_future_time">La hora no puede estar en el futuro.</string>
+    <string name="error_session_overlap">Este intervalo se superpone con otro registro.</string>
+    <string name="delete_record_confirm">¿Eliminar este registro de ayuno permanentemente?</string>
+    <string name="record_deleted_toast">Registro eliminado</string>
+    <string name="record_updated_toast">Registro guardado</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="dynamic_color_title">Color dinámico</string>
+    <string name="dynamic_color_desc">Adaptar al fondo de pantalla (desactivado mantiene la paleta original)</string>
+    <string name="settings_language">Idioma</string>
+    <string name="lang_system">Predeterminado del sistema</string>
+    <string name="lang_english">English</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_korean">한국어</string>
+    <string name="lang_german">Deutsch</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_french">Français</string>
+
+    <string name="settings_notifications">Notificaciones</string>
+    <string name="notif_permission_required">Se requiere permiso de notificaciones</string>
+    <string name="notif_permission_message">Activa las notificaciones para recibir hitos metabólicos y el temporizador en vivo.</string>
+    <string name="enable_permission">Abrir ajustes</string>
+    <string name="live_update_hint_title">Actualizaciones en vivo / Super Island</string>
+    <string name="live_update_hint_desc">Permite notificaciones promocionadas para mostrar el ayuno en la pantalla de bloqueo y barra de estado.</string>
+    <string name="notif_all_title">Activar notificaciones</string>
+    <string name="notif_ongoing_title">Temporizador fijo en barra</string>
+    <string name="notif_ongoing_desc">Mantener un temporizador silencioso en la barra de notificaciones</string>
+    <string name="notif_super_island_title">Super Island / Live Update</string>
+    <string name="notif_super_island_desc">Destacar el temporizador en la cápsula superior y vista expandida</string>
+    <string name="notif_lock_screen_title">Mostrar en pantalla de bloqueo</string>
+    <string name="notif_lock_screen_desc">Ocultar el progreso al bloquear (visible tras desbloquear)</string>
+    <string name="notif_minimal_title">Estilo de notificación mínimo</string>
+    <string name="notif_minimal_desc">Mostrar solo fase, tiempo y barra (oculta horas y botones)</string>
+    <string name="notif_milestone_title">Hitos metabólicos</string>
+    <string name="notif_milestone_desc">Aviso a las 12h, 16h, 18h, 24h, 48h y 72h</string>
+    <string name="notif_complete_title">Meta alcanzada</string>
+    <string name="notif_complete_desc">Aviso al completar el objetivo del plan</string>
+
+    <string name="settings_data">Datos locales</string>
+    <string name="backup_desc" formatted="false">Archivo JSON 100% local mediante el selector del sistema. Nunca se sube a la nube.</string>
+    <string name="export_backup">Exportar copia</string>
+    <string name="import_backup">Importar copia</string>
+    <string name="export_success">Copia exportada correctamente</string>
+    <string name="import_success">Se importaron %1$d planes y %2$d registros</string>
+    <string name="backup_error">Error de copia: %1$s</string>
+
+    <string name="support_developer">Apoyar al desarrollador</string>
+    <string name="support_developer_desc" formatted="false">Sin anuncios, sin rastreo, 100% privacidad local.</string>
+    <string name="support_now">Invitar un café</string>
+    <string name="donation_dialog_title">Apoyar el desarrollo</string>
+    <string name="donation_dialog_message">¡Gracias por usar Control de Ayuno! Tu apoyo ayuda a mantener la app gratuita, privada y en mejora continua.</string>
+    <string name="donation_dialog_foss_hint">Abre solocraft.app en tu navegador</string>
+    <string name="donation_price">$1.99</string>
+    <string name="maybe_later">Quizás luego</string>
+    <string name="donation_processing">Procesando…</string>
+    <string name="donation_success_title">¡Muchas gracias!</string>
+    <string name="donation_success_message">Tu apoyo significa mucho y ayuda a mantener la app enfocada en la privacidad.</string>
+    <string name="donation_error_title">Compra no disponible</string>
+    <string name="donation_error_message">No se pudo completar la compra ahora. Inténtalo de nuevo más tarde.</string>
+
+    <string name="settings_about">Acerca de</string>
+    <string name="about_solocraft">Made by SoloCraft</string>
+    <string name="about_solocraft_desc">solocraft.app · Apps indie minimalistas y privadas</string>
+    <string name="about_source_code">Código abierto (GPL-3.0)</string>
+    <string name="about_source_code_desc">Ver el código fuente en GitHub</string>
+    <string name="app_version">Versión</string>
+    <string name="app_description">Un rastreador sereno y privado de ayuno intermitente. Todos los datos permanecen en tu dispositivo.</string>
+    <string name="view_disclaimer">Aviso de salud y privacidad</string>
+    <string name="disclaimer_title">Aviso de salud</string>
+    <string name="disclaimer_message">Esta app es solo para seguimiento personal y no ofrece consejo médico. Consulta a un profesional de la salud antes de iniciar cualquier plan de ayuno (en especial de 24h+) o si tienes condiciones médicas.</string>
+    <string name="disclaimer_accept">Entendido</string>
+    <string name="privacy_first_title">Privacidad primero</string>
+    <string name="privacy_first_desc">Sin cuentas, sin analíticas, sin nube. Cada registro vive únicamente en tu dispositivo.</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_ongoing_name">Temporizador de ayuno en vivo</string>
+    <string name="channel_ongoing_desc">Progreso del ayuno en la barra de estado y pantalla de bloqueo</string>
+    <string name="channel_milestone_name">Hitos metabólicos</string>
+    <string name="channel_milestone_desc">Alertas al alcanzar etapas metabólicas del ayuno</string>
+    <string name="channel_reminder_name">Alertas de meta de ayuno</string>
+    <string name="channel_reminder_desc">Alertas al alcanzar tu objetivo de ayuno</string>
+
+    <string name="notif_ongoing_title_format">%1$s · %2$s</string>
+    <string name="notif_ongoing_goal_reached">%1$s · Meta alcanzada</string>
+    <string name="notif_ongoing_body_format">Inicio %1$s · Meta %2$s</string>
+    <string name="notif_eating_title_format">%1$s · Ventana de comida</string>
+    <string name="notif_eating_body_format">Fin %1$s · Próximo ayuno %2$s</string>
+    <string name="notif_milestone_title_format">%1$s alcanzada</string>
+    <string name="notif_complete_body">Completaste tu meta de %1$dh de ayuno. ¡Excelente trabajo!</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_description">Consulta tu ayuno activo o ventana de comida de un vistazo.</string>
+    <string name="widget_ready">Listo para ayunar</string>
+    <string name="shortcut_start_fast_short">Iniciar ayuno</string>
+    <string name="shortcut_start_fast_long">Iniciar ayuno</string>
+</resources>

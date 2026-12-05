@@ -27,7 +27,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -216,6 +218,12 @@ fun SettingsScreen(
                                         AppLanguage.SYSTEM -> stringResource(R.string.lang_system)
                                         AppLanguage.ENGLISH -> stringResource(R.string.lang_english)
                                         AppLanguage.CHINESE -> stringResource(R.string.lang_chinese)
+                                        AppLanguage.CHINESE_TRADITIONAL -> stringResource(R.string.lang_chinese_traditional)
+                                        AppLanguage.JAPANESE -> stringResource(R.string.lang_japanese)
+                                        AppLanguage.KOREAN -> stringResource(R.string.lang_korean)
+                                        AppLanguage.GERMAN -> stringResource(R.string.lang_german)
+                                        AppLanguage.SPANISH -> stringResource(R.string.lang_spanish)
+                                        AppLanguage.FRENCH -> stringResource(R.string.lang_french)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -500,6 +508,7 @@ fun SettingsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -512,7 +521,13 @@ fun SettingsScreen(
                 val langs = listOf(
                     AppLanguage.SYSTEM to R.string.lang_system,
                     AppLanguage.ENGLISH to R.string.lang_english,
-                    AppLanguage.CHINESE to R.string.lang_chinese
+                    AppLanguage.CHINESE to R.string.lang_chinese,
+                    AppLanguage.CHINESE_TRADITIONAL to R.string.lang_chinese_traditional,
+                    AppLanguage.JAPANESE to R.string.lang_japanese,
+                    AppLanguage.KOREAN to R.string.lang_korean,
+                    AppLanguage.GERMAN to R.string.lang_german,
+                    AppLanguage.SPANISH to R.string.lang_spanish,
+                    AppLanguage.FRENCH to R.string.lang_french
                 )
                 langs.forEach { (lang, labelRes) ->
                     val selected = uiState.language == lang
