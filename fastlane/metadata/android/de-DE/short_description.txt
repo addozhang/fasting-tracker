@@ -1,1 +1,1 @@
-Ruhiger, werbefreier Offline-Intervallfasten-Timer (Open Source, GPL-3.0).
+Offline-Intervallfasten-Timer (16:8, OMAD). Ohne Konto, Open Source & Widgets.

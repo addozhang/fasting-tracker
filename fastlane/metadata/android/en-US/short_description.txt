@@ -1,1 +1,1 @@
-Calm, offline-first intermittent fasting timer with Android 16 Live Updates.
+Offline 16:8 & OMAD intermittent fasting timer. No login, widgets, Live Updates.

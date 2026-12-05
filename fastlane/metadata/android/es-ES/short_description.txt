@@ -1,1 +1,1 @@
-Temporizador sereno y sin conexión de ayuno intermitente (código abierto).
+Temporizador de ayuno intermitente 16:8 sin conexión ni cuenta. Open source.
