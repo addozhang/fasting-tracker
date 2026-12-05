@@ -1,0 +1,5 @@
+v2.1.1 :
+- Prise en charge complète de 6 nouvelles langues : français, chinois traditionnel, japonais, coréen, allemand et espagnol (8 langues au total)
+- Sélecteur de langue mis à jour avec noms natifs et synchronisation par application Android
+- Mise en page compacte affinée pour les libellés longs dans les onglets, cartes de stats et widgets
+- Demande d'avis native et discrète Google Play après votre 7e jeûne réussi (édition Play uniquement)

@@ -1,0 +1,5 @@
+v2.1.1:
+- Soporte completo para 6 nuevos idiomas: español, chino tradicional, japonés, coreano, alemán y francés (8 idiomas en total)
+- Selector de idioma integrado con nombres nativos y sincronización por app en Android
+- Ajustes de diseño compacto para etiquetas largas en pestañas, tarjetas de estadísticas y widgets
+- Solicitud nativa y discreta de reseña en Google Play solo tras tu 7.º ayuno con meta alcanzada (solo edición Play)

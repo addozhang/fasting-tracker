@@ -1,0 +1,12 @@
+Fasten-Tracker ist ein ruhiger, 100 % lokaler Open-Source-Intervallfasten-Timer für Android.
+
+Funktionen:
+- 100 % kostenlos & Open Source (GPL-3.0), keine Werbung, kein Abo, kein Konto
+- Offline-Privatsphäre: Alle Daten bleiben lokal auf deinem Gerät, mit offenem JSON-Backup (Android & iOS kompatibel)
+- Ruhiges Material 3 Design mit Tabellenziffern, anklickbarem 360°-Stoffwechselring, 7-Tage-Diagramm und Monats-Heatmap
+- Bewährte Pläne (14:10, 16:8, 18:6, 20:4, 24h, 48h, 72h), eigene Pläne und Planwechsel während des Fastens
+- Native Android 16 Live-Updates & HyperOS Super Island für Fasten- und Essensfenster
+- Adaptive 2x2- und 4x2-Startbildschirm-Widgets (Jetpack Glance)
+- Native Unterstützung für 8 Sprachen inkl. Deutsch
+
+Made by SoloCraft (https://solocraft.app).

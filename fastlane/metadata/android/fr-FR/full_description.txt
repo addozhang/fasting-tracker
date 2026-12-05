@@ -1,0 +1,12 @@
+Suivi du Jeûne (Fasting Tracker) est un minuteur de jeûne intermittent calme, 100 % hors ligne et open source pour Android.
+
+Fonctionnalités clés :
+- 100 % gratuit et open source (GPL-3.0), sans publicité, sans abonnement, sans compte
+- Confidentialité locale : toutes vos données restent sur votre appareil, avec sauvegarde JSON compatible Android & iOS
+- Design Material 3 épuré avec chiffres tabulaires, anneau métabolique 360°, graphique sur 7 jours et calendrier mensuel
+- Plans intégrés (14:10, 16:8, 18:6, 20:4, 24h, 48h, 72h), plans personnalisés et changement de plan en cours de jeûne
+- Prise en charge native d'Android 16 Live Updates et HyperOS Super Island pour le jeûne et la fenêtre alimentaire
+- Widgets d'écran d'accueil adaptatifs 2x2 et 4x2 (Jetpack Glance)
+- Prise en charge native de 8 langues dont le français
+
+Made by SoloCraft (https://solocraft.app).

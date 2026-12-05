@@ -1,0 +1,5 @@
+v2.1.1:
+- 6 neue Sprachen hinzugefügt: Deutsch, Traditionelles Chinesisch, Japanisch, Koreanisch, Spanisch und Französisch (8 Sprachen gesamt)
+- Aktualisierte Sprachauswahl mit nativen Sprachnamen und Android-App-Sprachsynchronisation
+- Optimierte kompakte Darstellung für längere Begriffe in Tabs, Statistikkarten und Widgets
+- Zurückhaltende native Google Play-Bewertungsanfrage erst nach dem 7. erreichten Fastenziel (nur Play-Version)

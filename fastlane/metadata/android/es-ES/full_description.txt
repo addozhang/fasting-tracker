@@ -1,0 +1,12 @@
+Control de Ayuno (Fasting Tracker) es un temporizador de ayuno intermitente sereno, sin conexión y de código abierto para Android.
+
+Funciones clave:
+- 100 % gratis y de código abierto (GPL-3.0), sin anuncios, sin suscripciones, sin cuentas
+- Privacidad local: tus datos se quedan en tu dispositivo con copia JSON compatible entre Android e iOS
+- Interfaz Material 3 serena con cifras tabulares, anillo metabólico de 360°, gráfico de 7 días y mapa de calor mensual
+- Planes integrados (14:10, 16:8, 18:6, 20:4, 24h, 48h, 72h), planes propios y cambio de plan en curso
+- Soporte nativo para Android 16 Live Updates y HyperOS Super Island en ayuno y ventana de comida
+- Widgets adaptables 2x2 y 4x2 para la pantalla de inicio (Jetpack Glance)
+- Soporte nativo para 8 idiomas, incluido español
+
+Made by SoloCraft (https://solocraft.app).

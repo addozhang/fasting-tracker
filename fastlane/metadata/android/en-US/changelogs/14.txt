@@ -1,0 +1,5 @@
+v2.1.1:
+- Added full support for 6 new languages: Traditional Chinese, Japanese, Korean, German, Spanish, and French (8 languages total)
+- Updated in-app language picker with native language names and Android per-app locale sync
+- Refined compact layout handling for longer European labels across bottom tabs, metric cards, and home widgets
+- Added gentle, zero-nag native Google Play review prompt after your 7th goal-reached fast (Play edition only; FOSS edition remains 100% dependency-free)
