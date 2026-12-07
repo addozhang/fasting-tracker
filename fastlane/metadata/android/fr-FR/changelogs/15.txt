@@ -1,0 +1,4 @@
+v2.1.2 :
+- Suppression de la facturation optionnelle des dons intégrés dans l'édition Google Play (aucun achat intégré, aucune autorisation BILLING, application plus légère)
+- Les éditions Google Play et FOSS partagent désormais exactement les mêmes autorisations minimales
+- Maintenance mineure de stabilité et de localisation

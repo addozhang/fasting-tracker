@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">支持應用開發</string>
     <string name="donation_dialog_message">感謝使用斷食追蹤！你的支持將幫助這個應用持續保持免費、無廣告與隱私優先。</string>
     <string name="donation_dialog_foss_hint">將在瀏覽器中開啟 solocraft.app</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">以後再說</string>
-    <string name="donation_processing">處理中…</string>
-    <string name="donation_success_title">非常感謝！</string>
-    <string name="donation_success_message">感謝你的支持，祝你的斷食旅程順心健康！</string>
     <string name="donation_error_title">暫無法完成付款</string>
     <string name="donation_error_message">目前無法完成贊助，請稍後再試。</string>
 

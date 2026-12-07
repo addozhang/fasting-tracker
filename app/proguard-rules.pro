@@ -43,9 +43,6 @@
     volatile <fields>;
 }
 
-# Billing client (Play Store ProGuard rules)
--keep class com.android.billingclient.api.** { *; }
-
 # Kotlin metadata for reflection
 -keep class kotlin.Metadata { *; }
 

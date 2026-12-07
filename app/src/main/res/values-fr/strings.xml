@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">Soutenir le développement</string>
     <string name="donation_dialog_message">Merci d\'utiliser Suivi du Jeûne ! Votre soutien aide à garder cette application gratuite, privée et améliorée.</string>
     <string name="donation_dialog_foss_hint">Ouvre solocraft.app dans votre navigateur</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">Peut-être plus tard</string>
-    <string name="donation_processing">Traitement…</string>
-    <string name="donation_success_title">Merci beaucoup !</string>
-    <string name="donation_success_message">Votre soutien compte beaucoup et permet de garder l\'app respectueuse de votre vie privée.</string>
     <string name="donation_error_title">Achat indisponible</string>
     <string name="donation_error_message">Impossible de finaliser l\'achat pour le moment. Réessayez plus tard.</string>
 

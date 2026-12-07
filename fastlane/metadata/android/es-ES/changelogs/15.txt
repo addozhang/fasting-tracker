@@ -1,0 +1,4 @@
+v2.1.2:
+- Eliminada la facturación opcional de donaciones integradas en la versión de Google Play (sin compras integradas, sin permiso BILLING y paquete más ligero)
+- Las ediciones de Google Play y FOSS comparten ahora exactamente los mismos permisos mínimos
+- Mantenimiento menor de estabilidad y localización

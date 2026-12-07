@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">開発を応援する</string>
     <string name="donation_dialog_message">断食トラッカーをご利用いただきありがとうございます！皆様の応援が無料・プライバシー重視での開発継続を支えます。</string>
     <string name="donation_dialog_foss_hint">ブラウザで solocraft.app を開きます</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">また今度</string>
-    <string name="donation_processing">処理中…</string>
-    <string name="donation_success_title">ありがとうございます！</string>
-    <string name="donation_success_message">温かいご支援に感謝します。健やかな断食習慣を応援しています！</string>
     <string name="donation_error_title">購入を完了できません</string>
     <string name="donation_error_message">現在処理できませんでした。しばらくしてからお試しください。</string>
 

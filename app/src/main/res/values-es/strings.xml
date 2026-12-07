@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">Apoyar el desarrollo</string>
     <string name="donation_dialog_message">¡Gracias por usar Control de Ayuno! Tu apoyo ayuda a mantener la app gratuita, privada y en mejora continua.</string>
     <string name="donation_dialog_foss_hint">Abre solocraft.app en tu navegador</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">Quizás luego</string>
-    <string name="donation_processing">Procesando…</string>
-    <string name="donation_success_title">¡Muchas gracias!</string>
-    <string name="donation_success_message">Tu apoyo significa mucho y ayuda a mantener la app enfocada en la privacidad.</string>
     <string name="donation_error_title">Compra no disponible</string>
     <string name="donation_error_message">No se pudo completar la compra ahora. Inténtalo de nuevo más tarde.</string>
 

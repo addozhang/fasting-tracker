@@ -49,7 +49,7 @@
 | 构建变体 | 分发渠道 | 闭源依赖 | 自愿赞赏方式 |
 | :--- | :--- | :--- | :--- |
 | **`foss`** | GitHub Releases · F-Droid · `solocraft.app` | **无**（100% 纯开源） | 跳转浏览器打开 `solocraft.app/fasting-tracker#support` |
-| **`play`** | Google Play 商店 | 仅含 Google Play Billing | 通过 Google Play 应用内自愿赞赏 |
+| **`play`** | Google Play 商店 | 仅含 Google Play 应用内评价（无计费 / 零内购） | 应用内无捐赠入口（纯净无内购标签） |
 
 ---
 

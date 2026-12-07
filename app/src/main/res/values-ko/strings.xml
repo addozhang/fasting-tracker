@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">개발 응원하기</string>
     <string name="donation_dialog_message">단식 트래커를 이용해 주셔서 감사합니다! 여러분의 응원은 앱을 무료이고 안전하게 유지하는 데 큰 힘이 됩니다.</string>
     <string name="donation_dialog_foss_hint">브라우저에서 solocraft.app 열기</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">나중에</string>
-    <string name="donation_processing">처리 중…</string>
-    <string name="donation_success_title">감사합니다!</string>
-    <string name="donation_success_message">소중한 응원에 감사드립니다. 건강한 단식 여정을 응원합니다!</string>
     <string name="donation_error_title">결제할 수 없음</string>
     <string name="donation_error_message">지금은 결제를 완료할 수 없습니다. 잠시 후 다시 시도해 주세요.</string>
 

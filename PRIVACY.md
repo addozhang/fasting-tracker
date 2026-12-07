@@ -21,7 +21,7 @@ All fasting sessions, plans, notes, mood logs, and preferences are stored locall
 
 ## 3. Distribution Channels & Voluntary Support
 - **FOSS build** (GitHub Releases / F-Droid / `solocraft.app`): Contains zero proprietary SDKs. Tapping "Buy a Coffee" simply opens `https://solocraft.app/fasting-tracker#support` in your device's web browser.
-- **Google Play build**: Includes the official Google Play Billing library solely to process optional, voluntary developer tips ("Buy a Coffee"). Payment processing is handled directly by Google Play under [Google's Privacy Policy](https://policies.google.com/privacy). Fasting Tracker never sees your payment details.
+- **Google Play build**: Contains zero in-app purchases, zero Google Play Billing SDK, and zero `BILLING` permission. It includes only the official Google Play In-App Review library for optional native Play Store rating prompts.
 
 ## 4. Health Disclaimer
 Fasting Tracker is a personal wellness habit tool and does not provide medical advice. Consult a qualified healthcare professional before starting any fasting regimen.

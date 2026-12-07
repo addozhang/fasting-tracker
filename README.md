@@ -49,7 +49,7 @@ Fasting Tracker builds two clean flavors from the same open-source codebase:
 | Flavor | Distribution | Proprietary Dependencies | Voluntary Support |
 | :--- | :--- | :--- | :--- |
 | **`foss`** | GitHub Releases · F-Droid · `solocraft.app` | **None** (100% FOSS) | Opens `solocraft.app/fasting-tracker#support` in browser |
-| **`play`** | Google Play Store | Google Play Billing only | In-app voluntary tip via Google Play Billing |
+| **`play`** | Google Play Store | Google Play In-App Review only (zero Billing / zero IAP) | None in-app (100% free, no IAP badge) |
 
 ---
 

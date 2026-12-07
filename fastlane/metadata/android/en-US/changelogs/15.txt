@@ -1,0 +1,4 @@
+v2.1.2:
+- Removed optional in-app donation billing from the Google Play edition (zero in-app purchases, zero BILLING permission, smaller APK/AAB)
+- Google Play and FOSS editions now share the exact same minimal permission footprint
+- Minor stability and localization maintenance

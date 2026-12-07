@@ -1,0 +1,4 @@
+v2.1.2:
+- Optionale In-App-Spendenabrechnung aus der Google-Play-Version entfernt (keine In-App-Käufe, keine BILLING-Berechtigung, kleinere App)
+- Google-Play- und FOSS-Version teilen nun exakt dieselben minimalen Berechtigungen
+- Kleinere Stabilitäts- und Lokalisierungswartung

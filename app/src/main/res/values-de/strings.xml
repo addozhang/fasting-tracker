@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">Entwicklung unterstützen</string>
     <string name="donation_dialog_message">Danke, dass du Fasten-Tracker nutzt! Deine Unterstützung hält die App kostenlos, privat und stetig verbessert.</string>
     <string name="donation_dialog_foss_hint">Öffnet solocraft.app im Browser</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">Vielleicht später</string>
-    <string name="donation_processing">Wird verarbeitet…</string>
-    <string name="donation_success_title">Vielen Dank!</string>
-    <string name="donation_success_message">Deine Unterstützung bedeutet viel und hält Fasten-Tracker datenschutzfreundlich.</string>
     <string name="donation_error_title">Kauf nicht verfügbar</string>
     <string name="donation_error_message">Der Kauf konnte derzeit nicht abgeschlossen werden. Bitte versuche es später erneut.</string>
 

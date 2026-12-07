@@ -369,54 +369,56 @@ fun SettingsScreen(
                     }
                 }
 
-                // Support Developer & About
+                // About (and optional browser-based support link on FOSS builds only)
                 item {
                     SettingsCard(title = stringResource(R.string.settings_about)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.support_developer),
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text(
-                                    text = stringResource(R.string.support_developer_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Surface(
-                                onClick = { showDonationDialog = true },
-                                shape = RoundedCornerShape(12.dp),
-                                color = fastingColors.fastSoftBg
+                        if (BuildConfig.IS_FOSS) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        Icons.Rounded.Favorite,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(15.dp),
-                                        tint = MaterialTheme.colorScheme.primary
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.support_developer),
+                                        style = MaterialTheme.typography.titleMedium
                                     )
                                     Text(
-                                        text = stringResource(R.string.support_now),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.primary
+                                        text = stringResource(R.string.support_developer_desc),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Surface(
+                                    onClick = { showDonationDialog = true },
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = fastingColors.fastSoftBg
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Rounded.Favorite,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(15.dp),
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.support_now),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
                             }
-                        }
 
-                        Spacer(modifier = Modifier.height(14.dp))
-                        HorizontalDivider(color = fastingColors.cardBorder)
-                        Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(14.dp))
+                            HorizontalDivider(color = fastingColors.cardBorder)
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
 
                         Row(
                             modifier = Modifier
@@ -562,7 +564,7 @@ fun SettingsScreen(
         }
     }
 
-    if (showDonationDialog) {
+    if (BuildConfig.IS_FOSS && showDonationDialog) {
         AlertDialog(
             onDismissRequest = { showDonationDialog = false },
             title = { Text(stringResource(R.string.donation_dialog_title)) },
@@ -574,20 +576,12 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    if (BuildConfig.IS_FOSS) {
-                        Text(
-                            text = stringResource(R.string.donation_dialog_foss_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center
-                        )
-                    } else {
-                        Text(
-                            text = stringResource(R.string.donation_price),
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.donation_dialog_foss_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center
+                    )
                 }
             },
             confirmButton = {
@@ -606,43 +600,15 @@ fun SettingsScreen(
         )
     }
 
-    when (donationState) {
-        is DonationState.Processing, is DonationState.Loading -> {
-            AlertDialog(
-                onDismissRequest = {},
-                title = { Text(stringResource(R.string.donation_processing)) },
-                text = {
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
-                },
-                confirmButton = {}
-            )
-        }
-        is DonationState.Success -> {
-            AlertDialog(
-                onDismissRequest = viewModel::resetDonation,
-                title = { Text(stringResource(R.string.donation_success_title)) },
-                text = { Text(stringResource(R.string.donation_success_message)) },
-                confirmButton = {
-                    TextButton(onClick = viewModel::resetDonation) { Text(stringResource(R.string.ok)) }
-                }
-            )
-        }
-        is DonationState.Error -> {
-            AlertDialog(
-                onDismissRequest = viewModel::resetDonation,
-                title = { Text(stringResource(R.string.donation_error_title)) },
-                text = { Text(stringResource(R.string.donation_error_message)) },
-                confirmButton = {
-                    TextButton(onClick = viewModel::resetDonation) { Text(stringResource(R.string.ok)) }
-                }
-            )
-        }
-        is DonationState.Cancelled -> {
-            LaunchedEffect(donationState) { viewModel.resetDonation() }
-        }
-        else -> Unit
+    if (BuildConfig.IS_FOSS && donationState is DonationState.Error) {
+        AlertDialog(
+            onDismissRequest = viewModel::resetDonation,
+            title = { Text(stringResource(R.string.donation_error_title)) },
+            text = { Text(stringResource(R.string.donation_error_message)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::resetDonation) { Text(stringResource(R.string.ok)) }
+            }
+        )
     }
 
     if (showDisclaimerDialog) {

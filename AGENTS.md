@@ -22,7 +22,7 @@
 ## Architecture & Key Decisions
 - **Pure Android Native**: Kotlin 2.0 + Jetpack Compose (Material 3) at repository root.
 - **Dual Distribution Flavors (`distribution`)**:
-  - `play`: includes `com.android.billingclient:billing-ktx` solely for voluntary in-app developer tips.
+  - `play`: includes only `com.google.android.play:review-ktx` for native Play Store in-app review prompts; zero Play Billing SDK, zero `BILLING` permission, and zero in-app purchases/donations.
   - `foss`: zero proprietary SDKs, zero `INTERNET`/`BILLING` permissions; voluntary support opens `https://solocraft.app/fasting-tracker#support` in the system browser.
 - **SDK Targets**: `minSdk = 26` (Android 8.0), `compileSdk = 36`, `targetSdk = 36` (Android 16+ Live Updates & HyperOS Super Island).
 - **Storage & Privacy**: Room SQLite (Schema v4), Jetpack DataStore Preferences, SAF local JSON backup/restore, `android:allowBackup="false"`, zero accounts/analytics/cloud sync.

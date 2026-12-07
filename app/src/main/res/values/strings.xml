@@ -214,11 +214,7 @@
     <string name="donation_dialog_title">Support Development</string>
     <string name="donation_dialog_message">Thank you for using Fasting Tracker! Your support helps keep this app free, private, and continuously improved.</string>
     <string name="donation_dialog_foss_hint">Opens solocraft.app in your browser</string>
-    <string name="donation_price">$1.99</string>
     <string name="maybe_later">Maybe Later</string>
-    <string name="donation_processing">Processing…</string>
-    <string name="donation_success_title">Thank You!</string>
-    <string name="donation_success_message">Your support means a lot and helps keep Fasting Tracker privacy-first.</string>
     <string name="donation_error_title">Purchase Unavailable</string>
     <string name="donation_error_message">Unable to complete the purchase right now. Please try again later.</string>
 
