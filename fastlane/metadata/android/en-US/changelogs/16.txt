@@ -1,0 +1,5 @@
+v2.2.0:
+- Calm Share Cards: long-press your active ring, 7-day bar chart, monthly heatmap, or any history record to preview and share clean cards
+- 2 themes (Warm Paper / Deep Charcoal), 2 aspect ratios (3:4 & 9:16), and dynamic privacy toggles (timestamps, streak, mood & notes off by default)
+- Subtle top-right share icon on the completion summary sheet
+- 100% offline rendering via system Share Sheet with zero new permissions

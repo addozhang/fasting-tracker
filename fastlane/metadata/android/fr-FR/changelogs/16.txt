@@ -1,0 +1,5 @@
+v2.2.0 :
+- Cartes de partage : appui long sur l’anneau actif, le graphique 7 jours, la carte mensuelle ou une session pour prévisualiser et partager
+- 2 thèmes (Papier chaud / Charbon profond), formats 3:4 et 9:16, et options de confidentialité (horaires, série, humeur & notes désactivées par défaut)
+- Icône de partage discrète en haut à droite du résumé de fin de jeûne
+- Rendu 100 % hors ligne via le partage système, sans nouvelle autorisation

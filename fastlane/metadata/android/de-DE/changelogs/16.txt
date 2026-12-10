@@ -1,0 +1,5 @@
+v2.2.0:
+- Ruhige Teilen-Karten: Halte den aktiven Ring, das 7-Tage-Diagramm, die Monats-Heatmap oder einen Verlaufseintrag gedrückt für Vorschau & Teilen
+- 2 Designs (Warmes Papier / Tiefes Anthrazit), 3:4 & 9:16 sowie Datenschutz-Schalter (Zeiten, Serie, Stimmung & Notiz standardmäßig aus)
+- Dezentes Teilen-Symbol oben rechts in der Abschlussübersicht
+- 100 % offline über das System-Teilen-Menü, keine neuen Berechtigungen

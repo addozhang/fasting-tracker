@@ -1,0 +1,5 @@
+v2.2.0:
+- Tarjetas para compartir: mantén pulsado el anillo activo, el gráfico de 7 días, el mapa mensual o un registro para previsualizar y compartir
+- 2 temas (Papel cálido / Carbón oscuro), formatos 3:4 y 9:16, y controles de privacidad (horario, racha, ánimo y notas desactivados por defecto)
+- Icono sutil para compartir en el resumen al finalizar
+- Renderizado 100 % sin conexión mediante el menú nativo, sin nuevos permisos
