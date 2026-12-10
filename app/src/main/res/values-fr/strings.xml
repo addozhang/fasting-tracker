@@ -253,4 +253,27 @@
     <string name="widget_ready">Prêt à jeûner</string>
     <string name="shortcut_start_fast_short">Démarrer</string>
     <string name="shortcut_start_fast_long">Démarrer le jeûne</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">Partager</string>
+    <string name="share_customize_card">Personnaliser…</string>
+    <string name="share_card_title">Partager la carte</string>
+    <string name="share_theme_warm_paper">Papier chaud</string>
+    <string name="share_theme_deep_charcoal">Charbon profond</string>
+    <string name="share_section_display">Afficher</string>
+    <string name="share_chip_times">Horaires</string>
+    <string name="share_chip_date_range">Période</string>
+    <string name="share_chip_month">Mois</string>
+    <string name="share_chip_streak">Série</string>
+    <string name="share_chip_mood_notes">Humeur &amp; notes</string>
+    <string name="share_stat_goal_days">Jours atteints</string>
+    <string name="share_in_progress_pill">En cours</string>
+    <string name="share_goal_complete_title">Objectif de jeûne atteint</string>
+    <string name="share_early_complete_title">Jeûne terminé</string>
+    <string name="share_last_7_days_pill">7 derniers jours</string>
+    <string name="share_edit_record">Modifier</string>
+    <string name="share_delete_record">Supprimer</string>
+    <string name="share_month_fasts_label">Jeûnes</string>
+    <string name="share_total_hours_subtitle">%1$dh au total</string>
+    <string name="share_progress_of_plan">%1$d%% · %2$s</string>
 </resources>

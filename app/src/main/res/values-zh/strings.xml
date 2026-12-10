@@ -253,4 +253,27 @@
     <string name="widget_ready">准备开启断食</string>
     <string name="shortcut_start_fast_short">开始断食</string>
     <string name="shortcut_start_fast_long">开始断食</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">直接分享</string>
+    <string name="share_customize_card">编辑卡片…</string>
+    <string name="share_card_title">分享卡片</string>
+    <string name="share_theme_warm_paper">暖沙浅色</string>
+    <string name="share_theme_deep_charcoal">深炭夜间</string>
+    <string name="share_section_display">显示信息</string>
+    <string name="share_chip_times">起止时间</string>
+    <string name="share_chip_date_range">日期范围</string>
+    <string name="share_chip_month">显示年月</string>
+    <string name="share_chip_streak">连续天数</string>
+    <string name="share_chip_mood_notes">心情与备注</string>
+    <string name="share_stat_goal_days">达标天数</string>
+    <string name="share_in_progress_pill">进行中</string>
+    <string name="share_goal_complete_title">达成断食目标</string>
+    <string name="share_early_complete_title">完成本次断食</string>
+    <string name="share_last_7_days_pill">近 7 天</string>
+    <string name="share_edit_record">编辑记录</string>
+    <string name="share_delete_record">删除记录</string>
+    <string name="share_month_fasts_label">本月次数</string>
+    <string name="share_total_hours_subtitle">累计 %1$d 小时</string>
+    <string name="share_progress_of_plan">%1$d%% · %2$s</string>
 </resources>

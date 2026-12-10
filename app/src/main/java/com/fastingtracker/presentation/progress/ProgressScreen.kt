@@ -1,12 +1,16 @@
 package com.fastingtracker.presentation.progress
 
+import android.view.HapticFeedbackConstants
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -68,8 +72,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -80,9 +88,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fastingtracker.R
 import com.fastingtracker.domain.model.FastingSession
 import com.fastingtracker.domain.model.Plan
+import com.fastingtracker.domain.model.ShareCardBuilder
+import com.fastingtracker.domain.model.ShareCardPayload
 import com.fastingtracker.domain.usecase.statistics.AchievementKey
 import com.fastingtracker.presentation.components.DateTimePickerFlow
 import com.fastingtracker.presentation.components.FastingVisuals
+import com.fastingtracker.presentation.share.ShareCardPeekDialog
+import com.fastingtracker.presentation.share.ShareCardPreviewSheet
 import com.fastingtracker.ui.theme.LocalFastingColors
 import java.time.Duration
 import java.time.Instant
@@ -102,12 +114,17 @@ fun ProgressScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val view = LocalView.current
     val fastingColors = LocalFastingColors.current
 
     var editingSession by remember { mutableStateOf<FastingSession?>(null) }
+    var pendingDeleteSession by remember { mutableStateOf<FastingSession?>(null) }
     var showAddSheet by remember { mutableStateOf(false) }
     var editorValidationError by remember { mutableStateOf<String?>(null) }
     var selectedAchievementId by remember { mutableStateOf<String?>(null) }
+    var sharePeekPayload by remember { mutableStateOf<ShareCardPayload?>(null) }
+    var sharePeekHistorySession by remember { mutableStateOf<FastingSession?>(null) }
+    var sharePreviewPayload by remember { mutableStateOf<ShareCardPayload?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
@@ -384,12 +401,35 @@ fun ProgressScreen(
 
                     // Saturated 7-Day Bar Chart with Right-Aligned Scale Ticks
                     item {
-                        WeeklyChartCard(sessions = uiState.sessionHistory)
+                        val weeklyPayload = remember(uiState.sessionHistory, uiState.statistics.currentStreak) {
+                            ShareCardBuilder.weekly(
+                                sessions = uiState.sessionHistory,
+                                currentStreak = uiState.statistics.currentStreak
+                            )
+                        }
+                        WeeklyChartCard(
+                            sessions = uiState.sessionHistory,
+                            onLongPressShare = weeklyPayload?.let { payload ->
+                                {
+                                    view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                                    sharePeekHistorySession = null
+                                    sharePeekPayload = payload
+                                }
+                            }
+                        )
                     }
 
                     // Monthly Rhythm Heatmap with Explicit Weekday Header Row & Compact 4-Level Legend
                     item {
-                        MonthlyHeatmapCard(sessions = uiState.sessionHistory)
+                        MonthlyHeatmapCard(
+                            sessions = uiState.sessionHistory,
+                            currentStreak = uiState.statistics.currentStreak,
+                            onLongPressShare = { payload ->
+                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                                sharePeekHistorySession = null
+                                sharePeekPayload = payload
+                            }
+                        )
                     }
 
                     // History Section Header
@@ -432,12 +472,24 @@ fun ProgressScreen(
                         }
                     } else {
                         items(uiState.sessionHistory, key = { it.id ?: it.startTime.toEpochMilli() }) { session ->
+                            val plan = uiState.plansById[session.planId]
                             HistoryRowCard(
                                 session = session,
-                                planName = uiState.plansById[session.planId]?.name ?: "16:8",
+                                planName = plan?.name ?: "16:8",
                                 onClick = {
                                     editorValidationError = null
                                     editingSession = session
+                                },
+                                onLongClick = {
+                                    ShareCardBuilder.completed(
+                                        session = session,
+                                        plan = plan,
+                                        currentStreak = uiState.statistics.currentStreak
+                                    )?.let { payload ->
+                                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                                        sharePeekHistorySession = session
+                                        sharePeekPayload = payload
+                                    }
                                 }
                             )
                         }
@@ -478,6 +530,56 @@ fun ProgressScreen(
                 showAddSheet = false
                 editingSession = null
                 editorValidationError = null
+            }
+        )
+    }
+
+    // Calm Share Cards Peek Dialog & Preview Sheet (SPEC.md §3.8 Direction A)
+    sharePeekPayload?.let { payload ->
+        val historySession = sharePeekHistorySession
+        ShareCardPeekDialog(
+            payload = payload,
+            onDismiss = {
+                sharePeekPayload = null
+                sharePeekHistorySession = null
+            },
+            onCustomize = { sharePreviewPayload = it },
+            onEditRecord = historySession?.let { s ->
+                {
+                    editorValidationError = null
+                    editingSession = s
+                }
+            },
+            onDeleteRecord = historySession?.let { s ->
+                { pendingDeleteSession = s }
+            }
+        )
+    }
+
+    sharePreviewPayload?.let { payload ->
+        ShareCardPreviewSheet(
+            payload = payload,
+            onDismiss = { sharePreviewPayload = null }
+        )
+    }
+
+    pendingDeleteSession?.let { session ->
+        AlertDialog(
+            onDismissRequest = { pendingDeleteSession = null },
+            title = { Text(stringResource(R.string.share_delete_record)) },
+            text = { Text(stringResource(R.string.delete_record_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    session.id?.let { viewModel.deleteSession(it) }
+                    pendingDeleteSession = null
+                }) {
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteSession = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
             }
         )
     }
@@ -529,9 +631,14 @@ private fun MetricCard(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun WeeklyChartCard(sessions: List<FastingSession>) {
+private fun WeeklyChartCard(
+    sessions: List<FastingSession>,
+    onLongPressShare: (() -> Unit)? = null
+) {
     val fastingColors = LocalFastingColors.current
+    val shareActionLabel = stringResource(R.string.share_card_title)
     val zone = ZoneId.systemDefault()
     val today = LocalDate.now(zone)
     val last7Days = remember(today) { (6 downTo 0).map { today.minusDays(it.toLong()) } }
@@ -549,7 +656,30 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
     val plotHeightDp = 124.dp
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .then(
+                if (onLongPressShare != null) {
+                    Modifier
+                        .semantics {
+                            customActions = listOf(
+                                CustomAccessibilityAction(shareActionLabel) {
+                                    onLongPressShare()
+                                    true
+                                }
+                            )
+                        }
+                        .combinedClickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {},
+                            onLongClick = onLongPressShare
+                        )
+                } else {
+                    Modifier
+                }
+            ),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, fastingColors.cardBorder)
@@ -630,7 +760,10 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
                                         .weight(1f)
                                         .fillMaxHeight()
                                         .clip(RoundedCornerShape(8.dp))
-                                        .clickable { selectedIdx = idx },
+                                        .combinedClickable(
+                                            onClick = { selectedIdx = idx },
+                                            onLongClick = onLongPressShare
+                                        ),
                                     contentAlignment = Alignment.BottomCenter
                                 ) {
                                     val barModifier = Modifier
@@ -684,7 +817,10 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clickable { selectedIdx = idx },
+                                    .combinedClickable(
+                                        onClick = { selectedIdx = idx },
+                                        onLongClick = onLongPressShare
+                                    ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
@@ -739,13 +875,31 @@ private fun WeeklyChartCard(sessions: List<FastingSession>) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
+private fun MonthlyHeatmapCard(
+    sessions: List<FastingSession>,
+    currentStreak: Int,
+    onLongPressShare: (ShareCardPayload.MonthlyHeatmap) -> Unit
+) {
     val fastingColors = LocalFastingColors.current
+    val shareActionLabel = stringResource(R.string.share_card_title)
     val zone = ZoneId.systemDefault()
     val currentMonth = remember { YearMonth.now(zone) }
     var displayedMonth by remember { mutableStateOf(currentMonth) }
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
+
+    val monthlyPayload = remember(sessions, displayedMonth, currentStreak) {
+        ShareCardBuilder.monthlyHeatmap(
+            sessions = sessions,
+            displayedMonth = displayedMonth,
+            currentStreak = currentStreak,
+            zone = zone
+        )
+    }
+    val longPressHandler: (() -> Unit)? = monthlyPayload?.let { payload ->
+        { onLongPressShare(payload) }
+    }
 
     val dailyHours = remember(sessions, displayedMonth) {
         sessions
@@ -771,7 +925,30 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
     )
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .then(
+                if (longPressHandler != null) {
+                    Modifier
+                        .semantics {
+                            customActions = listOf(
+                                CustomAccessibilityAction(shareActionLabel) {
+                                    longPressHandler()
+                                    true
+                                }
+                            )
+                        }
+                        .combinedClickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {},
+                            onLongClick = longPressHandler
+                        )
+                } else {
+                    Modifier
+                }
+            ),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, fastingColors.cardBorder)
@@ -870,7 +1047,10 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
                                                 RoundedCornerShape(8.dp)
                                             ) else Modifier
                                         )
-                                        .clickable { selectedDate = if (isSel) null else date },
+                                        .combinedClickable(
+                                            onClick = { selectedDate = if (isSel) null else date },
+                                            onLongClick = longPressHandler
+                                        ),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
@@ -947,13 +1127,16 @@ private fun MonthlyHeatmapCard(sessions: List<FastingSession>) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HistoryRowCard(
     session: FastingSession,
     planName: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onLongClick: () -> Unit
 ) {
     val fastingColors = LocalFastingColors.current
+    val shareActionLabel = stringResource(R.string.share_card_title)
     val zone = ZoneId.systemDefault()
     val startZdt = session.startTime.atZone(zone)
     val endZdt = (session.endTime ?: Instant.now()).atZone(zone)
@@ -965,8 +1148,18 @@ private fun HistoryRowCard(
     val moodOption = FastingVisuals.moodOption(session.mood)
 
     Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(shareActionLabel) {
+                        onLongClick()
+                        true
+                    }
+                )
+            }
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         border = BorderStroke(1.dp, fastingColors.cardBorder)

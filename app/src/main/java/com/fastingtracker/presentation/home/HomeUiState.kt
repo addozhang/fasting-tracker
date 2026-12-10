@@ -3,6 +3,7 @@ package com.fastingtracker.presentation.home
 import androidx.annotation.StringRes
 import com.fastingtracker.domain.model.FastingSubPhase
 import com.fastingtracker.domain.model.Plan
+import com.fastingtracker.domain.model.ShareCardPayload
 import com.fastingtracker.domain.usecase.statistics.FastingProgress
 import java.time.Instant
 
@@ -33,8 +34,27 @@ data class CompletionSummary(
     val goalReached: Boolean,
     val planName: String,
     val completedSessionsCount: Int = 0,
-    val mood: Int? = null
-)
+    val mood: Int? = null,
+    val startTime: Instant? = null,
+    val endTime: Instant? = null,
+    val notes: String? = null
+) {
+    fun toSharePayload(): ShareCardPayload.Completed {
+        val resolvedEnd = endTime ?: Instant.now()
+        val resolvedStart = startTime ?: resolvedEnd.minusSeconds(durationSeconds.coerceAtLeast(0L))
+        return ShareCardPayload.Completed(
+            planName = planName,
+            startTime = resolvedStart,
+            endTime = resolvedEnd,
+            durationSeconds = durationSeconds,
+            goalReached = goalReached,
+            highestPhase = highestPhase ?: FastingSubPhase.FASTING,
+            streakCount = updatedStreak,
+            mood = mood,
+            notes = notes
+        )
+    }
+}
 
 sealed interface HomeEffect {
     data class ShowMessage(@StringRes val messageRes: Int) : HomeEffect

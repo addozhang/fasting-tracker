@@ -253,4 +253,27 @@
     <string name="widget_ready">Bereit zum Fasten</string>
     <string name="shortcut_start_fast_short">Fasten starten</string>
     <string name="shortcut_start_fast_long">Fasten starten</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">Direkt teilen</string>
+    <string name="share_customize_card">Karte anpassen…</string>
+    <string name="share_card_title">Karte teilen</string>
+    <string name="share_theme_warm_paper">Warmes Papier</string>
+    <string name="share_theme_deep_charcoal">Tiefes Anthrazit</string>
+    <string name="share_section_display">Anzeige</string>
+    <string name="share_chip_times">Zeiten</string>
+    <string name="share_chip_date_range">Zeitraum</string>
+    <string name="share_chip_month">Monat</string>
+    <string name="share_chip_streak">Serie</string>
+    <string name="share_chip_mood_notes">Stimmung &amp; Notiz</string>
+    <string name="share_stat_goal_days">Zieltage</string>
+    <string name="share_in_progress_pill">Aktiv</string>
+    <string name="share_goal_complete_title">Fastenziel erreicht</string>
+    <string name="share_early_complete_title">Fasten beendet</string>
+    <string name="share_last_7_days_pill">Letzte 7 Tage</string>
+    <string name="share_edit_record">Eintrag bearbeiten</string>
+    <string name="share_delete_record">Eintrag löschen</string>
+    <string name="share_month_fasts_label">Anzahl</string>
+    <string name="share_total_hours_subtitle">%1$d Std. gesamt</string>
+    <string name="share_progress_of_plan">%1$d%% · %2$s</string>
 </resources>

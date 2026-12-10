@@ -9,9 +9,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +40,7 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -77,6 +80,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -88,9 +94,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fastingtracker.R
 import com.fastingtracker.domain.model.Plan
+import com.fastingtracker.domain.model.ShareCardBuilder
+import com.fastingtracker.domain.model.ShareCardPayload
 import com.fastingtracker.domain.usecase.fasting.EndFastingUseCase
 import com.fastingtracker.presentation.components.DateTimePickerFlow
 import com.fastingtracker.presentation.components.FastingVisuals
+import com.fastingtracker.presentation.share.ShareCardPeekDialog
+import com.fastingtracker.presentation.share.ShareCardPreviewSheet
 import com.fastingtracker.ui.theme.LocalFastingColors
 import java.time.Duration
 import java.time.Instant
@@ -124,6 +134,8 @@ fun HomeScreen(
     var completionSummary by remember { mutableStateOf<CompletionSummary?>(null) }
     var showElapsedMode by remember { mutableStateOf(false) }
     var selectedMilestoneHours by remember { mutableStateOf<Int?>(null) }
+    var sharePeekPayload by remember { mutableStateOf<ShareCardPayload?>(null) }
+    var sharePreviewPayload by remember { mutableStateOf<ShareCardPayload?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.effects.collect { effect ->
@@ -277,6 +289,14 @@ fun HomeScreen(
                             showElapsedMode = !showElapsedMode
                         }
                     },
+                    onRingLongPress = {
+                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                        sharePeekPayload = ShareCardBuilder.inProgress(
+                            progress = p,
+                            plan = state.selectedPlan,
+                            currentStreak = state.currentStreak
+                        )
+                    },
                     onMilestoneTap = { hrs ->
                         selectedMilestoneHours = if (selectedMilestoneHours == hrs) null else hrs
                     },
@@ -415,14 +435,34 @@ fun HomeScreen(
     completionSummary?.let { summary ->
         CompletionSummarySheet(
             summary = summary,
+            onShareClick = {
+                sharePreviewPayload = summary.toSharePayload()
+            },
             onDismiss = {
                 completionSummary = null
                 viewModel.onCompletionSummaryDismissed(summary)
             }
         )
     }
+
+    // 6. Calm Share Cards Peek Dialog & Preview Sheet (SPEC.md §3.8 Direction A)
+    sharePeekPayload?.let { payload ->
+        ShareCardPeekDialog(
+            payload = payload,
+            onDismiss = { sharePeekPayload = null },
+            onCustomize = { sharePreviewPayload = it }
+        )
+    }
+
+    sharePreviewPayload?.let { payload ->
+        ShareCardPreviewSheet(
+            payload = payload,
+            onDismiss = { sharePreviewPayload = null }
+        )
+    }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TimerScreenBody(
     modifier: Modifier,
@@ -446,6 +486,7 @@ private fun TimerScreenBody(
     onPlanPillClick: () -> Unit,
     onPhasePillClick: () -> Unit,
     onRingTap: () -> Unit,
+    onRingLongPress: (() -> Unit)? = null,
     onMilestoneTap: (Int) -> Unit,
     onLeftCardClick: () -> Unit,
     onPrimaryAction: () -> Unit,
@@ -573,11 +614,30 @@ private fun TimerScreenBody(
             else FastingVisuals.RING_MILESTONES.filter { it.hours <= targetHours }
         }
 
+        val shareActionLabel = stringResource(R.string.share_card_title)
         Box(
             modifier = Modifier
                 .size(292.dp)
                 .clip(CircleShape)
-                .clickable(enabled = isFasting, onClick = onRingTap),
+                .then(
+                    if (isFasting && onRingLongPress != null) {
+                        Modifier.semantics {
+                            customActions = listOf(
+                                CustomAccessibilityAction(shareActionLabel) {
+                                    onRingLongPress()
+                                    true
+                                }
+                            )
+                        }
+                    } else {
+                        Modifier
+                    }
+                )
+                .combinedClickable(
+                    enabled = isFasting,
+                    onClick = onRingTap,
+                    onLongClick = if (isFasting) onRingLongPress else null
+                ),
             contentAlignment = Alignment.Center
         ) {
             val startColor = if (isFasting) fastingColors.fastGradientStart else fastingColors.eatGradientStart
@@ -1073,6 +1133,7 @@ private fun MetabolicTimelineSheet(
 @Composable
 private fun CompletionSummarySheet(
     summary: CompletionSummary,
+    onShareClick: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val fastingColors = LocalFastingColors.current
@@ -1091,22 +1152,40 @@ private fun CompletionSummarySheet(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(if (summary.goalReached) MaterialTheme.colorScheme.tertiaryContainer else fastingColors.fastSoftBg),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(
-                        if (summary.goalReached) R.drawable.ic_ft_goal_reached
-                        else FastingVisuals.phaseIconRes(summary.highestPhase)
-                    ),
-                    contentDescription = null,
-                    modifier = Modifier.size(28.dp),
-                    tint = if (summary.goalReached) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-                )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(if (summary.goalReached) MaterialTheme.colorScheme.tertiaryContainer else fastingColors.fastSoftBg),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            if (summary.goalReached) R.drawable.ic_ft_goal_reached
+                            else FastingVisuals.phaseIconRes(summary.highestPhase)
+                        ),
+                        contentDescription = null,
+                        modifier = Modifier.size(28.dp),
+                        tint = if (summary.goalReached) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+                    )
+                }
+
+                // Single subtle frameless discovery anchor (SPEC.md §3.8)
+                IconButton(
+                    onClick = onShareClick,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .size(36.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Share,
+                        contentDescription = stringResource(R.string.share_card_title),
+                        modifier = Modifier.size(19.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {

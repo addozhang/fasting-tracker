@@ -253,4 +253,27 @@
     <string name="widget_ready">Listo para ayunar</string>
     <string name="shortcut_start_fast_short">Iniciar ayuno</string>
     <string name="shortcut_start_fast_long">Iniciar ayuno</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">Compartir ahora</string>
+    <string name="share_customize_card">Editar tarjeta…</string>
+    <string name="share_card_title">Compartir tarjeta</string>
+    <string name="share_theme_warm_paper">Papel cálido</string>
+    <string name="share_theme_deep_charcoal">Carbón oscuro</string>
+    <string name="share_section_display">Mostrar</string>
+    <string name="share_chip_times">Horario</string>
+    <string name="share_chip_date_range">Fechas</string>
+    <string name="share_chip_month">Mes</string>
+    <string name="share_chip_streak">Racha</string>
+    <string name="share_chip_mood_notes">Ánimo y notas</string>
+    <string name="share_stat_goal_days">Días meta</string>
+    <string name="share_in_progress_pill">En ayuno</string>
+    <string name="share_goal_complete_title">Meta de ayuno alcanzada</string>
+    <string name="share_early_complete_title">Ayuno completado</string>
+    <string name="share_last_7_days_pill">Últimos 7 días</string>
+    <string name="share_edit_record">Editar registro</string>
+    <string name="share_delete_record">Eliminar registro</string>
+    <string name="share_month_fasts_label">Ayunos</string>
+    <string name="share_total_hours_subtitle">%1$dh en total</string>
+    <string name="share_progress_of_plan">%1$d%% de %2$s</string>
 </resources>

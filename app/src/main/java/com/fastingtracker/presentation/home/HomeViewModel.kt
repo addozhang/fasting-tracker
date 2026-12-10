@@ -164,7 +164,10 @@ class HomeViewModel @Inject constructor(
                                     goalReached = goalReached,
                                     planName = plan?.name ?: "16:8",
                                     completedSessionsCount = completedSessions.size,
-                                    mood = saved.mood
+                                    mood = saved.mood,
+                                    startTime = saved.startTime,
+                                    endTime = actualEnd,
+                                    notes = saved.notes
                                 )
                             )
                         )

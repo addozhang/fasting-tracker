@@ -253,4 +253,27 @@
     <string name="widget_ready">단식 준비 완료</string>
     <string name="shortcut_start_fast_short">단식 시작</string>
     <string name="shortcut_start_fast_long">단식 시작하기</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">바로 공유</string>
+    <string name="share_customize_card">카드 편집…</string>
+    <string name="share_card_title">카드 공유</string>
+    <string name="share_theme_warm_paper">웜 라이트</string>
+    <string name="share_theme_deep_charcoal">딥 다크</string>
+    <string name="share_section_display">표시 항목</string>
+    <string name="share_chip_times">시간</string>
+    <string name="share_chip_date_range">기간</string>
+    <string name="share_chip_month">연월</string>
+    <string name="share_chip_streak">연속 일수</string>
+    <string name="share_chip_mood_notes">기분 및 메모</string>
+    <string name="share_stat_goal_days">목표 달성</string>
+    <string name="share_in_progress_pill">단식 중</string>
+    <string name="share_goal_complete_title">단식 목표 달성</string>
+    <string name="share_early_complete_title">단식 완료</string>
+    <string name="share_last_7_days_pill">최근 7일</string>
+    <string name="share_edit_record">기록 편집</string>
+    <string name="share_delete_record">기록 삭제</string>
+    <string name="share_month_fasts_label">횟수</string>
+    <string name="share_total_hours_subtitle">총 %1$d시간</string>
+    <string name="share_progress_of_plan">%1$d%% · %2$s</string>
 </resources>

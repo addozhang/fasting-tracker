@@ -253,4 +253,27 @@
     <string name="widget_ready">Ready to fast</string>
     <string name="shortcut_start_fast_short">Start Fast</string>
     <string name="shortcut_start_fast_long">Start Fasting</string>
+
+    <!-- Calm Share Cards (SPEC.md §3.8 & §7.6) -->
+    <string name="share_now">Share Now</string>
+    <string name="share_customize_card">Customize Card…</string>
+    <string name="share_card_title">Share Card</string>
+    <string name="share_theme_warm_paper">Warm Paper</string>
+    <string name="share_theme_deep_charcoal">Deep Charcoal</string>
+    <string name="share_section_display">Display</string>
+    <string name="share_chip_times">Times</string>
+    <string name="share_chip_date_range">Date Range</string>
+    <string name="share_chip_month">Month</string>
+    <string name="share_chip_streak">Streak</string>
+    <string name="share_chip_mood_notes">Mood &amp; Notes</string>
+    <string name="share_stat_goal_days">Goal Days</string>
+    <string name="share_in_progress_pill">Fasting</string>
+    <string name="share_goal_complete_title">Fasting Goal Reached</string>
+    <string name="share_early_complete_title">Fast Completed</string>
+    <string name="share_last_7_days_pill">Last 7 Days</string>
+    <string name="share_edit_record">Edit Record</string>
+    <string name="share_delete_record">Delete Record</string>
+    <string name="share_month_fasts_label">Fasts</string>
+    <string name="share_total_hours_subtitle">%1$dh total</string>
+    <string name="share_progress_of_plan">%1$d%% of %2$s</string>
 </resources>
